@@ -110,9 +110,9 @@ func describe(button: String) -> String:
 func checklist() -> String:
 	var lines := PackedStringArray(["Cottage trail  ·  %d/%d" % [finished.size(), TRAIL.size()]])
 	for key: StringName in TRAIL:
-		lines.append(("%s  " % ("✓" if finished.has(key) else "○")) + TRAIL[key])
+		lines.append(("[x]  " if finished.has(key) else "[ ]  ") + TRAIL[key])
 	if _has_award():
-		lines.append("★  Your picture is on the wall!")
+		lines.append("Your picture is on the wall!")
 	elif finished.size() == TRAIL.size():
 		lines.append("Hang the picture in the hall.")
 	return "\n".join(lines)

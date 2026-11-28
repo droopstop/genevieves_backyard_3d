@@ -31,6 +31,7 @@ func _check() -> void:
 	_expect(yard.player.test_move(yard.player.global_transform, Vector3.DOWN * 0.16), "There is no collision floor inside the foyer.")
 	_expect(yard.player.spring_arm.spring_length < 3.0, "The orbit camera did not adapt indoors.")
 	_expect(yard.mission_text.text.contains("0/4"), "The trail did not initialize at zero.")
+	_expect(yard.mission_text.text.contains("[ ]  Living room"), "The checklist did not show an unfinished task marker.")
 	_expect(not cottage.trail_award.available, "The gallery was unlocked too early.")
 	cottage.update_visit(cottage.to_global(Vector3(-5.05, 0, -0.35)), 0.0)
 	_expect(cottage.closest == null, "A partition wall did not block interaction with the bookshelf.")
@@ -67,6 +68,7 @@ func _check() -> void:
 		await _walk_to(yard, cottage, visit[1])
 
 	_expect(cottage.finished.size() == 4 and cottage.trail_award.available, "Four activities did not unlock the gallery.")
+	_expect(yard.mission_text.text.contains("[x]  Living room"), "The checklist did not show a finished task marker.")
 	_expect(yard.mission_marker.visible, "The gallery did not get a navigation marker.")
 	await _walk_to(yard, cottage, Vector2(0, -5.37))
 	await _interact()

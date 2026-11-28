@@ -242,6 +242,7 @@ func _enter_cottage() -> void:
 	sun.shadow_enabled = false
 	player.in_cottage = true
 	player.move_through_door(cottage.to_global(Cottage.ENTRY), 0.0)
+	mission_marker.text = "!"
 	mission_marker.hide()
 	_refresh_objective()
 
@@ -258,6 +259,7 @@ func _update_cottage(delta: float) -> void:
 		sun.shadow_enabled = yard_sun_shadows
 		player.in_cottage = false
 		player.move_through_door(cottage_door.global_position + Vector3(0, 0.04, 0.83), PI)
+		mission_marker.text = "★"
 		_refresh_objective()
 	else:
 		cottage.interact()
