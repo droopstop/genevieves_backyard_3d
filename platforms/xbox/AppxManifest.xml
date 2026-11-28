@@ -3,9 +3,9 @@
          xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
          xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
          IgnorableNamespaces="uap desktop">
-  <Identity Name="Droopstop.GenevievesBackyard3D" Publisher="CN=Genevieves Backyard Dev" Version="0.3.1.0" ProcessorArchitecture="x64"/>
+  <Identity Name="Droopstop.GenevievesBackyard3D.PlayroomPreview" Publisher="CN=Genevieves Backyard Dev" Version="0.3.1.0" ProcessorArchitecture="x64"/>
   <Properties>
-    <DisplayName>Genevieve's Backyard 3D</DisplayName>
+    <DisplayName>Backyard 3D - Playroom Preview</DisplayName>
     <PublisherDisplayName>Droopstop</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -16,7 +16,7 @@
   <Resources><Resource Language="en-US"/></Resources>
   <Applications>
     <Application Id="Backyard" Executable="backyard.exe" EntryPoint="BackyardLauncher.App">
-      <uap:VisualElements DisplayName="Genevieve's Backyard 3D" Description="Play in the backyard" BackgroundColor="#203C30" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png"/>
+      <uap:VisualElements DisplayName="Backyard 3D - Playroom Preview" Description="Play in the backyard" BackgroundColor="#203C30" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png"/>
     </Application>
   </Applications>
   <Extensions>
