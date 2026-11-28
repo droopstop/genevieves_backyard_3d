@@ -3,7 +3,7 @@
          xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
          xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
          IgnorableNamespaces="uap desktop">
-  <Identity Name="Droopstop.GenevievesBackyard3D" Publisher="CN=Genevieves Backyard Dev" Version="0.3.0.0" ProcessorArchitecture="x64"/>
+  <Identity Name="Droopstop.GenevievesBackyard3D" Publisher="CN=Genevieves Backyard Dev" Version="0.3.1.0" ProcessorArchitecture="x64"/>
   <Properties>
     <DisplayName>Genevieve's Backyard 3D</DisplayName>
     <PublisherDisplayName>Droopstop</PublisherDisplayName>
