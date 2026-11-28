@@ -1,0 +1,113 @@
+extends CharacterBody3D
+## Camera-relative movement and an orbit camera for mouse or controller.
+
+const WALK_SPEED := 4.0
+const RIDE_SPEED := 4.6
+const ACCELERATION := 18.0
+const MOUSE_SENSITIVITY := 0.0027
+const STICK_LOOK_SPEED := 2.2
+const MIN_PITCH := -1.05
+const MAX_PITCH := -0.07
+
+@onready var model: Node3D = $Model
+@onready var camera_pivot: Node3D = $CameraPivot
+@onready var spring_arm: SpringArm3D = $CameraPivot/SpringArm
+@onready var left_leg: Node3D = $Model/LeftLeg
+@onready var right_leg: Node3D = $Model/RightLeg
+@onready var left_arm: Node3D = $Model/LeftArm
+@onready var right_arm: Node3D = $Model/RightArm
+
+var walk_phase := 0.0
+var animate_blowing := false
+var riding := false
+var ride_can_move := false
+var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+
+
+func _ready() -> void:
+	spring_arm.add_excluded_object(get_rid())
+	if DisplayServer.get_name() != "headless":
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("release_mouse") and not riding:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		_orbit(event.screen_relative * MOUSE_SENSITIVITY)
+
+
+func _physics_process(delta: float) -> void:
+	var stick_look := Input.get_vector("look_left", "look_right", "look_up", "look_down")
+	_orbit(stick_look * STICK_LOOK_SPEED * delta)
+	if riding and not ride_can_move:
+		return
+
+	var move_input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var direction := Vector3(move_input.x, 0.0, move_input.y).rotated(Vector3.UP, camera_pivot.rotation.y)
+	var walk_speed := WALK_SPEED * (0.58 if animate_blowing else 1.0)
+	var speed := RIDE_SPEED if riding else walk_speed
+	velocity.x = move_toward(velocity.x, direction.x * speed, ACCELERATION * delta)
+	velocity.z = move_toward(velocity.z, direction.z * speed, ACCELERATION * delta)
+	if not is_on_floor():
+		velocity.y -= gravity * delta
+	move_and_slide()
+
+	if direction.length_squared() > 0.01:
+		var heading := atan2(-direction.x, -direction.z)
+		model.rotation.y = lerp_angle(model.rotation.y, heading, 1.0 - exp(-14.0 * delta))
+	if not riding:
+		_animate_walk(delta)
+
+
+func begin_ride() -> void:
+	riding = true
+	ride_can_move = false
+	velocity = Vector3.ZERO
+
+
+func pose_on_ride(seat_height: float, delta: float) -> void:
+	var weight := 1.0 - exp(-10.0 * delta)
+	model.position.y = seat_height
+	left_leg.rotation = left_leg.rotation.lerp(Vector3(0.98, 0.0, -0.25), weight)
+	right_leg.rotation = right_leg.rotation.lerp(Vector3(0.98, 0.0, 0.25), weight)
+	left_arm.rotation.x = lerpf(left_arm.rotation.x, 1.06, weight)
+	right_arm.rotation.x = lerpf(right_arm.rotation.x, 1.06, weight)
+
+
+func end_ride() -> void:
+	riding = false
+	velocity = Vector3.ZERO
+	model.position.y = 0.0
+	left_leg.rotation = Vector3.ZERO
+	right_leg.rotation = Vector3.ZERO
+	left_arm.rotation = Vector3.ZERO
+	right_arm.rotation = Vector3.ZERO
+
+
+func mouth_position() -> Vector3:
+	return model.to_global(Vector3(0.0, 1.32, -0.31))
+
+
+func forward_direction() -> Vector3:
+	return -model.global_basis.z
+
+
+func _orbit(amount: Vector2) -> void:
+	camera_pivot.rotation.y = wrapf(camera_pivot.rotation.y - amount.x, -PI, PI)
+	spring_arm.rotation.x = clampf(spring_arm.rotation.x - amount.y, MIN_PITCH, MAX_PITCH)
+
+
+func _animate_walk(delta: float) -> void:
+	var walk_amount := clampf(Vector2(velocity.x, velocity.z).length() / WALK_SPEED, 0.0, 1.0)
+	walk_phase += walk_amount * delta * 12.0
+	var stride := sin(walk_phase) * walk_amount * 0.52
+	var weight := 1.0 - exp(-13.0 * delta)
+	model.position.y = lerpf(model.position.y, absf(stride) * 0.07, weight)
+	left_leg.rotation.x = lerpf(left_leg.rotation.x, stride, weight)
+	right_leg.rotation.x = lerpf(right_leg.rotation.x, -stride, weight)
+	left_arm.rotation.x = lerpf(left_arm.rotation.x, -stride * 0.65, weight)
+	var right_arm_target := 2.05 if animate_blowing else stride * 0.65
+	right_arm.rotation.x = lerpf(right_arm.rotation.x, right_arm_target, weight)

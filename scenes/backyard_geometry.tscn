@@ -1,0 +1,2765 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxShape3D" id="Shape_0"]
+size = Vector3(30, 0.42, 35)
+
+[sub_resource type="StandardMaterial3D" id="Color_8BB85B"]
+albedo_color = Color(0.54510, 0.72157, 0.35686, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_0"]
+material = SubResource("Color_8BB85B")
+
+[sub_resource type="BoxShape3D" id="Shape_1"]
+size = Vector3(6.8, 0.3, 5.3)
+
+[sub_resource type="StandardMaterial3D" id="Color_C8A479"]
+albedo_color = Color(0.78431, 0.64314, 0.47451, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_1"]
+material = SubResource("Color_C8A479")
+
+[sub_resource type="BoxShape3D" id="Shape_2"]
+size = Vector3(6.45, 3.4, 4.9)
+
+[sub_resource type="StandardMaterial3D" id="Color_FFE2AC"]
+albedo_color = Color(1.00000, 0.88627, 0.67451, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_2"]
+material = SubResource("Color_FFE2AC")
+
+[sub_resource type="StandardMaterial3D" id="Color_A45240"]
+albedo_color = Color(0.64314, 0.32157, 0.25098, 1)
+roughness = 0.86
+
+[sub_resource type="PrismMesh" id="Mesh_3"]
+material = SubResource("Color_A45240")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Color_733D35"]
+albedo_color = Color(0.45098, 0.23922, 0.20784, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_4"]
+material = SubResource("Color_733D35")
+
+[sub_resource type="BoxShape3D" id="Shape_3"]
+size = Vector3(0.67, 1.55, 0.66)
+
+[sub_resource type="StandardMaterial3D" id="Color_A77C60"]
+albedo_color = Color(0.65490, 0.48627, 0.37647, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_5"]
+material = SubResource("Color_A77C60")
+
+[sub_resource type="StandardMaterial3D" id="Color_75483C"]
+albedo_color = Color(0.45882, 0.28235, 0.23529, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_6"]
+material = SubResource("Color_75483C")
+
+[sub_resource type="StandardMaterial3D" id="Color_E8BE87"]
+albedo_color = Color(0.90980, 0.74510, 0.52941, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_7"]
+material = SubResource("Color_E8BE87")
+
+[sub_resource type="StandardMaterial3D" id="Color_FFF5D9"]
+albedo_color = Color(1.00000, 0.96078, 0.85098, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_8"]
+material = SubResource("Color_FFF5D9")
+
+[sub_resource type="StandardMaterial3D" id="Color_418476"]
+albedo_color = Color(0.25490, 0.51765, 0.46275, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_9"]
+material = SubResource("Color_418476")
+
+[sub_resource type="StandardMaterial3D" id="Color_95C3B4"]
+albedo_color = Color(0.58431, 0.76471, 0.70588, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_10"]
+material = SubResource("Color_95C3B4")
+
+[sub_resource type="StandardMaterial3D" id="Color_ECB757"]
+albedo_color = Color(0.92549, 0.71765, 0.34118, 1)
+roughness = 0.86
+
+[sub_resource type="SphereMesh" id="Mesh_11"]
+material = SubResource("Color_ECB757")
+radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 8
+
+[sub_resource type="BoxShape3D" id="Shape_4"]
+size = Vector3(1.7, 0.26, 0.72)
+
+[sub_resource type="StandardMaterial3D" id="Color_D9BB92"]
+albedo_color = Color(0.85098, 0.73333, 0.57255, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_12"]
+material = SubResource("Color_D9BB92")
+
+[sub_resource type="StandardMaterial3D" id="Color_FFFAE2"]
+albedo_color = Color(1.00000, 0.98039, 0.88627, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_13"]
+material = SubResource("Color_FFFAE2")
+
+[sub_resource type="StandardMaterial3D" id="Color_6DAAB0"]
+albedo_color = Color(0.42745, 0.66667, 0.69020, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_14"]
+material = SubResource("Color_6DAAB0")
+
+[sub_resource type="StandardMaterial3D" id="Color_FFF3D5"]
+albedo_color = Color(1.00000, 0.95294, 0.83529, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_15"]
+material = SubResource("Color_FFF3D5")
+
+[sub_resource type="StandardMaterial3D" id="Color_B87547"]
+albedo_color = Color(0.72157, 0.45882, 0.27843, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_16"]
+material = SubResource("Color_B87547")
+
+[sub_resource type="StandardMaterial3D" id="Color_F183A8"]
+albedo_color = Color(0.94510, 0.51373, 0.65882, 1)
+roughness = 0.86
+
+[sub_resource type="SphereMesh" id="Mesh_17"]
+material = SubResource("Color_F183A8")
+radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="Color_F6BC55"]
+albedo_color = Color(0.96471, 0.73725, 0.33333, 1)
+roughness = 0.86
+
+[sub_resource type="SphereMesh" id="Mesh_18"]
+material = SubResource("Color_F6BC55")
+radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="Color_FEF0C7"]
+albedo_color = Color(0.99608, 0.94118, 0.78039, 1)
+roughness = 0.86
+
+[sub_resource type="SphereMesh" id="Mesh_19"]
+material = SubResource("Color_FEF0C7")
+radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 8
+
+[sub_resource type="BoxShape3D" id="Shape_5"]
+size = Vector3(32, 1.28, 0.18)
+
+[sub_resource type="StandardMaterial3D" id="Color_DCC49D"]
+albedo_color = Color(0.86275, 0.76863, 0.61569, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_20"]
+material = SubResource("Color_DCC49D")
+
+[sub_resource type="StandardMaterial3D" id="Color_FFF1D1"]
+albedo_color = Color(1.00000, 0.94510, 0.81961, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_21"]
+material = SubResource("Color_FFF1D1")
+
+[sub_resource type="BoxShape3D" id="Shape_6"]
+size = Vector3(26, 1.28, 0.18)
+
+[sub_resource type="BoxShape3D" id="Shape_7"]
+size = Vector3(26, 1.28, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="Color_F9E7C7"]
+albedo_color = Color(0.97647, 0.90588, 0.78039, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_22"]
+material = SubResource("Color_F9E7C7")
+
+[sub_resource type="StandardMaterial3D" id="Color_D7BC98"]
+albedo_color = Color(0.84314, 0.73725, 0.59608, 1)
+roughness = 0.86
+
+[sub_resource type="CylinderMesh" id="Mesh_23"]
+material = SubResource("Color_D7BC98")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="Color_E8CFA5"]
+albedo_color = Color(0.90980, 0.81176, 0.64706, 1)
+roughness = 0.86
+
+[sub_resource type="CylinderMesh" id="Mesh_24"]
+material = SubResource("Color_E8CFA5")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="Color_D8B494"]
+albedo_color = Color(0.84706, 0.70588, 0.58039, 1)
+roughness = 0.86
+
+[sub_resource type="CylinderMesh" id="Mesh_25"]
+material = SubResource("Color_D8B494")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 1
+
+[sub_resource type="BoxShape3D" id="Shape_8"]
+size = Vector3(0.23, 2.68, 0.23)
+
+[sub_resource type="StandardMaterial3D" id="Color_AE7146"]
+albedo_color = Color(0.68235, 0.44314, 0.27451, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_26"]
+material = SubResource("Color_AE7146")
+
+[sub_resource type="BoxShape3D" id="Shape_9"]
+size = Vector3(2.2, 0.25, 2.2)
+
+[sub_resource type="StandardMaterial3D" id="Color_CB9760"]
+albedo_color = Color(0.79608, 0.59216, 0.37647, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_27"]
+material = SubResource("Color_CB9760")
+
+[sub_resource type="StandardMaterial3D" id="Color_44897E"]
+albedo_color = Color(0.26667, 0.53725, 0.49412, 1)
+roughness = 0.86
+
+[sub_resource type="PrismMesh" id="Mesh_28"]
+material = SubResource("Color_44897E")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Color_EDBE78"]
+albedo_color = Color(0.92941, 0.74510, 0.47059, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_29"]
+material = SubResource("Color_EDBE78")
+
+[sub_resource type="BoxShape3D" id="Shape_10"]
+size = Vector3(0.72, 0.17, 2.92)
+
+[sub_resource type="StandardMaterial3D" id="Color_EF9B4E"]
+albedo_color = Color(0.93725, 0.60784, 0.30588, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_30"]
+material = SubResource("Color_EF9B4E")
+
+[sub_resource type="StandardMaterial3D" id="Color_FFE09A"]
+albedo_color = Color(1.00000, 0.87843, 0.60392, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_31"]
+material = SubResource("Color_FFE09A")
+
+[sub_resource type="StandardMaterial3D" id="Color_EAD09B"]
+albedo_color = Color(0.91765, 0.81569, 0.60784, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_32"]
+material = SubResource("Color_EAD09B")
+
+[sub_resource type="BoxShape3D" id="Shape_11"]
+size = Vector3(2.15, 0.25, 0.15)
+
+[sub_resource type="StandardMaterial3D" id="Color_C28B59"]
+albedo_color = Color(0.76078, 0.54510, 0.34902, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_33"]
+material = SubResource("Color_C28B59")
+
+[sub_resource type="BoxShape3D" id="Shape_12"]
+size = Vector3(0.15, 0.25, 2.05)
+
+[sub_resource type="StandardMaterial3D" id="Color_946643"]
+albedo_color = Color(0.58039, 0.40000, 0.26275, 1)
+roughness = 0.86
+
+[sub_resource type="CylinderMesh" id="Mesh_34"]
+material = SubResource("Color_946643")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 1
+
+[sub_resource type="BoxShape3D" id="TreeShape_0"]
+size = Vector3(0.43, 2.599, 0.43)
+
+[sub_resource type="StandardMaterial3D" id="Color_6E9F50"]
+albedo_color = Color(0.43137, 0.62353, 0.31373, 1)
+roughness = 0.86
+
+[sub_resource type="SphereMesh" id="Mesh_35"]
+material = SubResource("Color_6E9F50")
+radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="Color_91B65B"]
+albedo_color = Color(0.56863, 0.71373, 0.35686, 1)
+roughness = 0.86
+
+[sub_resource type="SphereMesh" id="Mesh_36"]
+material = SubResource("Color_91B65B")
+radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="Color_A0C467"]
+albedo_color = Color(0.62745, 0.76863, 0.40392, 1)
+roughness = 0.86
+
+[sub_resource type="SphereMesh" id="Mesh_37"]
+material = SubResource("Color_A0C467")
+radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="Color_789F52"]
+albedo_color = Color(0.47059, 0.62353, 0.32157, 1)
+roughness = 0.86
+
+[sub_resource type="SphereMesh" id="Mesh_38"]
+material = SubResource("Color_789F52")
+radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 8
+
+[sub_resource type="BoxShape3D" id="TreeShape_1"]
+size = Vector3(0.43, 2.688, 0.43)
+
+[sub_resource type="BoxShape3D" id="TreeShape_2"]
+size = Vector3(0.43, 2.228, 0.43)
+
+[sub_resource type="BoxShape3D" id="TreeShape_3"]
+size = Vector3(0.43, 2.799, 0.43)
+
+[sub_resource type="BoxShape3D" id="TreeShape_4"]
+size = Vector3(0.43, 2.236, 0.43)
+
+[sub_resource type="BoxShape3D" id="TreeShape_5"]
+size = Vector3(0.43, 2.57, 0.43)
+
+[sub_resource type="BoxShape3D" id="TreeShape_6"]
+size = Vector3(0.43, 2.164, 0.43)
+
+[sub_resource type="BoxShape3D" id="TreeShape_7"]
+size = Vector3(0.43, 2.63, 0.43)
+
+[sub_resource type="StandardMaterial3D" id="Color_6CA552"]
+albedo_color = Color(0.42353, 0.64706, 0.32157, 1)
+roughness = 0.86
+
+[sub_resource type="SphereMesh" id="Mesh_39"]
+material = SubResource("Color_6CA552")
+radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="Color_8DB453"]
+albedo_color = Color(0.55294, 0.70588, 0.32549, 1)
+roughness = 0.86
+
+[sub_resource type="SphereMesh" id="Mesh_40"]
+material = SubResource("Color_8DB453")
+radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="Color_A9BD67"]
+albedo_color = Color(0.66275, 0.74118, 0.40392, 1)
+roughness = 0.86
+
+[sub_resource type="SphereMesh" id="Mesh_41"]
+material = SubResource("Color_A9BD67")
+radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="Color_A78458"]
+albedo_color = Color(0.65490, 0.51765, 0.34510, 1)
+roughness = 0.86
+
+[sub_resource type="CylinderMesh" id="Mesh_42"]
+material = SubResource("Color_A78458")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="Color_528346"]
+albedo_color = Color(0.32157, 0.51373, 0.27451, 1)
+roughness = 0.86
+
+[sub_resource type="CylinderMesh" id="Mesh_43"]
+material = SubResource("Color_528346")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="Color_FC8BB0"]
+albedo_color = Color(0.98824, 0.54510, 0.69020, 1)
+roughness = 0.86
+
+[sub_resource type="SphereMesh" id="Mesh_44"]
+material = SubResource("Color_FC8BB0")
+radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="Color_F6C75A"]
+albedo_color = Color(0.96471, 0.78039, 0.35294, 1)
+roughness = 0.86
+
+[sub_resource type="SphereMesh" id="Mesh_45"]
+material = SubResource("Color_F6C75A")
+radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="Color_FEE6C3"]
+albedo_color = Color(0.99608, 0.90196, 0.76471, 1)
+roughness = 0.86
+
+[sub_resource type="SphereMesh" id="Mesh_46"]
+material = SubResource("Color_FEE6C3")
+radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="Color_CF8CD4"]
+albedo_color = Color(0.81176, 0.54902, 0.83137, 1)
+roughness = 0.86
+
+[sub_resource type="SphereMesh" id="Mesh_47"]
+material = SubResource("Color_CF8CD4")
+radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="Color_B1C88A"]
+albedo_color = Color(0.69412, 0.78431, 0.54118, 1)
+roughness = 0.86
+
+[sub_resource type="SphereMesh" id="Mesh_48"]
+material = SubResource("Color_B1C88A")
+radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="Color_9BB876"]
+albedo_color = Color(0.60784, 0.72157, 0.46275, 1)
+roughness = 0.86
+
+[sub_resource type="SphereMesh" id="Mesh_49"]
+material = SubResource("Color_9BB876")
+radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="Color_B7CC95"]
+albedo_color = Color(0.71765, 0.80000, 0.58431, 1)
+roughness = 0.86
+
+[sub_resource type="SphereMesh" id="Mesh_50"]
+material = SubResource("Color_B7CC95")
+radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 8
+
+[node name="BackyardGeometry" type="Node3D"]
+
+[node name="Lawn" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.21, -3)
+
+[node name="Collision" type="CollisionShape3D" parent="Lawn"]
+shape = SubResource("Shape_0")
+
+[node name="Surface" type="MeshInstance3D" parent="Lawn"]
+scale = Vector3(30, 0.42, 35)
+mesh = SubResource("Mesh_0")
+cast_shadow = 0
+
+[node name="Cottage" type="Node3D" parent="."]
+position = Vector3(-5.1, 0, -10.1)
+
+[node name="Foundation" type="StaticBody3D" parent="Cottage"]
+position = Vector3(0, 0.15, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Cottage/Foundation"]
+shape = SubResource("Shape_1")
+
+[node name="Surface" type="MeshInstance3D" parent="Cottage/Foundation"]
+scale = Vector3(6.8, 0.3, 5.3)
+mesh = SubResource("Mesh_1")
+
+[node name="Walls" type="StaticBody3D" parent="Cottage"]
+position = Vector3(0, 1.8, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Cottage/Walls"]
+shape = SubResource("Shape_2")
+
+[node name="Surface" type="MeshInstance3D" parent="Cottage/Walls"]
+scale = Vector3(6.45, 3.4, 4.9)
+mesh = SubResource("Mesh_2")
+
+[node name="Roof" type="MeshInstance3D" parent="Cottage"]
+position = Vector3(0, 4.35, 0)
+scale = Vector3(7.25, 1.9, 5.7)
+mesh = SubResource("Mesh_3")
+
+[node name="LeftFascia" type="MeshInstance3D" parent="Cottage"]
+position = Vector3(-1.78, 4.35, 2.83)
+rotation = Vector3(0, 0, 0.47)
+scale = Vector3(4.04, 0.19, 0.18)
+mesh = SubResource("Mesh_4")
+
+[node name="RightFascia" type="MeshInstance3D" parent="Cottage"]
+position = Vector3(1.78, 4.35, 2.83)
+rotation = Vector3(0, 0, -0.47)
+scale = Vector3(4.04, 0.19, 0.18)
+mesh = SubResource("Mesh_4")
+
+[node name="Chimney" type="StaticBody3D" parent="Cottage"]
+position = Vector3(1.95, 4.56, -0.7)
+
+[node name="Collision" type="CollisionShape3D" parent="Cottage/Chimney"]
+shape = SubResource("Shape_3")
+
+[node name="Surface" type="MeshInstance3D" parent="Cottage/Chimney"]
+scale = Vector3(0.67, 1.55, 0.66)
+mesh = SubResource("Mesh_5")
+
+[node name="ChimneyCap" type="MeshInstance3D" parent="Cottage"]
+position = Vector3(1.95, 5.3, -0.7)
+scale = Vector3(0.8, 0.22, 0.8)
+mesh = SubResource("Mesh_6")
+
+[node name="Siding0" type="MeshInstance3D" parent="Cottage"]
+position = Vector3(0, 0.47, 2.482)
+scale = Vector3(6.45, 0.035, 0.08)
+mesh = SubResource("Mesh_7")
+
+[node name="Siding1" type="MeshInstance3D" parent="Cottage"]
+position = Vector3(0, 0.86, 2.482)
+scale = Vector3(6.45, 0.035, 0.08)
+mesh = SubResource("Mesh_7")
+
+[node name="Siding2" type="MeshInstance3D" parent="Cottage"]
+position = Vector3(0, 1.25, 2.482)
+scale = Vector3(6.45, 0.035, 0.08)
+mesh = SubResource("Mesh_7")
+
+[node name="Siding3" type="MeshInstance3D" parent="Cottage"]
+position = Vector3(0, 1.64, 2.482)
+scale = Vector3(6.45, 0.035, 0.08)
+mesh = SubResource("Mesh_7")
+
+[node name="Siding4" type="MeshInstance3D" parent="Cottage"]
+position = Vector3(0, 2.03, 2.482)
+scale = Vector3(6.45, 0.035, 0.08)
+mesh = SubResource("Mesh_7")
+
+[node name="Siding5" type="MeshInstance3D" parent="Cottage"]
+position = Vector3(0, 2.42, 2.482)
+scale = Vector3(6.45, 0.035, 0.08)
+mesh = SubResource("Mesh_7")
+
+[node name="Siding6" type="MeshInstance3D" parent="Cottage"]
+position = Vector3(0, 2.81, 2.482)
+scale = Vector3(6.45, 0.035, 0.08)
+mesh = SubResource("Mesh_7")
+
+[node name="Siding7" type="MeshInstance3D" parent="Cottage"]
+position = Vector3(0, 3.2, 2.482)
+scale = Vector3(6.45, 0.035, 0.08)
+mesh = SubResource("Mesh_7")
+
+[node name="DoorFrame" type="MeshInstance3D" parent="Cottage"]
+position = Vector3(0, 1.35, 2.53)
+scale = Vector3(1.22, 2.45, 0.15)
+mesh = SubResource("Mesh_8")
+
+[node name="FrontDoor" type="MeshInstance3D" parent="Cottage"]
+position = Vector3(0, 1.28, 2.62)
+scale = Vector3(1, 2.28, 0.09)
+mesh = SubResource("Mesh_9")
+
+[node name="DoorInset" type="MeshInstance3D" parent="Cottage"]
+position = Vector3(0, 1.82, 2.68)
+scale = Vector3(0.62, 0.7, 0.035)
+mesh = SubResource("Mesh_10")
+
+[node name="Handle" type="MeshInstance3D" parent="Cottage"]
+position = Vector3(0.32, 1.19, 2.72)
+scale = Vector3(0.09, 0.09, 0.09)
+mesh = SubResource("Mesh_11")
+
+[node name="Step" type="StaticBody3D" parent="Cottage"]
+position = Vector3(0, 0.13, 2.86)
+
+[node name="Collision" type="CollisionShape3D" parent="Cottage/Step"]
+shape = SubResource("Shape_4")
+
+[node name="Surface" type="MeshInstance3D" parent="Cottage/Step"]
+scale = Vector3(1.7, 0.26, 0.72)
+mesh = SubResource("Mesh_12")
+
+[node name="Window1" type="Node3D" parent="Cottage"]
+position = Vector3(-2.04, 1.95, 2.54)
+
+[node name="Trim" type="MeshInstance3D" parent="Cottage/Window1"]
+position = Vector3(0, 0, 0)
+scale = Vector3(1.26, 1.26, 0.15)
+mesh = SubResource("Mesh_13")
+
+[node name="Glass" type="MeshInstance3D" parent="Cottage/Window1"]
+position = Vector3(0, 0, 0.096)
+scale = Vector3(1.04, 1.04, 0.07)
+mesh = SubResource("Mesh_14")
+
+[node name="CenterRail" type="MeshInstance3D" parent="Cottage/Window1"]
+position = Vector3(0, 0, 0.142)
+scale = Vector3(0.075, 1.1, 0.025)
+mesh = SubResource("Mesh_15")
+
+[node name="CrossRail" type="MeshInstance3D" parent="Cottage/Window1"]
+position = Vector3(0, 0, 0.142)
+scale = Vector3(1.1, 0.075, 0.025)
+mesh = SubResource("Mesh_15")
+
+[node name="WindowBox" type="MeshInstance3D" parent="Cottage/Window1"]
+position = Vector3(0, -0.68, 0.13)
+scale = Vector3(1.34, 0.26, 0.28)
+mesh = SubResource("Mesh_16")
+
+[node name="Bloom0" type="MeshInstance3D" parent="Cottage/Window1"]
+position = Vector3(-0.47, -0.49, 0.19)
+scale = Vector3(0.22, 0.18, 0.2)
+mesh = SubResource("Mesh_17")
+
+[node name="Bloom1" type="MeshInstance3D" parent="Cottage/Window1"]
+position = Vector3(-0.24, -0.49, 0.19)
+scale = Vector3(0.22, 0.18, 0.2)
+mesh = SubResource("Mesh_18")
+
+[node name="Bloom2" type="MeshInstance3D" parent="Cottage/Window1"]
+position = Vector3(-0.01, -0.49, 0.19)
+scale = Vector3(0.22, 0.18, 0.2)
+mesh = SubResource("Mesh_19")
+
+[node name="Bloom3" type="MeshInstance3D" parent="Cottage/Window1"]
+position = Vector3(0.22, -0.49, 0.19)
+scale = Vector3(0.22, 0.18, 0.2)
+mesh = SubResource("Mesh_17")
+
+[node name="Bloom4" type="MeshInstance3D" parent="Cottage/Window1"]
+position = Vector3(0.45, -0.49, 0.19)
+scale = Vector3(0.22, 0.18, 0.2)
+mesh = SubResource("Mesh_18")
+
+[node name="Window2" type="Node3D" parent="Cottage"]
+position = Vector3(2.02, 1.95, 2.54)
+
+[node name="Trim" type="MeshInstance3D" parent="Cottage/Window2"]
+position = Vector3(0, 0, 0)
+scale = Vector3(1.26, 1.26, 0.15)
+mesh = SubResource("Mesh_13")
+
+[node name="Glass" type="MeshInstance3D" parent="Cottage/Window2"]
+position = Vector3(0, 0, 0.096)
+scale = Vector3(1.04, 1.04, 0.07)
+mesh = SubResource("Mesh_14")
+
+[node name="CenterRail" type="MeshInstance3D" parent="Cottage/Window2"]
+position = Vector3(0, 0, 0.142)
+scale = Vector3(0.075, 1.1, 0.025)
+mesh = SubResource("Mesh_15")
+
+[node name="CrossRail" type="MeshInstance3D" parent="Cottage/Window2"]
+position = Vector3(0, 0, 0.142)
+scale = Vector3(1.1, 0.075, 0.025)
+mesh = SubResource("Mesh_15")
+
+[node name="WindowBox" type="MeshInstance3D" parent="Cottage/Window2"]
+position = Vector3(0, -0.68, 0.13)
+scale = Vector3(1.34, 0.26, 0.28)
+mesh = SubResource("Mesh_16")
+
+[node name="Bloom0" type="MeshInstance3D" parent="Cottage/Window2"]
+position = Vector3(-0.47, -0.49, 0.19)
+scale = Vector3(0.22, 0.18, 0.2)
+mesh = SubResource("Mesh_17")
+
+[node name="Bloom1" type="MeshInstance3D" parent="Cottage/Window2"]
+position = Vector3(-0.24, -0.49, 0.19)
+scale = Vector3(0.22, 0.18, 0.2)
+mesh = SubResource("Mesh_18")
+
+[node name="Bloom2" type="MeshInstance3D" parent="Cottage/Window2"]
+position = Vector3(-0.01, -0.49, 0.19)
+scale = Vector3(0.22, 0.18, 0.2)
+mesh = SubResource("Mesh_19")
+
+[node name="Bloom3" type="MeshInstance3D" parent="Cottage/Window2"]
+position = Vector3(0.22, -0.49, 0.19)
+scale = Vector3(0.22, 0.18, 0.2)
+mesh = SubResource("Mesh_17")
+
+[node name="Bloom4" type="MeshInstance3D" parent="Cottage/Window2"]
+position = Vector3(0.45, -0.49, 0.19)
+scale = Vector3(0.22, 0.18, 0.2)
+mesh = SubResource("Mesh_18")
+
+[node name="PicketFence" type="Node3D" parent="."]
+
+[node name="Left" type="Node3D" parent="PicketFence"]
+position = Vector3(-13, 0, -3)
+rotation = Vector3(0, 1.571, 0)
+
+[node name="Boundary" type="StaticBody3D" parent="PicketFence/Left"]
+position = Vector3(0, 0.64, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="PicketFence/Left/Boundary"]
+shape = SubResource("Shape_5")
+
+[node name="Surface" type="MeshInstance3D" parent="PicketFence/Left/Boundary"]
+scale = Vector3(32, 1.28, 0.18)
+mesh = SubResource("Mesh_20")
+
+[node name="Picket0" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(-15.6, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket1" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(-14.4, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket2" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(-13.2, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket3" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(-12, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket4" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(-10.8, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket5" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(-9.6, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket6" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(-8.4, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket7" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(-7.2, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket8" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(-6, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket9" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(-4.8, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket10" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(-3.6, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket11" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(-2.4, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket12" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(-1.2, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket13" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(0, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket14" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(1.2, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket15" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(2.4, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket16" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(3.6, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket17" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(4.8, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket18" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(6, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket19" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(7.2, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket20" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(8.4, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket21" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(9.6, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket22" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(10.8, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket23" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(12, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket24" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(13.2, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket25" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(14.4, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket26" type="MeshInstance3D" parent="PicketFence/Left"]
+position = Vector3(15.6, 0.72, -0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Right" type="Node3D" parent="PicketFence"]
+position = Vector3(13, 0, -3)
+rotation = Vector3(0, 1.571, 0)
+
+[node name="Boundary" type="StaticBody3D" parent="PicketFence/Right"]
+position = Vector3(0, 0.64, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="PicketFence/Right/Boundary"]
+shape = SubResource("Shape_5")
+
+[node name="Surface" type="MeshInstance3D" parent="PicketFence/Right/Boundary"]
+scale = Vector3(32, 1.28, 0.18)
+mesh = SubResource("Mesh_20")
+
+[node name="Picket0" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(-15.6, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket1" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(-14.4, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket2" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(-13.2, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket3" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(-12, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket4" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(-10.8, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket5" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(-9.6, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket6" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(-8.4, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket7" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(-7.2, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket8" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(-6, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket9" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(-4.8, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket10" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(-3.6, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket11" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(-2.4, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket12" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(-1.2, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket13" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(0, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket14" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(1.2, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket15" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(2.4, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket16" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(3.6, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket17" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(4.8, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket18" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(6, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket19" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(7.2, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket20" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(8.4, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket21" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(9.6, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket22" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(10.8, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket23" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(12, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket24" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(13.2, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket25" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(14.4, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket26" type="MeshInstance3D" parent="PicketFence/Right"]
+position = Vector3(15.6, 0.72, 0.16)
+scale = Vector3(0.22, 1.45, 0.17)
+mesh = SubResource("Mesh_21")
+
+[node name="Back" type="Node3D" parent="PicketFence"]
+position = Vector3(0, 0, -18)
+
+[node name="Boundary" type="StaticBody3D" parent="PicketFence/Back"]
+position = Vector3(0, 0.64, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="PicketFence/Back/Boundary"]
+shape = SubResource("Shape_6")
+
+[node name="Surface" type="MeshInstance3D" parent="PicketFence/Back/Boundary"]
+scale = Vector3(26, 1.28, 0.18)
+mesh = SubResource("Mesh_20")
+
+[node name="Picket0" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(-12.48, 0.73, 0.12)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket1" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(-11.44, 0.73, 0.12)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket2" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(-10.4, 0.73, 0.12)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket3" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(-9.36, 0.73, 0.12)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket4" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(-8.32, 0.73, 0.12)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket5" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(-7.28, 0.73, 0.12)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket6" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(-6.24, 0.73, 0.12)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket7" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(-5.2, 0.73, 0.12)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket8" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(-4.16, 0.73, 0.12)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket9" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(-3.12, 0.73, 0.12)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket10" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(-2.08, 0.73, 0.12)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket11" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(-1.04, 0.73, 0.12)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket12" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(0, 0.73, 0.12)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket13" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(1.04, 0.73, 0.12)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket14" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(2.08, 0.73, 0.12)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket15" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(3.12, 0.73, 0.12)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket16" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(4.16, 0.73, 0.12)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket17" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(5.2, 0.73, 0.12)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket18" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(6.24, 0.73, 0.12)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket19" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(7.28, 0.73, 0.12)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket20" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(8.32, 0.73, 0.12)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket21" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(9.36, 0.73, 0.12)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket22" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(10.4, 0.73, 0.12)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket23" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(11.44, 0.73, 0.12)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket24" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(12.48, 0.73, 0.12)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Front" type="Node3D" parent="PicketFence"]
+position = Vector3(0, 0, 12)
+
+[node name="Boundary" type="StaticBody3D" parent="PicketFence/Front"]
+position = Vector3(0, 0.64, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="PicketFence/Front/Boundary"]
+shape = SubResource("Shape_7")
+
+[node name="Surface" type="MeshInstance3D" parent="PicketFence/Front/Boundary"]
+scale = Vector3(26, 1.28, 0.22)
+mesh = SubResource("Mesh_20")
+
+[node name="Picket0" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(-12.48, 0.73, -0.13)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket1" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(-11.44, 0.73, -0.13)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket2" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(-10.4, 0.73, -0.13)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket3" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(-9.36, 0.73, -0.13)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket4" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(-8.32, 0.73, -0.13)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket5" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(-7.28, 0.73, -0.13)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket6" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(-6.24, 0.73, -0.13)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket7" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(-5.2, 0.73, -0.13)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket8" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(-4.16, 0.73, -0.13)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket9" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(-3.12, 0.73, -0.13)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket10" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(-2.08, 0.73, -0.13)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket11" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(-1.04, 0.73, -0.13)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket12" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(0, 0.73, -0.13)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket13" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(1.04, 0.73, -0.13)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket14" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(2.08, 0.73, -0.13)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket15" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(3.12, 0.73, -0.13)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket16" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(4.16, 0.73, -0.13)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket17" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(5.2, 0.73, -0.13)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket18" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(6.24, 0.73, -0.13)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket19" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(7.28, 0.73, -0.13)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket20" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(8.32, 0.73, -0.13)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket21" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(9.36, 0.73, -0.13)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket22" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(10.4, 0.73, -0.13)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket23" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(11.44, 0.73, -0.13)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="Picket24" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(12.48, 0.73, -0.13)
+scale = Vector3(0.23, 1.46, 0.19)
+mesh = SubResource("Mesh_21")
+
+[node name="UpperRail" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(0, 1.08, 0)
+scale = Vector3(26, 0.14, 0.36)
+mesh = SubResource("Mesh_22")
+
+[node name="LowerRail" type="MeshInstance3D" parent="PicketFence/Back"]
+position = Vector3(0, 0.38, 0)
+scale = Vector3(26, 0.14, 0.36)
+mesh = SubResource("Mesh_22")
+
+[node name="UpperRail" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(0, 1.08, 0)
+scale = Vector3(26, 0.14, 0.36)
+mesh = SubResource("Mesh_22")
+
+[node name="LowerRail" type="MeshInstance3D" parent="PicketFence/Front"]
+position = Vector3(0, 0.38, 0)
+scale = Vector3(26, 0.14, 0.36)
+mesh = SubResource("Mesh_22")
+
+[node name="GardenPath" type="Node3D" parent="."]
+
+[node name="SteppingStone0" type="MeshInstance3D" parent="GardenPath"]
+position = Vector3(-0.4, 0.012, 7)
+scale = Vector3(1.33, 0.039, 1.01)
+mesh = SubResource("Mesh_23")
+cast_shadow = 0
+
+[node name="SteppingStone1" type="MeshInstance3D" parent="GardenPath"]
+position = Vector3(-0.447, 0.012, 5.61)
+scale = Vector3(1.33, 0.039, 1.01)
+mesh = SubResource("Mesh_24")
+cast_shadow = 0
+
+[node name="SteppingStone2" type="MeshInstance3D" parent="GardenPath"]
+position = Vector3(-0.588, 0.012, 4.22)
+scale = Vector3(1.33, 0.039, 1.01)
+mesh = SubResource("Mesh_25")
+cast_shadow = 0
+
+[node name="SteppingStone3" type="MeshInstance3D" parent="GardenPath"]
+position = Vector3(-0.823, 0.012, 2.83)
+scale = Vector3(1.33, 0.039, 1.01)
+mesh = SubResource("Mesh_23")
+cast_shadow = 0
+
+[node name="SteppingStone4" type="MeshInstance3D" parent="GardenPath"]
+position = Vector3(-1.152, 0.012, 1.44)
+scale = Vector3(1.33, 0.039, 1.01)
+mesh = SubResource("Mesh_24")
+cast_shadow = 0
+
+[node name="SteppingStone5" type="MeshInstance3D" parent="GardenPath"]
+position = Vector3(-1.575, 0.012, 0.05)
+scale = Vector3(1.33, 0.039, 1.01)
+mesh = SubResource("Mesh_25")
+cast_shadow = 0
+
+[node name="SteppingStone6" type="MeshInstance3D" parent="GardenPath"]
+position = Vector3(-2.092, 0.012, -1.34)
+scale = Vector3(1.33, 0.039, 1.01)
+mesh = SubResource("Mesh_23")
+cast_shadow = 0
+
+[node name="SteppingStone7" type="MeshInstance3D" parent="GardenPath"]
+position = Vector3(-2.703, 0.012, -2.73)
+scale = Vector3(1.33, 0.039, 1.01)
+mesh = SubResource("Mesh_24")
+cast_shadow = 0
+
+[node name="SteppingStone8" type="MeshInstance3D" parent="GardenPath"]
+position = Vector3(-3.408, 0.012, -4.12)
+scale = Vector3(1.33, 0.039, 1.01)
+mesh = SubResource("Mesh_25")
+cast_shadow = 0
+
+[node name="SteppingStone9" type="MeshInstance3D" parent="GardenPath"]
+position = Vector3(-4.207, 0.012, -5.51)
+scale = Vector3(1.33, 0.039, 1.01)
+mesh = SubResource("Mesh_23")
+cast_shadow = 0
+
+[node name="SteppingStone10" type="MeshInstance3D" parent="GardenPath"]
+position = Vector3(-5.1, 0.012, -6.9)
+scale = Vector3(1.33, 0.039, 1.01)
+mesh = SubResource("Mesh_24")
+cast_shadow = 0
+
+[node name="Playset" type="Node3D" parent="."]
+position = Vector3(7.35, 0, -7.75)
+
+[node name="Post0" type="StaticBody3D" parent="Playset"]
+position = Vector3(-1, 1.34, -1)
+
+[node name="Collision" type="CollisionShape3D" parent="Playset/Post0"]
+shape = SubResource("Shape_8")
+
+[node name="Surface" type="MeshInstance3D" parent="Playset/Post0"]
+scale = Vector3(0.23, 2.68, 0.23)
+mesh = SubResource("Mesh_26")
+
+[node name="Post1" type="StaticBody3D" parent="Playset"]
+position = Vector3(1, 1.34, -1)
+
+[node name="Collision" type="CollisionShape3D" parent="Playset/Post1"]
+shape = SubResource("Shape_8")
+
+[node name="Surface" type="MeshInstance3D" parent="Playset/Post1"]
+scale = Vector3(0.23, 2.68, 0.23)
+mesh = SubResource("Mesh_26")
+
+[node name="Post2" type="StaticBody3D" parent="Playset"]
+position = Vector3(-1, 1.34, 1)
+
+[node name="Collision" type="CollisionShape3D" parent="Playset/Post2"]
+shape = SubResource("Shape_8")
+
+[node name="Surface" type="MeshInstance3D" parent="Playset/Post2"]
+scale = Vector3(0.23, 2.68, 0.23)
+mesh = SubResource("Mesh_26")
+
+[node name="Post3" type="StaticBody3D" parent="Playset"]
+position = Vector3(1, 1.34, 1)
+
+[node name="Collision" type="CollisionShape3D" parent="Playset/Post3"]
+shape = SubResource("Shape_8")
+
+[node name="Surface" type="MeshInstance3D" parent="Playset/Post3"]
+scale = Vector3(0.23, 2.68, 0.23)
+mesh = SubResource("Mesh_26")
+
+[node name="Platform" type="StaticBody3D" parent="Playset"]
+position = Vector3(0, 1.72, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Playset/Platform"]
+shape = SubResource("Shape_9")
+
+[node name="Surface" type="MeshInstance3D" parent="Playset/Platform"]
+scale = Vector3(2.2, 0.25, 2.2)
+mesh = SubResource("Mesh_27")
+
+[node name="PlaysetRoof" type="MeshInstance3D" parent="Playset"]
+position = Vector3(0, 2.99, 0)
+scale = Vector3(2.65, 0.85, 2.65)
+mesh = SubResource("Mesh_28")
+
+[node name="GuardRail0" type="MeshInstance3D" parent="Playset"]
+position = Vector3(-0.83, 2.03, -0.96)
+scale = Vector3(0.12, 0.53, 0.13)
+mesh = SubResource("Mesh_29")
+
+[node name="GuardRail1" type="MeshInstance3D" parent="Playset"]
+position = Vector3(-0.45, 2.03, -0.96)
+scale = Vector3(0.12, 0.53, 0.13)
+mesh = SubResource("Mesh_29")
+
+[node name="GuardRail2" type="MeshInstance3D" parent="Playset"]
+position = Vector3(0, 2.03, -0.96)
+scale = Vector3(0.12, 0.53, 0.13)
+mesh = SubResource("Mesh_29")
+
+[node name="GuardRail3" type="MeshInstance3D" parent="Playset"]
+position = Vector3(0.45, 2.03, -0.96)
+scale = Vector3(0.12, 0.53, 0.13)
+mesh = SubResource("Mesh_29")
+
+[node name="GuardRail4" type="MeshInstance3D" parent="Playset"]
+position = Vector3(0.83, 2.03, -0.96)
+scale = Vector3(0.12, 0.53, 0.13)
+mesh = SubResource("Mesh_29")
+
+[node name="Slide" type="StaticBody3D" parent="Playset"]
+position = Vector3(0, 0.85, 2.05)
+rotation = Vector3(0.55, 0, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Playset/Slide"]
+shape = SubResource("Shape_10")
+
+[node name="Surface" type="MeshInstance3D" parent="Playset/Slide"]
+scale = Vector3(0.72, 0.17, 2.92)
+mesh = SubResource("Mesh_30")
+
+[node name="SlideRail0" type="MeshInstance3D" parent="Playset"]
+position = Vector3(-0.4, 0.99, 2.04)
+rotation = Vector3(0.55, 0, 0)
+scale = Vector3(0.12, 0.17, 2.93)
+mesh = SubResource("Mesh_31")
+
+[node name="SlideRail1" type="MeshInstance3D" parent="Playset"]
+position = Vector3(0.4, 0.99, 2.04)
+rotation = Vector3(0.55, 0, 0)
+scale = Vector3(0.12, 0.17, 2.93)
+mesh = SubResource("Mesh_31")
+
+[node name="Sandbox" type="MeshInstance3D" parent="Playset"]
+position = Vector3(-3, 0.1, -2.8)
+scale = Vector3(2, 0.2, 2.15)
+mesh = SubResource("Mesh_32")
+
+[node name="SandboxNear" type="StaticBody3D" parent="Playset"]
+position = Vector3(-3, 0.15, -1.78)
+
+[node name="Collision" type="CollisionShape3D" parent="Playset/SandboxNear"]
+shape = SubResource("Shape_11")
+
+[node name="Surface" type="MeshInstance3D" parent="Playset/SandboxNear"]
+scale = Vector3(2.15, 0.25, 0.15)
+mesh = SubResource("Mesh_33")
+
+[node name="SandboxFar" type="StaticBody3D" parent="Playset"]
+position = Vector3(-3, 0.15, -3.82)
+
+[node name="Collision" type="CollisionShape3D" parent="Playset/SandboxFar"]
+shape = SubResource("Shape_11")
+
+[node name="Surface" type="MeshInstance3D" parent="Playset/SandboxFar"]
+scale = Vector3(2.15, 0.25, 0.15)
+mesh = SubResource("Mesh_33")
+
+[node name="SandboxLeft" type="StaticBody3D" parent="Playset"]
+position = Vector3(-4, 0.15, -2.8)
+
+[node name="Collision" type="CollisionShape3D" parent="Playset/SandboxLeft"]
+shape = SubResource("Shape_12")
+
+[node name="Surface" type="MeshInstance3D" parent="Playset/SandboxLeft"]
+scale = Vector3(0.15, 0.25, 2.05)
+mesh = SubResource("Mesh_33")
+
+[node name="SandboxRight" type="StaticBody3D" parent="Playset"]
+position = Vector3(-2, 0.15, -2.8)
+
+[node name="Collision" type="CollisionShape3D" parent="Playset/SandboxRight"]
+shape = SubResource("Shape_12")
+
+[node name="Surface" type="MeshInstance3D" parent="Playset/SandboxRight"]
+scale = Vector3(0.15, 0.25, 2.05)
+mesh = SubResource("Mesh_33")
+
+[node name="Plantings" type="Node3D" parent="."]
+
+[node name="Tree0" type="Node3D" parent="Plantings"]
+position = Vector3(-9, 0, -11)
+
+[node name="Trunk" type="MeshInstance3D" parent="Plantings/Tree0"]
+position = Vector3(0, 1.299, 0)
+scale = Vector3(0.38, 2.599, 0.38)
+mesh = SubResource("Mesh_34")
+
+[node name="TrunkCollision" type="StaticBody3D" parent="Plantings/Tree0"]
+position = Vector3(0, 1.299, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Plantings/Tree0/TrunkCollision"]
+shape = SubResource("TreeShape_0")
+
+[node name="Crown0" type="MeshInstance3D" parent="Plantings/Tree0"]
+position = Vector3(-0.57, 2.399, 0.13)
+scale = Vector3(2.15, 2.05, 2.15)
+mesh = SubResource("Mesh_35")
+
+[node name="Crown1" type="MeshInstance3D" parent="Plantings/Tree0"]
+position = Vector3(0.62, 2.499, 0.22)
+scale = Vector3(2.05, 2.05, 2.05)
+mesh = SubResource("Mesh_36")
+
+[node name="Crown2" type="MeshInstance3D" parent="Plantings/Tree0"]
+position = Vector3(0.1, 3.279, -0.19)
+scale = Vector3(2.3, 2.05, 2.3)
+mesh = SubResource("Mesh_37")
+
+[node name="Crown3" type="MeshInstance3D" parent="Plantings/Tree0"]
+position = Vector3(-0.1, 2.629, -0.65)
+scale = Vector3(1.92, 2.05, 1.92)
+mesh = SubResource("Mesh_38")
+
+[node name="Tree1" type="Node3D" parent="Plantings"]
+position = Vector3(-11.3, 0, -3)
+
+[node name="Trunk" type="MeshInstance3D" parent="Plantings/Tree1"]
+position = Vector3(0, 1.344, 0)
+scale = Vector3(0.38, 2.688, 0.38)
+mesh = SubResource("Mesh_34")
+
+[node name="TrunkCollision" type="StaticBody3D" parent="Plantings/Tree1"]
+position = Vector3(0, 1.344, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Plantings/Tree1/TrunkCollision"]
+shape = SubResource("TreeShape_1")
+
+[node name="Crown0" type="MeshInstance3D" parent="Plantings/Tree1"]
+position = Vector3(-0.57, 2.488, 0.13)
+scale = Vector3(2.15, 2.05, 2.15)
+mesh = SubResource("Mesh_35")
+
+[node name="Crown1" type="MeshInstance3D" parent="Plantings/Tree1"]
+position = Vector3(0.62, 2.588, 0.22)
+scale = Vector3(2.05, 2.05, 2.05)
+mesh = SubResource("Mesh_36")
+
+[node name="Crown2" type="MeshInstance3D" parent="Plantings/Tree1"]
+position = Vector3(0.1, 3.368, -0.19)
+scale = Vector3(2.3, 2.05, 2.3)
+mesh = SubResource("Mesh_37")
+
+[node name="Crown3" type="MeshInstance3D" parent="Plantings/Tree1"]
+position = Vector3(-0.1, 2.718, -0.65)
+scale = Vector3(1.92, 2.05, 1.92)
+mesh = SubResource("Mesh_38")
+
+[node name="Tree2" type="Node3D" parent="Plantings"]
+position = Vector3(-10, 0, 7.5)
+
+[node name="Trunk" type="MeshInstance3D" parent="Plantings/Tree2"]
+position = Vector3(0, 1.114, 0)
+scale = Vector3(0.38, 2.228, 0.38)
+mesh = SubResource("Mesh_34")
+
+[node name="TrunkCollision" type="StaticBody3D" parent="Plantings/Tree2"]
+position = Vector3(0, 1.114, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Plantings/Tree2/TrunkCollision"]
+shape = SubResource("TreeShape_2")
+
+[node name="Crown0" type="MeshInstance3D" parent="Plantings/Tree2"]
+position = Vector3(-0.57, 2.028, 0.13)
+scale = Vector3(2.15, 2.05, 2.15)
+mesh = SubResource("Mesh_35")
+
+[node name="Crown1" type="MeshInstance3D" parent="Plantings/Tree2"]
+position = Vector3(0.62, 2.128, 0.22)
+scale = Vector3(2.05, 2.05, 2.05)
+mesh = SubResource("Mesh_36")
+
+[node name="Crown2" type="MeshInstance3D" parent="Plantings/Tree2"]
+position = Vector3(0.1, 2.908, -0.19)
+scale = Vector3(2.3, 2.05, 2.3)
+mesh = SubResource("Mesh_37")
+
+[node name="Crown3" type="MeshInstance3D" parent="Plantings/Tree2"]
+position = Vector3(-0.1, 2.258, -0.65)
+scale = Vector3(1.92, 2.05, 1.92)
+mesh = SubResource("Mesh_38")
+
+[node name="Tree3" type="Node3D" parent="Plantings"]
+position = Vector3(9, 0, -14)
+
+[node name="Trunk" type="MeshInstance3D" parent="Plantings/Tree3"]
+position = Vector3(0, 1.399, 0)
+scale = Vector3(0.38, 2.799, 0.38)
+mesh = SubResource("Mesh_34")
+
+[node name="TrunkCollision" type="StaticBody3D" parent="Plantings/Tree3"]
+position = Vector3(0, 1.399, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Plantings/Tree3/TrunkCollision"]
+shape = SubResource("TreeShape_3")
+
+[node name="Crown0" type="MeshInstance3D" parent="Plantings/Tree3"]
+position = Vector3(-0.57, 2.599, 0.13)
+scale = Vector3(2.15, 2.05, 2.15)
+mesh = SubResource("Mesh_35")
+
+[node name="Crown1" type="MeshInstance3D" parent="Plantings/Tree3"]
+position = Vector3(0.62, 2.699, 0.22)
+scale = Vector3(2.05, 2.05, 2.05)
+mesh = SubResource("Mesh_36")
+
+[node name="Crown2" type="MeshInstance3D" parent="Plantings/Tree3"]
+position = Vector3(0.1, 3.479, -0.19)
+scale = Vector3(2.3, 2.05, 2.3)
+mesh = SubResource("Mesh_37")
+
+[node name="Crown3" type="MeshInstance3D" parent="Plantings/Tree3"]
+position = Vector3(-0.1, 2.829, -0.65)
+scale = Vector3(1.92, 2.05, 1.92)
+mesh = SubResource("Mesh_38")
+
+[node name="Tree4" type="Node3D" parent="Plantings"]
+position = Vector3(11.5, 0, -1)
+
+[node name="Trunk" type="MeshInstance3D" parent="Plantings/Tree4"]
+position = Vector3(0, 1.118, 0)
+scale = Vector3(0.38, 2.236, 0.38)
+mesh = SubResource("Mesh_34")
+
+[node name="TrunkCollision" type="StaticBody3D" parent="Plantings/Tree4"]
+position = Vector3(0, 1.118, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Plantings/Tree4/TrunkCollision"]
+shape = SubResource("TreeShape_4")
+
+[node name="Crown0" type="MeshInstance3D" parent="Plantings/Tree4"]
+position = Vector3(-0.57, 2.036, 0.13)
+scale = Vector3(2.15, 2.05, 2.15)
+mesh = SubResource("Mesh_35")
+
+[node name="Crown1" type="MeshInstance3D" parent="Plantings/Tree4"]
+position = Vector3(0.62, 2.136, 0.22)
+scale = Vector3(2.05, 2.05, 2.05)
+mesh = SubResource("Mesh_36")
+
+[node name="Crown2" type="MeshInstance3D" parent="Plantings/Tree4"]
+position = Vector3(0.1, 2.916, -0.19)
+scale = Vector3(2.3, 2.05, 2.3)
+mesh = SubResource("Mesh_37")
+
+[node name="Crown3" type="MeshInstance3D" parent="Plantings/Tree4"]
+position = Vector3(-0.1, 2.266, -0.65)
+scale = Vector3(1.92, 2.05, 1.92)
+mesh = SubResource("Mesh_38")
+
+[node name="Tree5" type="Node3D" parent="Plantings"]
+position = Vector3(10, 0, 7)
+
+[node name="Trunk" type="MeshInstance3D" parent="Plantings/Tree5"]
+position = Vector3(0, 1.285, 0)
+scale = Vector3(0.38, 2.57, 0.38)
+mesh = SubResource("Mesh_34")
+
+[node name="TrunkCollision" type="StaticBody3D" parent="Plantings/Tree5"]
+position = Vector3(0, 1.285, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Plantings/Tree5/TrunkCollision"]
+shape = SubResource("TreeShape_5")
+
+[node name="Crown0" type="MeshInstance3D" parent="Plantings/Tree5"]
+position = Vector3(-0.57, 2.37, 0.13)
+scale = Vector3(2.15, 2.05, 2.15)
+mesh = SubResource("Mesh_35")
+
+[node name="Crown1" type="MeshInstance3D" parent="Plantings/Tree5"]
+position = Vector3(0.62, 2.47, 0.22)
+scale = Vector3(2.05, 2.05, 2.05)
+mesh = SubResource("Mesh_36")
+
+[node name="Crown2" type="MeshInstance3D" parent="Plantings/Tree5"]
+position = Vector3(0.1, 3.25, -0.19)
+scale = Vector3(2.3, 2.05, 2.3)
+mesh = SubResource("Mesh_37")
+
+[node name="Crown3" type="MeshInstance3D" parent="Plantings/Tree5"]
+position = Vector3(-0.1, 2.6, -0.65)
+scale = Vector3(1.92, 2.05, 1.92)
+mesh = SubResource("Mesh_38")
+
+[node name="Tree6" type="Node3D" parent="Plantings"]
+position = Vector3(-2, 0, -15)
+
+[node name="Trunk" type="MeshInstance3D" parent="Plantings/Tree6"]
+position = Vector3(0, 1.082, 0)
+scale = Vector3(0.38, 2.164, 0.38)
+mesh = SubResource("Mesh_34")
+
+[node name="TrunkCollision" type="StaticBody3D" parent="Plantings/Tree6"]
+position = Vector3(0, 1.082, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Plantings/Tree6/TrunkCollision"]
+shape = SubResource("TreeShape_6")
+
+[node name="Crown0" type="MeshInstance3D" parent="Plantings/Tree6"]
+position = Vector3(-0.57, 1.964, 0.13)
+scale = Vector3(2.15, 2.05, 2.15)
+mesh = SubResource("Mesh_35")
+
+[node name="Crown1" type="MeshInstance3D" parent="Plantings/Tree6"]
+position = Vector3(0.62, 2.064, 0.22)
+scale = Vector3(2.05, 2.05, 2.05)
+mesh = SubResource("Mesh_36")
+
+[node name="Crown2" type="MeshInstance3D" parent="Plantings/Tree6"]
+position = Vector3(0.1, 2.844, -0.19)
+scale = Vector3(2.3, 2.05, 2.3)
+mesh = SubResource("Mesh_37")
+
+[node name="Crown3" type="MeshInstance3D" parent="Plantings/Tree6"]
+position = Vector3(-0.1, 2.194, -0.65)
+scale = Vector3(1.92, 2.05, 1.92)
+mesh = SubResource("Mesh_38")
+
+[node name="Tree7" type="Node3D" parent="Plantings"]
+position = Vector3(3, 0, -15.4)
+
+[node name="Trunk" type="MeshInstance3D" parent="Plantings/Tree7"]
+position = Vector3(0, 1.315, 0)
+scale = Vector3(0.38, 2.63, 0.38)
+mesh = SubResource("Mesh_34")
+
+[node name="TrunkCollision" type="StaticBody3D" parent="Plantings/Tree7"]
+position = Vector3(0, 1.315, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Plantings/Tree7/TrunkCollision"]
+shape = SubResource("TreeShape_7")
+
+[node name="Crown0" type="MeshInstance3D" parent="Plantings/Tree7"]
+position = Vector3(-0.57, 2.43, 0.13)
+scale = Vector3(2.15, 2.05, 2.15)
+mesh = SubResource("Mesh_35")
+
+[node name="Crown1" type="MeshInstance3D" parent="Plantings/Tree7"]
+position = Vector3(0.62, 2.53, 0.22)
+scale = Vector3(2.05, 2.05, 2.05)
+mesh = SubResource("Mesh_36")
+
+[node name="Crown2" type="MeshInstance3D" parent="Plantings/Tree7"]
+position = Vector3(0.1, 3.31, -0.19)
+scale = Vector3(2.3, 2.05, 2.3)
+mesh = SubResource("Mesh_37")
+
+[node name="Crown3" type="MeshInstance3D" parent="Plantings/Tree7"]
+position = Vector3(-0.1, 2.66, -0.65)
+scale = Vector3(1.92, 2.05, 1.92)
+mesh = SubResource("Mesh_38")
+
+[node name="Shrub0" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(9.105, 0.26, 2.224)
+scale = Vector3(0.754, 0.59, 0.5655)
+mesh = SubResource("Mesh_39")
+
+[node name="Shrub1" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-11.56, 0.26, -4.803)
+scale = Vector3(0.8289, 0.59, 0.6216)
+mesh = SubResource("Mesh_40")
+
+[node name="Shrub2" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(12.45, 0.26, -13.44)
+scale = Vector3(0.644, 0.59, 0.483)
+mesh = SubResource("Mesh_41")
+
+[node name="Shrub3" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-12.33, 0.26, 3.087)
+scale = Vector3(0.6054, 0.59, 0.4541)
+mesh = SubResource("Mesh_39")
+
+[node name="Shrub4" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(9.718, 0.26, 8.755)
+scale = Vector3(0.4151, 0.59, 0.3113)
+mesh = SubResource("Mesh_40")
+
+[node name="Shrub5" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-11.54, 0.26, 5.846)
+scale = Vector3(0.4536, 0.59, 0.3402)
+mesh = SubResource("Mesh_41")
+
+[node name="Shrub6" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(9.807, 0.26, -8.408)
+scale = Vector3(0.6573, 0.59, 0.493)
+mesh = SubResource("Mesh_39")
+
+[node name="Shrub7" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-9.968, 0.26, 7.183)
+scale = Vector3(0.8601, 0.59, 0.645)
+mesh = SubResource("Mesh_40")
+
+[node name="Shrub8" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(9.765, 0.26, 7.212)
+scale = Vector3(0.4069, 0.59, 0.3052)
+mesh = SubResource("Mesh_41")
+
+[node name="Shrub9" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-8.888, 0.26, 1.126)
+scale = Vector3(0.7935, 0.59, 0.5951)
+mesh = SubResource("Mesh_39")
+
+[node name="Shrub10" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(11.78, 0.26, 9.787)
+scale = Vector3(0.8257, 0.59, 0.6192)
+mesh = SubResource("Mesh_40")
+
+[node name="Shrub11" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-9.566, 0.26, 3.184)
+scale = Vector3(0.8601, 0.59, 0.645)
+mesh = SubResource("Mesh_41")
+
+[node name="Shrub12" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(8.874, 0.26, -3.398)
+scale = Vector3(0.4518, 0.59, 0.3388)
+mesh = SubResource("Mesh_39")
+
+[node name="Shrub13" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-9.072, 0.26, -3.792)
+scale = Vector3(0.7253, 0.59, 0.544)
+mesh = SubResource("Mesh_40")
+
+[node name="Shrub14" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(12.4, 0.26, -13.02)
+scale = Vector3(0.6379, 0.59, 0.4784)
+mesh = SubResource("Mesh_41")
+
+[node name="Shrub15" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-12.49, 0.26, 3.773)
+scale = Vector3(0.652, 0.59, 0.489)
+mesh = SubResource("Mesh_39")
+
+[node name="Shrub16" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(9.47, 0.26, 0.2206)
+scale = Vector3(0.5083, 0.59, 0.3812)
+mesh = SubResource("Mesh_40")
+
+[node name="Shrub17" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-11.08, 0.26, 0.6904)
+scale = Vector3(0.5774, 0.59, 0.433)
+mesh = SubResource("Mesh_41")
+
+[node name="Shrub18" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(11.68, 0.26, -5.806)
+scale = Vector3(0.6185, 0.59, 0.4639)
+mesh = SubResource("Mesh_39")
+
+[node name="Shrub19" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-11.83, 0.26, -9.861)
+scale = Vector3(0.4683, 0.59, 0.3512)
+mesh = SubResource("Mesh_40")
+
+[node name="Shrub20" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(10.8, 0.26, -4.984)
+scale = Vector3(0.8333, 0.59, 0.625)
+mesh = SubResource("Mesh_41")
+
+[node name="Shrub21" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-9.496, 0.26, -6.66)
+scale = Vector3(0.4006, 0.59, 0.3005)
+mesh = SubResource("Mesh_39")
+
+[node name="Shrub22" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(10.3, 0.26, -8.217)
+scale = Vector3(0.6078, 0.59, 0.4559)
+mesh = SubResource("Mesh_40")
+
+[node name="Shrub23" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-11.56, 0.26, -15.51)
+scale = Vector3(0.8943, 0.59, 0.6707)
+mesh = SubResource("Mesh_41")
+
+[node name="Shrub24" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(11.35, 0.26, 5)
+scale = Vector3(0.6556, 0.59, 0.4917)
+mesh = SubResource("Mesh_39")
+
+[node name="Shrub25" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-10.81, 0.26, -5.646)
+scale = Vector3(0.58, 0.59, 0.435)
+mesh = SubResource("Mesh_40")
+
+[node name="Shrub26" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(9.383, 0.26, -8.471)
+scale = Vector3(0.5257, 0.59, 0.3943)
+mesh = SubResource("Mesh_41")
+
+[node name="Shrub27" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-9.845, 0.26, 7.541)
+scale = Vector3(0.7932, 0.59, 0.5949)
+mesh = SubResource("Mesh_39")
+
+[node name="Shrub28" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(11.06, 0.26, -16.04)
+scale = Vector3(0.509, 0.59, 0.3818)
+mesh = SubResource("Mesh_40")
+
+[node name="Shrub29" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-10.67, 0.26, 1.841)
+scale = Vector3(0.5922, 0.59, 0.4442)
+mesh = SubResource("Mesh_41")
+
+[node name="Shrub30" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(11.03, 0.26, 7.486)
+scale = Vector3(0.5118, 0.59, 0.3838)
+mesh = SubResource("Mesh_39")
+
+[node name="Shrub31" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-10.03, 0.26, 3.646)
+scale = Vector3(0.5388, 0.59, 0.4041)
+mesh = SubResource("Mesh_40")
+
+[node name="Shrub32" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(11.39, 0.26, -5.976)
+scale = Vector3(0.3803, 0.59, 0.2852)
+mesh = SubResource("Mesh_41")
+
+[node name="Shrub33" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-10.35, 0.26, -14.7)
+scale = Vector3(0.7859, 0.59, 0.5894)
+mesh = SubResource("Mesh_39")
+
+[node name="Shrub34" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(11.88, 0.26, -2.467)
+scale = Vector3(0.8466, 0.59, 0.635)
+mesh = SubResource("Mesh_40")
+
+[node name="Flowers0" type="Node3D" parent="Plantings"]
+position = Vector3(-8.6, 0, -7.65)
+
+[node name="Soil" type="MeshInstance3D" parent="Plantings/Flowers0"]
+position = Vector3(0, 0.012, 0)
+scale = Vector3(1.7, 0.045, 0.75)
+mesh = SubResource("Mesh_42")
+cast_shadow = 0
+
+[node name="Stem0" type="MeshInstance3D" parent="Plantings/Flowers0"]
+position = Vector3(-0.4017, 0.09932, -0.02606)
+scale = Vector3(0.038, 0.1986, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower0" type="MeshInstance3D" parent="Plantings/Flowers0"]
+position = Vector3(-0.4017, 0.1986, -0.02606)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_44")
+
+[node name="Stem1" type="MeshInstance3D" parent="Plantings/Flowers0"]
+position = Vector3(-0.6319, 0.08574, 0.1557)
+scale = Vector3(0.038, 0.1715, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower1" type="MeshInstance3D" parent="Plantings/Flowers0"]
+position = Vector3(-0.6319, 0.1715, 0.1557)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_45")
+
+[node name="Stem2" type="MeshInstance3D" parent="Plantings/Flowers0"]
+position = Vector3(0.6083, 0.1571, 0.02725)
+scale = Vector3(0.038, 0.3142, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower2" type="MeshInstance3D" parent="Plantings/Flowers0"]
+position = Vector3(0.6083, 0.3142, 0.02725)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_46")
+
+[node name="Stem3" type="MeshInstance3D" parent="Plantings/Flowers0"]
+position = Vector3(-0.6306, 0.1673, 0.1955)
+scale = Vector3(0.038, 0.3346, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower3" type="MeshInstance3D" parent="Plantings/Flowers0"]
+position = Vector3(-0.6306, 0.3346, 0.1955)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_47")
+
+[node name="Stem4" type="MeshInstance3D" parent="Plantings/Flowers0"]
+position = Vector3(-0.5546, 0.09549, -0.1522)
+scale = Vector3(0.038, 0.191, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower4" type="MeshInstance3D" parent="Plantings/Flowers0"]
+position = Vector3(-0.5546, 0.191, -0.1522)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_44")
+
+[node name="Stem5" type="MeshInstance3D" parent="Plantings/Flowers0"]
+position = Vector3(0.005687, 0.1678, -0.2022)
+scale = Vector3(0.038, 0.3357, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower5" type="MeshInstance3D" parent="Plantings/Flowers0"]
+position = Vector3(0.005687, 0.3357, -0.2022)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_45")
+
+[node name="Stem6" type="MeshInstance3D" parent="Plantings/Flowers0"]
+position = Vector3(-0.004989, 0.108, 0.09796)
+scale = Vector3(0.038, 0.216, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower6" type="MeshInstance3D" parent="Plantings/Flowers0"]
+position = Vector3(-0.004989, 0.216, 0.09796)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_46")
+
+[node name="Stem7" type="MeshInstance3D" parent="Plantings/Flowers0"]
+position = Vector3(0.2157, 0.1513, -0.02229)
+scale = Vector3(0.038, 0.3026, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower7" type="MeshInstance3D" parent="Plantings/Flowers0"]
+position = Vector3(0.2157, 0.3026, -0.02229)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_47")
+
+[node name="Stem8" type="MeshInstance3D" parent="Plantings/Flowers0"]
+position = Vector3(-0.125, 0.1731, 0.2351)
+scale = Vector3(0.038, 0.3462, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower8" type="MeshInstance3D" parent="Plantings/Flowers0"]
+position = Vector3(-0.125, 0.3462, 0.2351)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_44")
+
+[node name="Flowers1" type="Node3D" parent="Plantings"]
+position = Vector3(-3.65, 0, -6.3)
+
+[node name="Soil" type="MeshInstance3D" parent="Plantings/Flowers1"]
+position = Vector3(0, 0.012, 0)
+scale = Vector3(1.7, 0.045, 0.75)
+mesh = SubResource("Mesh_42")
+cast_shadow = 0
+
+[node name="Stem0" type="MeshInstance3D" parent="Plantings/Flowers1"]
+position = Vector3(0.4658, 0.101, -0.0762)
+scale = Vector3(0.038, 0.202, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower0" type="MeshInstance3D" parent="Plantings/Flowers1"]
+position = Vector3(0.4658, 0.202, -0.0762)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_44")
+
+[node name="Stem1" type="MeshInstance3D" parent="Plantings/Flowers1"]
+position = Vector3(-0.4853, 0.1864, -0.1768)
+scale = Vector3(0.038, 0.3728, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower1" type="MeshInstance3D" parent="Plantings/Flowers1"]
+position = Vector3(-0.4853, 0.3728, -0.1768)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_45")
+
+[node name="Stem2" type="MeshInstance3D" parent="Plantings/Flowers1"]
+position = Vector3(-0.305, 0.1055, 0.1779)
+scale = Vector3(0.038, 0.2111, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower2" type="MeshInstance3D" parent="Plantings/Flowers1"]
+position = Vector3(-0.305, 0.2111, 0.1779)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_46")
+
+[node name="Stem3" type="MeshInstance3D" parent="Plantings/Flowers1"]
+position = Vector3(0.1676, 0.1138, -0.1204)
+scale = Vector3(0.038, 0.2276, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower3" type="MeshInstance3D" parent="Plantings/Flowers1"]
+position = Vector3(0.1676, 0.2276, -0.1204)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_47")
+
+[node name="Stem4" type="MeshInstance3D" parent="Plantings/Flowers1"]
+position = Vector3(0.3466, 0.184, 0.05202)
+scale = Vector3(0.038, 0.3681, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower4" type="MeshInstance3D" parent="Plantings/Flowers1"]
+position = Vector3(0.3466, 0.3681, 0.05202)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_44")
+
+[node name="Stem5" type="MeshInstance3D" parent="Plantings/Flowers1"]
+position = Vector3(-0.3676, 0.08691, -0.1102)
+scale = Vector3(0.038, 0.1738, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower5" type="MeshInstance3D" parent="Plantings/Flowers1"]
+position = Vector3(-0.3676, 0.1738, -0.1102)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_45")
+
+[node name="Stem6" type="MeshInstance3D" parent="Plantings/Flowers1"]
+position = Vector3(-0.4004, 0.142, 0.2307)
+scale = Vector3(0.038, 0.284, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower6" type="MeshInstance3D" parent="Plantings/Flowers1"]
+position = Vector3(-0.4004, 0.284, 0.2307)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_46")
+
+[node name="Stem7" type="MeshInstance3D" parent="Plantings/Flowers1"]
+position = Vector3(-0.03429, 0.1636, -0.0764)
+scale = Vector3(0.038, 0.3271, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower7" type="MeshInstance3D" parent="Plantings/Flowers1"]
+position = Vector3(-0.03429, 0.3271, -0.0764)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_47")
+
+[node name="Stem8" type="MeshInstance3D" parent="Plantings/Flowers1"]
+position = Vector3(0.2648, 0.08509, -0.1653)
+scale = Vector3(0.038, 0.1702, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower8" type="MeshInstance3D" parent="Plantings/Flowers1"]
+position = Vector3(0.2648, 0.1702, -0.1653)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_44")
+
+[node name="Flowers2" type="Node3D" parent="Plantings"]
+position = Vector3(4.6, 0, -1.9)
+
+[node name="Soil" type="MeshInstance3D" parent="Plantings/Flowers2"]
+position = Vector3(0, 0.012, 0)
+scale = Vector3(1.7, 0.045, 0.75)
+mesh = SubResource("Mesh_42")
+cast_shadow = 0
+
+[node name="Stem0" type="MeshInstance3D" parent="Plantings/Flowers2"]
+position = Vector3(-0.4571, 0.1606, 0.1522)
+scale = Vector3(0.038, 0.3212, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower0" type="MeshInstance3D" parent="Plantings/Flowers2"]
+position = Vector3(-0.4571, 0.3212, 0.1522)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_44")
+
+[node name="Stem1" type="MeshInstance3D" parent="Plantings/Flowers2"]
+position = Vector3(-0.383, 0.1138, -0.1276)
+scale = Vector3(0.038, 0.2276, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower1" type="MeshInstance3D" parent="Plantings/Flowers2"]
+position = Vector3(-0.383, 0.2276, -0.1276)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_45")
+
+[node name="Stem2" type="MeshInstance3D" parent="Plantings/Flowers2"]
+position = Vector3(0.251, 0.1062, 0.1192)
+scale = Vector3(0.038, 0.2124, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower2" type="MeshInstance3D" parent="Plantings/Flowers2"]
+position = Vector3(0.251, 0.2124, 0.1192)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_46")
+
+[node name="Stem3" type="MeshInstance3D" parent="Plantings/Flowers2"]
+position = Vector3(-0.2394, 0.184, -0.1261)
+scale = Vector3(0.038, 0.368, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower3" type="MeshInstance3D" parent="Plantings/Flowers2"]
+position = Vector3(-0.2394, 0.368, -0.1261)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_47")
+
+[node name="Stem4" type="MeshInstance3D" parent="Plantings/Flowers2"]
+position = Vector3(0.07241, 0.1066, 0.2111)
+scale = Vector3(0.038, 0.2133, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower4" type="MeshInstance3D" parent="Plantings/Flowers2"]
+position = Vector3(0.07241, 0.2133, 0.2111)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_44")
+
+[node name="Stem5" type="MeshInstance3D" parent="Plantings/Flowers2"]
+position = Vector3(0.1856, 0.1825, 0.03303)
+scale = Vector3(0.038, 0.365, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower5" type="MeshInstance3D" parent="Plantings/Flowers2"]
+position = Vector3(0.1856, 0.365, 0.03303)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_45")
+
+[node name="Stem6" type="MeshInstance3D" parent="Plantings/Flowers2"]
+position = Vector3(-0.1897, 0.1699, -0.1303)
+scale = Vector3(0.038, 0.3399, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower6" type="MeshInstance3D" parent="Plantings/Flowers2"]
+position = Vector3(-0.1897, 0.3399, -0.1303)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_46")
+
+[node name="Stem7" type="MeshInstance3D" parent="Plantings/Flowers2"]
+position = Vector3(0.6338, 0.1166, 0.00423)
+scale = Vector3(0.038, 0.2332, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower7" type="MeshInstance3D" parent="Plantings/Flowers2"]
+position = Vector3(0.6338, 0.2332, 0.00423)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_47")
+
+[node name="Stem8" type="MeshInstance3D" parent="Plantings/Flowers2"]
+position = Vector3(-0.5807, 0.1818, -0.02676)
+scale = Vector3(0.038, 0.3635, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower8" type="MeshInstance3D" parent="Plantings/Flowers2"]
+position = Vector3(-0.5807, 0.3635, -0.02676)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_44")
+
+[node name="Flowers3" type="Node3D" parent="Plantings"]
+position = Vector3(5.8, 0, 4.1)
+
+[node name="Soil" type="MeshInstance3D" parent="Plantings/Flowers3"]
+position = Vector3(0, 0.012, 0)
+scale = Vector3(1.7, 0.045, 0.75)
+mesh = SubResource("Mesh_42")
+cast_shadow = 0
+
+[node name="Stem0" type="MeshInstance3D" parent="Plantings/Flowers3"]
+position = Vector3(-0.1998, 0.1421, -0.02463)
+scale = Vector3(0.038, 0.2842, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower0" type="MeshInstance3D" parent="Plantings/Flowers3"]
+position = Vector3(-0.1998, 0.2842, -0.02463)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_44")
+
+[node name="Stem1" type="MeshInstance3D" parent="Plantings/Flowers3"]
+position = Vector3(-0.367, 0.1371, -0.1879)
+scale = Vector3(0.038, 0.2742, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower1" type="MeshInstance3D" parent="Plantings/Flowers3"]
+position = Vector3(-0.367, 0.2742, -0.1879)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_45")
+
+[node name="Stem2" type="MeshInstance3D" parent="Plantings/Flowers3"]
+position = Vector3(0.6542, 0.1132, 0.1785)
+scale = Vector3(0.038, 0.2264, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower2" type="MeshInstance3D" parent="Plantings/Flowers3"]
+position = Vector3(0.6542, 0.2264, 0.1785)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_46")
+
+[node name="Stem3" type="MeshInstance3D" parent="Plantings/Flowers3"]
+position = Vector3(0.398, 0.1442, 0.1593)
+scale = Vector3(0.038, 0.2883, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower3" type="MeshInstance3D" parent="Plantings/Flowers3"]
+position = Vector3(0.398, 0.2883, 0.1593)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_47")
+
+[node name="Stem4" type="MeshInstance3D" parent="Plantings/Flowers3"]
+position = Vector3(-0.1967, 0.1574, -0.146)
+scale = Vector3(0.038, 0.3148, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower4" type="MeshInstance3D" parent="Plantings/Flowers3"]
+position = Vector3(-0.1967, 0.3148, -0.146)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_44")
+
+[node name="Stem5" type="MeshInstance3D" parent="Plantings/Flowers3"]
+position = Vector3(0.261, 0.09555, -0.1374)
+scale = Vector3(0.038, 0.1911, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower5" type="MeshInstance3D" parent="Plantings/Flowers3"]
+position = Vector3(0.261, 0.1911, -0.1374)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_45")
+
+[node name="Stem6" type="MeshInstance3D" parent="Plantings/Flowers3"]
+position = Vector3(-0.5404, 0.1774, 0.1576)
+scale = Vector3(0.038, 0.3548, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower6" type="MeshInstance3D" parent="Plantings/Flowers3"]
+position = Vector3(-0.5404, 0.3548, 0.1576)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_46")
+
+[node name="Stem7" type="MeshInstance3D" parent="Plantings/Flowers3"]
+position = Vector3(0.02358, 0.1578, 0.05325)
+scale = Vector3(0.038, 0.3156, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower7" type="MeshInstance3D" parent="Plantings/Flowers3"]
+position = Vector3(0.02358, 0.3156, 0.05325)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_47")
+
+[node name="Stem8" type="MeshInstance3D" parent="Plantings/Flowers3"]
+position = Vector3(-0.4804, 0.1293, 0.009364)
+scale = Vector3(0.038, 0.2586, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower8" type="MeshInstance3D" parent="Plantings/Flowers3"]
+position = Vector3(-0.4804, 0.2586, 0.009364)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_44")
+
+[node name="Flowers4" type="Node3D" parent="Plantings"]
+position = Vector3(-5.25, 0, 3.6)
+
+[node name="Soil" type="MeshInstance3D" parent="Plantings/Flowers4"]
+position = Vector3(0, 0.012, 0)
+scale = Vector3(1.7, 0.045, 0.75)
+mesh = SubResource("Mesh_42")
+cast_shadow = 0
+
+[node name="Stem0" type="MeshInstance3D" parent="Plantings/Flowers4"]
+position = Vector3(0.5173, 0.1732, -0.1613)
+scale = Vector3(0.038, 0.3463, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower0" type="MeshInstance3D" parent="Plantings/Flowers4"]
+position = Vector3(0.5173, 0.3463, -0.1613)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_44")
+
+[node name="Stem1" type="MeshInstance3D" parent="Plantings/Flowers4"]
+position = Vector3(-0.5009, 0.1781, 0.0531)
+scale = Vector3(0.038, 0.3561, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower1" type="MeshInstance3D" parent="Plantings/Flowers4"]
+position = Vector3(-0.5009, 0.3561, 0.0531)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_45")
+
+[node name="Stem2" type="MeshInstance3D" parent="Plantings/Flowers4"]
+position = Vector3(-0.5934, 0.08049, -0.007872)
+scale = Vector3(0.038, 0.161, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower2" type="MeshInstance3D" parent="Plantings/Flowers4"]
+position = Vector3(-0.5934, 0.161, -0.007872)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_46")
+
+[node name="Stem3" type="MeshInstance3D" parent="Plantings/Flowers4"]
+position = Vector3(0.01281, 0.1856, -0.006888)
+scale = Vector3(0.038, 0.3711, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower3" type="MeshInstance3D" parent="Plantings/Flowers4"]
+position = Vector3(0.01281, 0.3711, -0.006888)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_47")
+
+[node name="Stem4" type="MeshInstance3D" parent="Plantings/Flowers4"]
+position = Vector3(-0.01947, 0.1602, 0.1966)
+scale = Vector3(0.038, 0.3204, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower4" type="MeshInstance3D" parent="Plantings/Flowers4"]
+position = Vector3(-0.01947, 0.3204, 0.1966)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_44")
+
+[node name="Stem5" type="MeshInstance3D" parent="Plantings/Flowers4"]
+position = Vector3(0.4785, 0.09053, -0.07191)
+scale = Vector3(0.038, 0.1811, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower5" type="MeshInstance3D" parent="Plantings/Flowers4"]
+position = Vector3(0.4785, 0.1811, -0.07191)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_45")
+
+[node name="Stem6" type="MeshInstance3D" parent="Plantings/Flowers4"]
+position = Vector3(0.1925, 0.1489, -0.1861)
+scale = Vector3(0.038, 0.2978, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower6" type="MeshInstance3D" parent="Plantings/Flowers4"]
+position = Vector3(0.1925, 0.2978, -0.1861)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_46")
+
+[node name="Stem7" type="MeshInstance3D" parent="Plantings/Flowers4"]
+position = Vector3(-0.449, 0.1643, 0.05009)
+scale = Vector3(0.038, 0.3286, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower7" type="MeshInstance3D" parent="Plantings/Flowers4"]
+position = Vector3(-0.449, 0.3286, 0.05009)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_47")
+
+[node name="Stem8" type="MeshInstance3D" parent="Plantings/Flowers4"]
+position = Vector3(0.646, 0.09923, -0.1434)
+scale = Vector3(0.038, 0.1985, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower8" type="MeshInstance3D" parent="Plantings/Flowers4"]
+position = Vector3(0.646, 0.1985, -0.1434)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_44")
+
+[node name="Flowers5" type="Node3D" parent="Plantings"]
+position = Vector3(2.2, 0, -10.5)
+
+[node name="Soil" type="MeshInstance3D" parent="Plantings/Flowers5"]
+position = Vector3(0, 0.012, 0)
+scale = Vector3(1.7, 0.045, 0.75)
+mesh = SubResource("Mesh_42")
+cast_shadow = 0
+
+[node name="Stem0" type="MeshInstance3D" parent="Plantings/Flowers5"]
+position = Vector3(-0.1107, 0.108, 0.2275)
+scale = Vector3(0.038, 0.216, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower0" type="MeshInstance3D" parent="Plantings/Flowers5"]
+position = Vector3(-0.1107, 0.216, 0.2275)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_44")
+
+[node name="Stem1" type="MeshInstance3D" parent="Plantings/Flowers5"]
+position = Vector3(-0.03486, 0.08682, -0.05698)
+scale = Vector3(0.038, 0.1736, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower1" type="MeshInstance3D" parent="Plantings/Flowers5"]
+position = Vector3(-0.03486, 0.1736, -0.05698)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_45")
+
+[node name="Stem2" type="MeshInstance3D" parent="Plantings/Flowers5"]
+position = Vector3(0.05522, 0.1317, -0.09271)
+scale = Vector3(0.038, 0.2634, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower2" type="MeshInstance3D" parent="Plantings/Flowers5"]
+position = Vector3(0.05522, 0.2634, -0.09271)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_46")
+
+[node name="Stem3" type="MeshInstance3D" parent="Plantings/Flowers5"]
+position = Vector3(0.335, 0.1069, 0.08028)
+scale = Vector3(0.038, 0.2139, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower3" type="MeshInstance3D" parent="Plantings/Flowers5"]
+position = Vector3(0.335, 0.2139, 0.08028)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_47")
+
+[node name="Stem4" type="MeshInstance3D" parent="Plantings/Flowers5"]
+position = Vector3(0.2066, 0.1641, 0.01755)
+scale = Vector3(0.038, 0.3282, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower4" type="MeshInstance3D" parent="Plantings/Flowers5"]
+position = Vector3(0.2066, 0.3282, 0.01755)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_44")
+
+[node name="Stem5" type="MeshInstance3D" parent="Plantings/Flowers5"]
+position = Vector3(-0.6952, 0.154, -0.1051)
+scale = Vector3(0.038, 0.308, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower5" type="MeshInstance3D" parent="Plantings/Flowers5"]
+position = Vector3(-0.6952, 0.308, -0.1051)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_45")
+
+[node name="Stem6" type="MeshInstance3D" parent="Plantings/Flowers5"]
+position = Vector3(0.08036, 0.1382, 0.002102)
+scale = Vector3(0.038, 0.2764, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower6" type="MeshInstance3D" parent="Plantings/Flowers5"]
+position = Vector3(0.08036, 0.2764, 0.002102)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_46")
+
+[node name="Stem7" type="MeshInstance3D" parent="Plantings/Flowers5"]
+position = Vector3(0.1645, 0.1718, 0.1132)
+scale = Vector3(0.038, 0.3436, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower7" type="MeshInstance3D" parent="Plantings/Flowers5"]
+position = Vector3(0.1645, 0.3436, 0.1132)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_47")
+
+[node name="Stem8" type="MeshInstance3D" parent="Plantings/Flowers5"]
+position = Vector3(0.3897, 0.1433, 0.1952)
+scale = Vector3(0.038, 0.2866, 0.038)
+mesh = SubResource("Mesh_43")
+
+[node name="Flower8" type="MeshInstance3D" parent="Plantings/Flowers5"]
+position = Vector3(0.3897, 0.2866, 0.1952)
+scale = Vector3(0.18, 0.11, 0.18)
+mesh = SubResource("Mesh_44")
+
+[node name="FarGrove0" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-48, -1, -27.72)
+scale = Vector3(6.109, 11.31, 7)
+mesh = SubResource("Mesh_48")
+cast_shadow = 0
+
+[node name="FarGrove1" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-43.8, -1, -33.72)
+scale = Vector3(6.859, 7.638, 7)
+mesh = SubResource("Mesh_49")
+cast_shadow = 0
+
+[node name="FarGrove2" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-39.6, -1, -27.6)
+scale = Vector3(6.968, 9.111, 7)
+mesh = SubResource("Mesh_50")
+cast_shadow = 0
+
+[node name="FarGrove3" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-35.4, -1, -27.88)
+scale = Vector3(7.911, 8.157, 7)
+mesh = SubResource("Mesh_48")
+cast_shadow = 0
+
+[node name="FarGrove4" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-31.2, -1, -35.26)
+scale = Vector3(6.865, 11.78, 7)
+mesh = SubResource("Mesh_49")
+cast_shadow = 0
+
+[node name="FarGrove5" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-27, -1, -33.75)
+scale = Vector3(5.603, 8.139, 7)
+mesh = SubResource("Mesh_50")
+cast_shadow = 0
+
+[node name="FarGrove6" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-22.8, -1, -34.63)
+scale = Vector3(6.303, 9.518, 7)
+mesh = SubResource("Mesh_48")
+cast_shadow = 0
+
+[node name="FarGrove7" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-18.6, -1, -33.47)
+scale = Vector3(6.809, 10.6, 7)
+mesh = SubResource("Mesh_49")
+cast_shadow = 0
+
+[node name="FarGrove8" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-14.4, -1, -31.21)
+scale = Vector3(5.827, 10.61, 7)
+mesh = SubResource("Mesh_50")
+cast_shadow = 0
+
+[node name="FarGrove9" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-10.2, -1, -27.26)
+scale = Vector3(7.172, 10.98, 7)
+mesh = SubResource("Mesh_48")
+cast_shadow = 0
+
+[node name="FarGrove10" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-6, -1, -27.42)
+scale = Vector3(5.007, 11.57, 7)
+mesh = SubResource("Mesh_49")
+cast_shadow = 0
+
+[node name="FarGrove11" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(-1.8, -1, -27.86)
+scale = Vector3(6.599, 8.45, 7)
+mesh = SubResource("Mesh_50")
+cast_shadow = 0
+
+[node name="FarGrove12" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(2.4, -1, -27.37)
+scale = Vector3(5.774, 7.367, 7)
+mesh = SubResource("Mesh_48")
+cast_shadow = 0
+
+[node name="FarGrove13" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(6.6, -1, -34.46)
+scale = Vector3(7.309, 10.92, 7)
+mesh = SubResource("Mesh_49")
+cast_shadow = 0
+
+[node name="FarGrove14" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(10.8, -1, -27.47)
+scale = Vector3(5.971, 7.487, 7)
+mesh = SubResource("Mesh_50")
+cast_shadow = 0
+
+[node name="FarGrove15" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(15, -1, -34.49)
+scale = Vector3(7.926, 11.74, 7)
+mesh = SubResource("Mesh_48")
+cast_shadow = 0
+
+[node name="FarGrove16" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(19.2, -1, -34.43)
+scale = Vector3(6.839, 9.488, 7)
+mesh = SubResource("Mesh_49")
+cast_shadow = 0
+
+[node name="FarGrove17" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(23.4, -1, -27.15)
+scale = Vector3(5.098, 10.1, 7)
+mesh = SubResource("Mesh_50")
+cast_shadow = 0
+
+[node name="FarGrove18" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(27.6, -1, -35.62)
+scale = Vector3(7.943, 9.087, 7)
+mesh = SubResource("Mesh_48")
+cast_shadow = 0
+
+[node name="FarGrove19" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(31.8, -1, -31.22)
+scale = Vector3(7.644, 8.414, 7)
+mesh = SubResource("Mesh_49")
+cast_shadow = 0
+
+[node name="FarGrove20" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(36, -1, -33.34)
+scale = Vector3(6.8, 9.169, 7)
+mesh = SubResource("Mesh_50")
+cast_shadow = 0
+
+[node name="FarGrove21" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(40.2, -1, -29.9)
+scale = Vector3(5.476, 7.731, 7)
+mesh = SubResource("Mesh_48")
+cast_shadow = 0
+
+[node name="FarGrove22" type="MeshInstance3D" parent="Plantings"]
+position = Vector3(44.4, -1, -28.97)
+scale = Vector3(7.965, 11.09, 7)
+mesh = SubResource("Mesh_49")
+cast_shadow = 0
