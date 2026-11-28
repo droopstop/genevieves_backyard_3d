@@ -41,6 +41,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if player.in_space:
+		return
 	animal_time += delta
 	_walk_stitch(delta)
 	for visitor in visitors:

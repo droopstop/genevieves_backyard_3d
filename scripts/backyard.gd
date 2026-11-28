@@ -30,6 +30,13 @@ class Bubble:
 @onready var deck = $DeckActivities
 @onready var firepit = $FirepitActivities
 @onready var animals = $YardAnimals
+@onready var family = $YardFamily
+@onready var space_crate = $SpaceCrate
+@onready var missions = $YardMissions
+@onready var mission_text: Label = $HUD/MissionPanel/Inset/MissionText
+@onready var mission_narration: AudioStreamPlayer = $MissionNarration
+@onready var mission_marker: Label3D = $MissionMarker
+@onready var music: AudioStreamPlayer = $BackyardMusic
 @onready var outdoor_narration: AudioStreamPlayer = $OutdoorNarration
 @onready var objective: Label = $HUD/ObjectivePanel/Inset/Objective
 @onready var controls: Label = $HUD/Controls
@@ -46,6 +53,8 @@ var outdoor_stations: Array[YardActivity] = []
 var nearby_activity: YardActivity
 var working_activity: YardActivity
 var completed_activities: Dictionary[StringName, bool] = {}
+var near_return_pad := false
+var mission_voice_generation := 0
 var outdoor_message := ""
 var outdoor_message_time := 0.0
 var twirling := false
@@ -63,18 +72,38 @@ func _ready() -> void:
 	material.shader = BUBBLE_SHADER
 	bubble_mesh.material = material
 	hippity_hop.finished.connect(_on_ride_finished)
+	for activity: YardActivity in gardens.stations:
+		activity.area_id = &"garden" if activity.get_parent().name == &"FoodGarden" else &"grove"
 	outdoor_stations.append_array(gardens.stations)
-	outdoor_stations.append_array(playset.stations)
-	outdoor_stations.append_array(deck.stations)
-	outdoor_stations.append_array(firepit.stations)
+	_register_area(playset.stations, &"playset")
+	_register_area(deck.stations, &"deck")
+	_register_area(firepit.stations, &"firepit")
 	outdoor_stations.append_array(animals.stations)
+	outdoor_stations.append_array(family.stations)
+	outdoor_stations.append(space_crate.station)
 	for outdoor_activity in outdoor_stations:
 		outdoor_activity.changed.connect(_on_outdoor_activity_changed)
+	space_crate.changed.connect(_refresh_objective)
+	space_crate.treasures_found.connect(_on_treasures_found)
+	missions.changed.connect(_refresh_objective)
+	if DisplayServer.get_name() != "headless":
+		music.play()
 	Input.joy_connection_changed.connect(_update_controller_hints)
 	_update_controller_hints(0, false)
 
 
+func _register_area(stations: Array[YardActivity], area: StringName) -> void:
+	for activity in stations:
+		activity.area_id = area
+	outdoor_stations.append_array(stations)
+
+
 func _physics_process(delta: float) -> void:
+	_update_mission_marker()
+	if space_crate.on_trip():
+		_update_planet(delta)
+		return
+
 	if hippity_hop.is_riding():
 		if Input.is_action_just_pressed("cancel_ride"):
 			hippity_hop.dismount()
@@ -106,19 +135,83 @@ func _physics_process(delta: float) -> void:
 		if near_station:
 			_begin_bubbles()
 		elif near_hop:
-			narration.stop()
-			hop_narration.stop()
-			outdoor_narration.stop()
+			_stop_voice()
 			hippity_hop.start(player)
 			_refresh_objective()
 		elif nearby_activity != null:
-			narration.stop()
-			hop_narration.stop()
-			outdoor_narration.stop()
-			outdoor_message_time = 0.0
-			working_activity = nearby_activity
-			nearby_activity.interact()
+			_interact_nearby()
 	_update_activity(delta)
+
+
+func _interact_nearby() -> void:
+	_stop_voice()
+	outdoor_message_time = 0.0
+	if nearby_activity == space_crate.station:
+		interaction_ring.hide()
+		space_crate.launch(missions.space_destination())
+	elif not nearby_activity.conversation_role.is_empty():
+		missions.talk(nearby_activity.conversation_role)
+		_play_mission_voice(0.0)
+	else:
+		working_activity = nearby_activity
+		nearby_activity.interact()
+
+
+func _update_mission_marker() -> void:
+	mission_marker.hide()
+	if space_crate.on_trip():
+		return
+
+	var current: Dictionary = missions.current_step()
+	if current.is_empty() and not missions.completed:
+		return
+	var target: Node3D
+	if missions.completed:
+		for relative: YardActivity in family.stations:
+			if relative.available and relative.conversation_role == missions.giver:
+				target = relative.sign
+				break
+	elif not missions.space_destination().is_empty():
+		target = space_crate.station.sign
+	else:
+		match current.action:
+			&"bubbles":
+				target = $BubbleStation/StationLabel
+			&"hippityhop":
+				if not hippity_hop.is_riding():
+					target = $HippityHop/Sign
+			&"twirl":
+				if current.area == &"deck":
+					target = $DeckActivities/Sign
+			_:
+				var nearest := INF
+				for activity in outdoor_stations:
+					if activity.available and activity.activity_id == current.action and activity.area_id == current.area:
+						var distance: float = player.global_position.distance_squared_to(activity.global_position)
+						if distance < nearest:
+							target = activity.sign
+							nearest = distance
+	if target != null:
+		mission_marker.global_position = target.global_position + Vector3.UP * 0.32
+		mission_marker.show()
+
+
+func _update_planet(delta: float) -> void:
+	var at_pad: bool = space_crate.near_return_pad()
+	if Input.is_action_just_pressed("cancel_ride") or (at_pad and Input.is_action_just_pressed("interact")):
+		space_crate.return_to_yard()
+		return
+	if at_pad != near_return_pad:
+		near_return_pad = at_pad
+		_refresh_objective()
+	space_crate.check_treasures(delta)
+
+
+func _on_treasures_found(action: StringName, area: StringName, voice: AudioStream) -> void:
+	_stop_voice()
+	outdoor_narration.stream = voice
+	outdoor_narration.play()
+	_record_action(action, area, voice)
 
 
 func _closest_activity(player_position: Vector3, reach: float) -> YardActivity:
@@ -138,11 +231,11 @@ func _on_outdoor_activity_changed(outdoor_activity: YardActivity, completed: boo
 		working_activity = null
 	if completed:
 		completed_activities[outdoor_activity.name] = true
-		action_completed.emit(outdoor_activity.activity_id)
 		outdoor_message = outdoor_activity.success
 		outdoor_message_time = 2.25
 		outdoor_narration.stream = outdoor_activity.audio
 		outdoor_narration.play()
+		_record_action(outdoor_activity.activity_id, outdoor_activity.area_id, outdoor_activity.audio)
 	_refresh_objective()
 
 
@@ -151,6 +244,8 @@ func _ground_distance_squared(from: Vector3, to: Vector3) -> float:
 	return Vector2(difference.x, difference.z).length_squared()
 
 func _process(delta: float) -> void:
+	var voice_active := narration.playing or hop_narration.playing or outdoor_narration.playing or mission_narration.playing
+	music.volume_db = move_toward(music.volume_db, -31.0 if voice_active else -20.0, delta * 32.0)
 	for bubble_index in range(bubbles.size() - 1, -1, -1):
 		var bubble := bubbles[bubble_index]
 		bubble.age += delta
@@ -168,8 +263,7 @@ func _process(delta: float) -> void:
 
 
 func _begin_bubbles() -> void:
-	hop_narration.stop()
-	outdoor_narration.stop()
+	_stop_voice()
 	blow_time = BLOW_DURATION
 	next_bubble_time = 0.0
 	bubbles_left = BUBBLE_COUNT
@@ -191,8 +285,8 @@ func _update_activity(delta: float) -> void:
 	if blow_time == 0.0:
 		player.animate_blowing = false
 		activity_completed = true
-		action_completed.emit(&"bubbles")
 		narration.play()
+		_record_action(&"bubbles", &"yard", narration.stream)
 		_refresh_objective()
 
 
@@ -214,26 +308,53 @@ func _spawn_bubble() -> void:
 func _on_ride_finished(completed: bool) -> void:
 	if completed:
 		ride_completed = true
-		action_completed.emit(&"hippityhop")
 		hop_narration.play()
+		_record_action(&"hippityhop", &"yard", hop_narration.stream)
 	_refresh_objective()
 
 
 func _twirl() -> void:
 	twirling = true
-	narration.stop()
-	hop_narration.stop()
-	outdoor_narration.stop()
+	_stop_voice()
 	_refresh_objective()
 	var spin: Tween = player.twirl()
 	await spin.finished
 	twirling = false
-	action_completed.emit(&"twirl")
 	outdoor_message = "What a lovely twirl!"
 	outdoor_message_time = 2.25
 	outdoor_narration.stream = TWIRL_NARRATION
 	outdoor_narration.play()
+	var area := &"deck" if deck.contains(player.global_position) else &"yard"
+	_record_action(&"twirl", area, TWIRL_NARRATION)
 	_refresh_objective()
+
+
+func _record_action(action: StringName, area: StringName, voice: AudioStream) -> void:
+	action_completed.emit(action)
+	if missions.record(action, area):
+		_play_mission_voice(voice.get_length() + 0.10 if voice != null else 0.0)
+
+
+func _stop_voice() -> void:
+	narration.stop()
+	hop_narration.stop()
+	outdoor_narration.stop()
+	mission_narration.stop()
+	mission_voice_generation += 1
+
+
+func _play_mission_voice(delay: float) -> void:
+	var clip: AudioStream = missions.pending_narration
+	if clip == null:
+		return
+	mission_voice_generation += 1
+	var generation := mission_voice_generation
+	if delay > 0.0:
+		await get_tree().create_timer(delay).timeout
+	if generation != mission_voice_generation:
+		return
+	mission_narration.stream = clip
+	mission_narration.play()
 
 
 func _update_controller_hints(_device: int, _connected: bool) -> void:
@@ -242,13 +363,19 @@ func _update_controller_hints(_device: int, _connected: bool) -> void:
 
 
 func _refresh_objective() -> void:
+	mission_text.text = missions.describe(showing_controller_hints)
+	var interact_hint := "A" if showing_controller_hints else "E"
+	if space_crate.on_trip():
+		objective.text = space_crate.describe(interact_hint)
+		controls.text = "Left stick  Move       Right stick  Look       B  Return to yard" if showing_controller_hints else "WASD / arrows  Move       Mouse  Look       Esc  Return to yard"
+		return
+
 	var mounted: bool = hippity_hop.is_riding()
 	if showing_controller_hints:
 		controls.text = "Left stick / D-pad  Steer       Right stick  Look" if mounted else "Left stick  Move       Right stick  Look       A  Interact       X  Twirl"
 	else:
 		controls.text = "WASD / arrows  Steer       Mouse  Look" if mounted else "WASD / arrows  Move       Mouse  Look       E  Interact       T  Twirl       Esc  Free cursor"
 
-	var interact_hint := "A" if showing_controller_hints else "E"
 	if mounted:
 		var cancel_hint := "B" if showing_controller_hints else "Esc"
 		objective.text = "Ride around the yard.  %s to get off." % cancel_hint
@@ -260,6 +387,9 @@ func _refresh_objective() -> void:
 		objective.text = working_activity.prompt(interact_hint)
 	elif outdoor_message_time > 0.0:
 		objective.text = outdoor_message
+	elif nearby_activity == space_crate.station:
+		var destination: StringName = space_crate.offered_destination(missions.space_destination())
+		objective.text = "Press %s to fly to %s." % [interact_hint, String(destination).capitalize()]
 	elif nearby_activity != null:
 		objective.text = nearby_activity.prompt(interact_hint)
 	elif near_station:

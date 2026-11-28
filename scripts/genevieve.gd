@@ -21,6 +21,7 @@ var walk_phase := 0.0
 var animate_blowing := false
 var riding := false
 var performing_activity := false
+var in_space := false
 var ride_can_move := false
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
@@ -32,7 +33,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("release_mouse") and not riding:
+	if event.is_action_pressed("release_mouse") and not riding and not in_space:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

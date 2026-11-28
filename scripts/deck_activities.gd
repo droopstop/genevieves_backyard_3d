@@ -26,6 +26,11 @@ func _ready() -> void:
 	_ring_chimes()
 
 
+func contains(position_in_world: Vector3) -> bool:
+	var local := to_local(position_in_world)
+	return absf(local.x) <= 2.53 and absf(local.z) <= 2.15
+
+
 func _water_flowers() -> void:
 	var station := activity(self, "deckflowers", "Watering the deck flowers", "water a deck flower", "You watered the deck flowers!", FLOWERS, 3, Vector3(-1.85, 0, 0.30))
 	var blossoms: Array[Node3D] = []

@@ -11,6 +11,10 @@
 [ext_resource type="Script" path="res://scripts/deck_activities.gd" id="9"]
 [ext_resource type="Script" path="res://scripts/firepit_activities.gd" id="10"]
 [ext_resource type="Script" path="res://scripts/yard_animals.gd" id="11"]
+[ext_resource type="Script" path="res://scripts/yard_family.gd" id="12"]
+[ext_resource type="Script" path="res://scripts/space_crate.gd" id="13"]
+[ext_resource type="Script" path="res://scripts/yard_missions.gd" id="14"]
+[ext_resource type="AudioStream" path="res://assets/backyard-music.mp3" id="15"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial"]
 sky_top_color = Color(0.27, 0.61, 0.79, 1)
@@ -190,6 +194,26 @@ script = ExtResource("10")
 [node name="YardAnimals" type="Node3D" parent="."]
 script = ExtResource("11")
 
+[node name="YardFamily" type="Node3D" parent="."]
+script = ExtResource("12")
+
+[node name="SpaceCrate" type="Node3D" parent="."]
+script = ExtResource("13")
+
+[node name="YardMissions" type="Node" parent="."]
+script = ExtResource("14")
+
+[node name="MissionMarker" type="Label3D" parent="."]
+visible = false
+billboard = 1
+modulate = Color(1, 0.83, 0.39, 1)
+outline_modulate = Color(0.21, 0.24, 0.16, 1)
+text = "★"
+font_size = 47
+outline_size = 11
+pixel_size = 0.005
+visibility_range_end = 24.0
+
 [node name="Bubbles" type="Node3D" parent="."]
 
 [node name="BubbleNarration" type="AudioStreamPlayer" parent="."]
@@ -202,6 +226,13 @@ volume_db = -3.0
 
 [node name="OutdoorNarration" type="AudioStreamPlayer" parent="."]
 volume_db = -3.0
+
+[node name="MissionNarration" type="AudioStreamPlayer" parent="."]
+volume_db = -3.0
+
+[node name="BackyardMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("15")
+volume_db = -20.0
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
@@ -238,3 +269,29 @@ theme_override_colors/font_outline_color = Color(0.15, 0.23, 0.16, 1)
 theme_override_constants/outline_size = 7
 theme_override_font_sizes/font_size = 18
 text = "WASD / arrows  Move       Mouse  Look       E  Interact       Esc  Free cursor"
+
+
+[node name="MissionPanel" type="PanelContainer" parent="HUD"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -398.0
+offset_right = -28.0
+offset_top = 27.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("ObjectiveCard")
+mouse_filter = 2
+
+[node name="Inset" type="MarginContainer" parent="HUD/MissionPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+
+[node name="MissionText" type="Label" parent="HUD/MissionPanel/Inset"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.82, 1)
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+text = "Family missions"

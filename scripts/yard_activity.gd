@@ -4,7 +4,9 @@ extends Marker3D
 signal changed(activity: Marker3D, completed: bool)
 
 var activity_id: StringName
+var area_id: StringName = &"yard"
 var available := true
+var conversation_role: StringName = &""
 var title: String
 var action: String
 var success: String
