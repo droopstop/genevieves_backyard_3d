@@ -3,6 +3,8 @@
 A Godot 4 game with a playable backyard, a third-person orbit camera, replayable activities, and a steerable Hippity Hop ride. The playset has a working slide, swing, and clubhouse. The cottage exterior is a landmark.
 
 Open `project.godot` in Godot and press **F6** to play the open backyard scene or **F5** to run the project. To launch from a terminal in this directory, run `godot --editor --path .`.
+For the Linux build and sideload steps, see [Xbox Developer Mode](platforms/xbox/README.md).
+
 
 | Action | Keyboard and mouse | Xbox controller |
 |---|---|---|
