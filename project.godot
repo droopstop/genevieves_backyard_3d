@@ -22,6 +22,11 @@ window/size/window_width_override=1100
 window/size/window_height_override=619
 window/stretch/mode="canvas_items"
 
+[editor]
+
+; Godot 4.7.2 can crash during a clean threaded audio import.
+import/use_multiple_threads=false
+
 [input]
 
 move_left={
