@@ -20,6 +20,7 @@ const MAX_PITCH := -0.07
 var walk_phase := 0.0
 var animate_blowing := false
 var riding := false
+var hanging := false
 var ride_can_move := false
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
@@ -42,7 +43,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	var stick_look := Input.get_vector("look_left", "look_right", "look_up", "look_down")
 	_orbit(stick_look * STICK_LOOK_SPEED * delta)
-	if riding and not ride_can_move:
+	if hanging or (riding and not ride_can_move):
 		return
 
 	var move_input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -85,6 +86,24 @@ func end_ride() -> void:
 	right_leg.rotation = Vector3.ZERO
 	left_arm.rotation = Vector3.ZERO
 	right_arm.rotation = Vector3.ZERO
+
+
+func hang_from_branch(perch: Vector3) -> Tween:
+	hanging = true
+	velocity = Vector3.ZERO
+	var horizontal := perch - global_position
+	horizontal.y = 0.0
+	var local_offset := to_local(global_position + horizontal)
+	var reach := create_tween().set_trans(Tween.TRANS_SINE)
+	reach.tween_property(model, "position", local_offset + Vector3.UP * 0.68, 0.40)
+	reach.parallel().tween_property(left_arm, "rotation:x", PI, 0.40)
+	reach.parallel().tween_property(right_arm, "rotation:x", PI, 0.40)
+	reach.tween_interval(0.57)
+	reach.tween_property(model, "position", Vector3.ZERO, 0.38)
+	reach.parallel().tween_property(left_arm, "rotation:x", 0.0, 0.38)
+	reach.parallel().tween_property(right_arm, "rotation:x", 0.0, 0.38)
+	reach.tween_callback(func() -> void: hanging = false)
+	return reach
 
 
 func mouth_position() -> Vector3:

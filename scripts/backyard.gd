@@ -1,5 +1,6 @@
 extends Node3D
 
+const GardenActivity := preload("res://scripts/yard_activity.gd")
 const BUBBLE_SHADER := preload("res://assets/bubble.gdshader")
 const INTERACTION_DISTANCE := 2.05
 const BLOW_DURATION := 1.7
@@ -21,6 +22,8 @@ class Bubble:
 @onready var narration: AudioStreamPlayer = $BubbleNarration
 @onready var hippity_hop = $HippityHop
 @onready var hop_narration: AudioStreamPlayer = $HopNarration
+@onready var gardens = $GardenActivities
+@onready var garden_narration: AudioStreamPlayer = $GardenNarration
 @onready var objective: Label = $HUD/ObjectivePanel/Inset/Objective
 @onready var controls: Label = $HUD/Controls
 @onready var bubble_holder: Node3D = $Bubbles
@@ -32,6 +35,11 @@ var next_bubble_time := 0.0
 var bubbles_left := 0
 var near_station := false
 var near_hop := false
+var nearby_garden: GardenActivity
+var working_garden: GardenActivity
+var completed_garden: Dictionary[StringName, bool] = {}
+var garden_message := ""
+var garden_message_time := 0.0
 var ride_completed := false
 var activity_completed := false
 var showing_controller_hints := false
@@ -46,6 +54,8 @@ func _ready() -> void:
 	material.shader = BUBBLE_SHADER
 	bubble_mesh.material = material
 	hippity_hop.finished.connect(_on_ride_finished)
+	for garden_station: GardenActivity in gardens.stations:
+		garden_station.changed.connect(_on_garden_changed)
 	Input.joy_connection_changed.connect(_update_controller_hints)
 	_update_controller_hints(0, false)
 
@@ -56,28 +66,65 @@ func _physics_process(delta: float) -> void:
 			hippity_hop.dismount()
 		return
 
+	if garden_message_time > 0.0:
+		garden_message_time = maxf(0.0, garden_message_time - delta)
+		if garden_message_time == 0.0:
+			_refresh_objective()
+
 	var player_position: Vector3 = player.global_position
 	var bubble_distance := _ground_distance_squared(player_position, station.global_position)
 	var hop_distance := _ground_distance_squared(player_position, hippity_hop.global_position)
 	var reach := INTERACTION_DISTANCE * INTERACTION_DISTANCE
-	var closest_is_bottle := bubble_distance <= hop_distance
-	var now_near_station := closest_is_bottle and bubble_distance <= reach
-	var now_near_hop := not closest_is_bottle and hop_distance <= reach
-	if now_near_station != near_station or now_near_hop != near_hop:
+	var nearest_garden := _closest_garden(player_position, minf(reach, minf(bubble_distance, hop_distance)))
+	var now_near_station := nearest_garden == null and bubble_distance <= hop_distance and bubble_distance <= reach
+	var now_near_hop := nearest_garden == null and hop_distance < bubble_distance and hop_distance <= reach
+	if now_near_station != near_station or now_near_hop != near_hop or nearest_garden != nearby_garden:
 		near_station = now_near_station
 		near_hop = now_near_hop
+		nearby_garden = nearest_garden
+		garden_message_time = 0.0
 		interaction_ring.visible = near_station
 		_refresh_objective()
 
-	if blow_time <= 0.0 and Input.is_action_just_pressed("interact"):
+	if working_garden == null and blow_time <= 0.0 and Input.is_action_just_pressed("interact"):
 		if near_station:
 			_begin_bubbles()
 		elif near_hop:
 			narration.stop()
 			hop_narration.stop()
+			garden_narration.stop()
 			hippity_hop.start(player)
 			_refresh_objective()
+		elif nearby_garden != null:
+			narration.stop()
+			hop_narration.stop()
+			garden_narration.stop()
+			garden_message_time = 0.0
+			working_garden = nearby_garden
+			nearby_garden.interact()
 	_update_activity(delta)
+
+
+func _closest_garden(player_position: Vector3, reach: float) -> GardenActivity:
+	var nearest: GardenActivity
+	for garden_station: GardenActivity in gardens.stations:
+		var distance := _ground_distance_squared(player_position, garden_station.global_position)
+		if distance < reach:
+			reach = distance
+			nearest = garden_station
+	return nearest
+
+
+func _on_garden_changed(garden_station: GardenActivity, completed: bool) -> void:
+	if not garden_station.busy:
+		working_garden = null
+	if completed:
+		completed_garden[garden_station.name] = true
+		garden_message = garden_station.success
+		garden_message_time = 2.25
+		garden_narration.stream = garden_station.audio
+		garden_narration.play()
+	_refresh_objective()
 
 
 func _ground_distance_squared(from: Vector3, to: Vector3) -> float:
@@ -103,6 +150,7 @@ func _process(delta: float) -> void:
 
 func _begin_bubbles() -> void:
 	hop_narration.stop()
+	garden_narration.stop()
 	blow_time = BLOW_DURATION
 	next_bubble_time = 0.0
 	bubbles_left = BUBBLE_COUNT
@@ -168,15 +216,21 @@ func _refresh_objective() -> void:
 		objective.text = "Ride around the yard.  %s to get off." % cancel_hint
 	elif blow_time > 0.0:
 		objective.text = "Watch the bubbles float!"
+	elif working_garden != null:
+		objective.text = working_garden.prompt(interact_hint)
+	elif garden_message_time > 0.0:
+		objective.text = garden_message
+	elif nearby_garden != null:
+		objective.text = nearby_garden.prompt(interact_hint)
 	elif near_station:
 		objective.text = "Press %s to blow bubbles%s." % [interact_hint, " again" if activity_completed else ""]
 	elif near_hop:
 		objective.text = "Press %s to ride the Hippity Hop%s." % [interact_hint, " again" if ride_completed else ""]
 	elif activity_completed and ride_completed:
-		objective.text = "You tried both activities! Explore the yard."
+		objective.text = "Explore the Food Garden and Birdsong Garden."
 	elif activity_completed:
 		objective.text = "Find the Hippity Hop."
 	elif ride_completed:
 		objective.text = "Find the purple bubble bottle."
 	else:
-		objective.text = "Find the bubble bottle or the Hippity Hop."
+		objective.text = "Explore the yard and try an activity."
