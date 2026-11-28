@@ -80,6 +80,6 @@ fi
 store_result=$("${nix_command[@]}" --extra-experimental-features 'nix-command flakes' build \
     --option accept-flake-config false --print-build-logs --no-link --print-out-paths "path:$launcher")
 package_dir="${XBOX_NIX_STORE_DIR:-/nix/store}/${store_result##*/}"
-cp -- "$package_dir/backyard.msix" "$build_dir/output/backyard-unsigned.msix"
-cp -- "$stage/Microsoft.UI.Xaml.2.8.appx" "$build_dir/output/"
+install -m 0644 -- "$package_dir/backyard.msix" "$build_dir/output/backyard-unsigned.msix"
+install -m 0644 -- "$stage/Microsoft.UI.Xaml.2.8.appx" "$build_dir/output/"
 printf 'Xbox packages written to %s/output\n' "$build_dir"
