@@ -118,7 +118,7 @@ func _visit_and_play(key: StringName) -> void:
 		elif action in [&"story", &"cozyread", &"photos"]:
 			_expect(cottage.story != null and cottage.page == 0, "The narration and captions did not begin for %s." % action)
 			if action == &"story":
-				await _press(&"move_back")
+				await _press(&"move_back", 0.37)
 				_expect(cottage.story == null, "Walking away did not interrupt the story.")
 				await _approach(action, true)
 			for _index in range(3):
