@@ -1,8 +1,20 @@
 extends Node3D
-## Playroom-only cloth and articulated legs for the existing character.
+## The playroom character follows the same animation pivots as the original model.
 
-const SKIRT_SEGMENTS := 36
-const SKIRT_ROWS := 8
+# Face topology and age morphs use MakeHuman's CC0 assets, adapted for this model.
+const CHARACTER := preload("res://assets/genevieve-preview.glb")
+const PORTRAIT_PARTS := [
+	"Head", "Hair", "HairBack", "SidePart", "Fringe", "LeftEar", "RightEar",
+	"LeftEye", "RightEye", "LeftCheek", "RightCheek", "LeftRibbon", "RightRibbon",
+	"Nose", "Smile", "RibbonKnot", "Collar",
+]
+const CLOTHING_PARTS := {
+	"Bodice": "Bodice", "Sash": "Sash",
+	"LeftArmSleeve": "LeftArm/Sleeve", "RightArmSleeve": "RightArm/Sleeve",
+}
+
+const SKIRT_SEGMENTS := 64
+const SKIRT_ROWS := 12
 const WAIST_HEIGHT := 0.845
 
 var skirt_material := StandardMaterial3D.new()
@@ -10,6 +22,7 @@ var skirt := MeshInstance3D.new()
 var knees: Array[Node3D] = []
 var articulated_parts: Array[Node3D] = []
 var original_parts: Array[MeshInstance3D] = []
+var clothing: Dictionary[MeshInstance3D, MeshInstance3D] = {}
 
 
 func _ready() -> void:
@@ -24,6 +37,7 @@ func _ready() -> void:
 	add_child(skirt)
 	skirt.position.y = WAIST_HEIGHT
 	original_parts.append(dress)
+	_build_character(model)
 
 	for path in ["LeftLeg", "RightLeg"]:
 		var leg := model.get_node(path) as Node3D
@@ -51,6 +65,37 @@ func _ready() -> void:
 		articulated_parts.append(knee)
 
 
+func _build_character(model: Node3D) -> void:
+	var character := CHARACTER.instantiate() as Node3D
+	add_child(character)
+	for mesh_part: MeshInstance3D in character.get_children():
+		var mesh := mesh_part.mesh as ArrayMesh
+		for surface in mesh.get_surface_count():
+			if mesh.surface_get_format(surface) & Mesh.ARRAY_FORMAT_COLOR:
+				var material := mesh.surface_get_material(surface) as StandardMaterial3D
+				material.vertex_color_use_as_albedo = true
+	for path: String in PORTRAIT_PARTS:
+		original_parts.append(model.get_node(path) as MeshInstance3D)
+	for name_in_asset: String in CLOTHING_PARTS:
+		var part := character.get_node(name_in_asset) as MeshInstance3D
+		var source := model.get_node(CLOTHING_PARTS[name_in_asset]) as MeshInstance3D
+		var fabric := StandardMaterial3D.new()
+		fabric.roughness = 0.86
+		part.material_override = fabric
+		clothing[part] = source
+		original_parts.append(source)
+
+	for path in ["LeftArm", "RightArm"]:
+		var pivot := model.get_node(path) as Node3D
+		var skin := character.get_node(path + "Skin") as MeshInstance3D
+		var sleeve := character.get_node(path + "Sleeve") as MeshInstance3D
+		skin.reparent(pivot, false)
+		sleeve.reparent(pivot, false)
+		articulated_parts.append(skin)
+		articulated_parts.append(sleeve)
+		original_parts.append(pivot.get_node("HandAndArm") as MeshInstance3D)
+
+
 func enable(value: bool, fabric: Color) -> void:
 	visible = value
 	for part in original_parts:
@@ -58,7 +103,15 @@ func enable(value: bool, fabric: Color) -> void:
 	for part in articulated_parts:
 		part.visible = value
 	if value:
-		skirt_material.albedo_color = fabric
+		var is_original := fabric.is_equal_approx(Color("eb5e87"))
+		skirt_material.albedo_color = Color("c4697a") if is_original else fabric
+		for part in clothing:
+			var material := part.material_override as StandardMaterial3D
+			var source := clothing[part].get_active_material(0) as StandardMaterial3D
+			if is_original:
+				material.albedo_color = Color("e0929d") if part.name == "Sash" else Color("ca7887")
+			else:
+				material.albedo_color = source.albedo_color
 	reset_pose()
 
 

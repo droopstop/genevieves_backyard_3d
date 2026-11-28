@@ -252,6 +252,8 @@ func _enter_cottage(initial_room: StringName = &"house") -> void:
 	mission_marker.text = "!"
 	mission_marker.hide()
 	cottage.enter(initial_room)
+	if initial_room == &"playroom":
+		player.model.rotation.y = PI - 0.32
 	_refresh_objective()
 
 

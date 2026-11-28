@@ -42,7 +42,7 @@ var feedback_time := 0.0
 
 func enter(initial_room: StringName = &"house") -> void:
 	inside = true
-	var spawn := Vector3(1.6, 0.04, 2.60) if initial_room == &"playroom" else ENTRY
+	var spawn := Vector3(1.1, 0.04, 1.48) if initial_room == &"playroom" else ENTRY
 	_open(initial_room, spawn)
 
 
