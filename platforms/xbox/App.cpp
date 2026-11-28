@@ -9,7 +9,6 @@ using GameWebView = Microsoft::UI::Xaml::Controls::WebView2;
 namespace winrt::BackyardLauncher::implementation {
 App::App() {
     RequiresPointerMode(ApplicationRequiresPointerMode::WhenRequested);
-    Resources().MergedDictionaries().Append(Microsoft::UI::Xaml::Controls::XamlControlsResources{});
 }
 
 void App::OnLaunched(Windows::ApplicationModel::Activation::LaunchActivatedEventArgs const&) {
@@ -28,7 +27,13 @@ void App::OnLaunched(Windows::ApplicationModel::Activation::LaunchActivatedEvent
 
 fire_and_forget App::LoadGame(Grid grid, TextBlock status) {
     const auto lifetime = get_strong();
+    wchar_t const* step = L"Could not load the game's interface. ";
     try {
+        ResourceDictionary resources;
+        resources.MergedDictionaries().Append(Microsoft::UI::Xaml::Controls::XamlControlsResources{});
+        Resources(resources);
+
+        step = L"Could not start the game's browser. ";
         GameWebView view;
         co_await view.EnsureCoreWebView2Async();
         auto browser = view.CoreWebView2();
@@ -47,7 +52,7 @@ fire_and_forget App::LoadGame(Grid grid, TextBlock status) {
         view.Source(Windows::Foundation::Uri(L"https://backyard.local/index.html"));
         view.Focus(FocusState::Programmatic);
     } catch (hresult_error const& error) {
-        status.Text(hstring(L"Could not start the game's browser. ") + error.message());
+        status.Text(hstring(step) + error.message());
     }
 }
 }
