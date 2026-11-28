@@ -17,7 +17,7 @@
     in {
       packages.${system}.default = xbox.mkXboxApp {
         pname = "backyard";
-        version = "0.2.1";
+        version = "0.3.0";
         entryPoint = "BackyardLauncher.App";
         manifest = ./AppxManifest.xml;
         assets = ./Assets;

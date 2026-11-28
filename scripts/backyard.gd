@@ -96,6 +96,9 @@ func _ready() -> void:
 	space_crate.changed.connect(_refresh_objective)
 	space_crate.treasures_found.connect(_on_treasures_found)
 	cottage.changed.connect(_refresh_objective)
+	cottage.exit_requested.connect(_leave_cottage)
+	cottage.pops_requested.connect(_talk_to_pops)
+	cottage.announcing.connect(_stop_voice)
 	yard_environment = world_environment.environment
 	yard_sun_energy = sun.light_energy
 	yard_sun_color = sun.light_color
@@ -185,9 +188,8 @@ func _interact_nearby() -> void:
 func _update_mission_marker() -> void:
 	mission_marker.hide()
 	if cottage.inside:
-		var award := cottage.hint_target()
-		if award != null:
-			mission_marker.global_position = award.global_position + Vector3.UP * 0.32
+		if cottage.pops != null and missions.giver == &"pops" and (missions.completed or missions.current_step().get("area") == &"house"):
+			mission_marker.global_position = cottage.pops.sign.global_position + Vector3.UP * 0.32
 			mission_marker.show()
 		return
 	if space_crate.on_trip():
@@ -198,10 +200,13 @@ func _update_mission_marker() -> void:
 		return
 	var target: Node3D
 	if missions.completed:
-		for relative: YardActivity in family.stations:
-			if relative.available and relative.conversation_role == missions.giver:
-				target = relative.sign
-				break
+		if missions.giver == &"pops":
+			target = $CottageDoor/Sign
+		else:
+			for relative: YardActivity in family.stations:
+				if relative.available and relative.conversation_role == missions.giver:
+					target = relative.sign
+					break
 	elif not missions.space_destination().is_empty():
 		target = space_crate.station.sign
 	else:
@@ -214,6 +219,8 @@ func _update_mission_marker() -> void:
 			&"twirl":
 				if current.area == &"deck":
 					target = $DeckActivities/Sign
+				elif current.area == &"house":
+					target = $CottageDoor/Sign
 			_:
 				var nearest := INF
 				for activity in outdoor_stations:
@@ -229,7 +236,6 @@ func _update_mission_marker() -> void:
 
 func _enter_cottage() -> void:
 	_stop_voice()
-	cottage.enter()
 	var interior := Environment.new()
 	interior.background_mode = Environment.BG_COLOR
 	interior.background_color = Color("876f71")
@@ -241,28 +247,34 @@ func _enter_cottage() -> void:
 	sun.light_color = Color("fff0dc")
 	sun.shadow_enabled = false
 	player.in_cottage = true
-	player.move_through_door(cottage.to_global(Cottage.ENTRY), 0.0)
 	mission_marker.text = "!"
 	mission_marker.hide()
+	cottage.enter()
 	_refresh_objective()
 
 
 func _update_cottage(delta: float) -> void:
 	cottage.update_visit(player.global_position, delta)
-	if cottage.working != null or not Input.is_action_just_pressed("interact"):
-		return
-	if cottage.near_exit():
-		cottage.leave()
-		world_environment.environment = yard_environment
-		sun.light_energy = yard_sun_energy
-		sun.light_color = yard_sun_color
-		sun.shadow_enabled = yard_sun_shadows
-		player.in_cottage = false
-		player.move_through_door(cottage_door.global_position + Vector3(0, 0.04, 0.83), PI)
-		mission_marker.text = "★"
-		_refresh_objective()
-	else:
-		cottage.interact()
+	if cottage.inside and cottage.can_twirl() and not twirling and Input.is_action_just_pressed("twirl"):
+		_twirl()
+
+
+func _leave_cottage() -> void:
+	cottage.leave()
+	world_environment.environment = yard_environment
+	sun.light_energy = yard_sun_energy
+	sun.light_color = yard_sun_color
+	sun.shadow_enabled = yard_sun_shadows
+	player.in_cottage = false
+	player.move_through_door(cottage_door.global_position + Vector3(0, 0.04, 0.83), PI)
+	mission_marker.text = "★"
+	_refresh_objective()
+
+
+func _talk_to_pops() -> void:
+	_stop_voice()
+	missions.talk(&"pops")
+	_play_mission_voice(0.0)
 
 
 func _update_planet(delta: float) -> void:
@@ -313,7 +325,7 @@ func _ground_distance_squared(from: Vector3, to: Vector3) -> float:
 	return Vector2(difference.x, difference.z).length_squared()
 
 func _process(delta: float) -> void:
-	var voice_active := narration.playing or hop_narration.playing or outdoor_narration.playing or mission_narration.playing
+	var voice_active := narration.playing or hop_narration.playing or outdoor_narration.playing or mission_narration.playing or cottage.voice.playing
 	music.volume_db = move_toward(music.volume_db, -31.0 if voice_active else -20.0, delta * 32.0)
 	for bubble_index in range(bubbles.size() - 1, -1, -1):
 		var bubble := bubbles[bubble_index]
@@ -389,11 +401,15 @@ func _twirl() -> void:
 	var spin: Tween = player.twirl()
 	await spin.finished
 	twirling = false
-	outdoor_message = "What a lovely twirl!"
-	outdoor_message_time = 2.25
+	if cottage.inside:
+		cottage.feedback = "What a lovely twirl!"
+		cottage.feedback_time = 2.25
+	else:
+		outdoor_message = "What a lovely twirl!"
+		outdoor_message_time = 2.25
 	outdoor_narration.stream = TWIRL_NARRATION
 	outdoor_narration.play()
-	var area := &"deck" if deck.contains(player.global_position) else &"yard"
+	var area := cottage.area if cottage.inside else (&"deck" if deck.contains(player.global_position) else &"yard")
 	_record_action(&"twirl", area, TWIRL_NARRATION)
 	_refresh_objective()
 
@@ -409,6 +425,7 @@ func _stop_voice() -> void:
 	hop_narration.stop()
 	outdoor_narration.stop()
 	mission_narration.stop()
+	cottage.stop_voice()
 	mission_voice_generation += 1
 
 
@@ -433,12 +450,11 @@ func _update_controller_hints(_device: int, _connected: bool) -> void:
 
 func _refresh_objective() -> void:
 	var interact_hint := "A" if showing_controller_hints else "E"
-	if cottage.inside:
-		mission_text.text = cottage.checklist()
-		objective.text = cottage.describe(interact_hint)
-		controls.text = "Left stick / D-pad  Move       Right stick  Look       A  Interact" if showing_controller_hints else "WASD / arrows  Move       Mouse  Look       E  Interact       Esc  Free cursor"
-		return
 	mission_text.text = missions.describe(showing_controller_hints)
+	if cottage.inside:
+		objective.text = "Twirl, Genevieve!" if twirling else cottage.describe(interact_hint, "B" if showing_controller_hints else "Esc")
+		controls.text = "Left stick / D-pad  Move       Right stick  Look       A  Interact       B  Back       X  Twirl" if showing_controller_hints else "WASD / arrows  Move       Mouse  Look       E  Interact       Esc  Back       T  Twirl"
+		return
 	if space_crate.on_trip():
 		objective.text = space_crate.describe(interact_hint)
 		controls.text = "Left stick  Move       Right stick  Look       B  Return to yard" if showing_controller_hints else "WASD / arrows  Move       Mouse  Look       Esc  Return to yard"

@@ -8,6 +8,7 @@ const MOUSE_SENSITIVITY := 0.0027
 const STICK_LOOK_SPEED := 2.2
 const MIN_PITCH := -1.05
 const MAX_PITCH := -0.07
+const Wardrobe := preload("res://scripts/genevieve_wardrobe.gd")
 
 @onready var model: Node3D = $Model
 @onready var camera_pivot: Node3D = $CameraPivot
@@ -26,16 +27,19 @@ var in_space := false
 var in_cottage := false
 var ride_can_move := false
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+var wardrobe: Wardrobe
 
 
 func _ready() -> void:
 	spring_arm.add_excluded_object(get_rid())
+	wardrobe = Wardrobe.new()
+	model.add_child(wardrobe)
 	if DisplayServer.get_name() != "headless":
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("release_mouse") and not riding and not in_space:
+	if event.is_action_pressed("release_mouse") and not riding and not in_space and not in_cottage:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -52,7 +56,7 @@ func _physics_process(delta: float) -> void:
 	var move_input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction := Vector3(move_input.x, 0.0, move_input.y).rotated(Vector3.UP, camera_pivot.rotation.y)
 	var walk_speed := WALK_SPEED * (0.58 if animate_blowing else 1.0)
-	var speed := RIDE_SPEED if riding else walk_speed
+	var speed := (2.55 if in_cottage else RIDE_SPEED) if riding else walk_speed
 	velocity.x = move_toward(velocity.x, direction.x * speed, ACCELERATION * delta)
 	velocity.z = move_toward(velocity.z, direction.z * speed, ACCELERATION * delta)
 	if not is_on_floor():

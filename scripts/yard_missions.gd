@@ -74,7 +74,7 @@ func space_destination() -> StringName:
 
 func describe(controller: bool) -> String:
 	if mission.is_empty():
-		return "Family missions\nTalk to Mommy, Daddy, Pappy, or Gigi."
+		return "Family missions\nTalk to Mommy, Daddy, Pappy, Gigi, or Pops."
 	if completed:
 		return "%s complete!\nReturn to %s or talk to another relative." % [mission.title, String(giver).capitalize()]
 	var hint: String = current_step().hint

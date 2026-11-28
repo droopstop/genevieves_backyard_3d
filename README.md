@@ -21,11 +21,18 @@ On **the deck**, water the potted flowers, set three places at the patio table, 
 
 Stitch wanders the lawn, and cows visit from the barn. Walk up to one and interact to pet it.
 
-Talk to **Mommy, Daddy, Pappy, or Gigi** for 54 original outdoor missions. The mission card shows the current giver and step, and a gold star marks the next destination or person. Talking to a different relative switches to their mission. Each relative keeps your progress until you return. Mommy visits from the cottage, and Pappy comes to the firepit when Genevieve is nearby.
+Talk to **Mommy, Daddy, Pappy, or Gigi** for 54 original outdoor missions, or visit **Pops** in his recliner for his six missions. The mission card shows the current giver and step. Talking to a different relative switches to their mission, and each relative keeps your progress until you return. Mommy visits from the cottage, and Pappy comes to the firepit when Genevieve is nearby.
 
 The **Space Crate** is beside the firepit. It flies to the planet needed by the current mission, or cycles through Mars, Saturn, and Neptune during free play. Walk over all ten treasures to complete a hunt, then approach the return crate and interact. **Esc** or **Xbox B** also returns you to the yard.
 
-Approach the teal **Cottage** door and press **E** or **Xbox A** to go inside. Put away the books in the living room, make a tea tray in the kitchen, tidy the toys in the bedroom, and assemble a picture in the craft room. Earn all four ribbons to hang Genevieve’s picture in the hall. Use the front door to return to the yard. The trail and family missions keep their progress as you go back and forth.
+Approach the teal **Cottage** door and press **E** or **Xbox A**. Downstairs, visit Pops, sit on the sofa, or steer the cream-and-pink pony. The staircase on the left leads to four rooms from the original Roku house.
+
+- **Genevieve’s bedroom** has a bed to make, a narrated picture book, and eleven outfits to choose from.
+- **Genevieve’s playroom** has the dollhouse, pretend kitchen, and rainbow whiteboard.
+- **The bonus room** has the narrated couch story, wooden rainbow puzzle, and twinkling Christmas tree.
+- **Mommy and Daddy’s room** has a bed to make, narrated family pictures, flowers to arrange, and an exercise bike to sit on.
+
+Walk up to the furnishings to start. Move away to stop reading or stand up. **Xbox B** or **Esc** goes back a room or floor, and the downstairs door leads to the yard. The rooms reset when you leave them. Your chosen outfit and family missions carry across visits while the game is open.
 
 Edit the yard layout in `scenes/backyard_geometry.tscn`, the character art in `scenes/genevieve_model.tscn`, and the player and camera in `scenes/genevieve.tscn`. The scene and scripts use the Compatibility renderer.
 

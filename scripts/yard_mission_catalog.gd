@@ -2,6 +2,32 @@ extends RefCounted
 ## Mission order, actions, and voice lines from the original Roku backyard.
 
 const MISSIONS := {
+	&"pops": [
+		{"title": "Pops' Happy Visit", "steps": [
+			{"area": &"yard", "action": &"stitch", "hint": "Give Stitch a loving pet for Pops!", "audio": preload("res://assets/mission-narration/45689477895e655c.mp3")},
+			{"area": &"house", "action": &"twirl", "hint": "Come inside and show Pops a twirl! Press {twirl}.", "audio": null},
+		]},
+		{"title": "Pops' Garden Helpers", "steps": [
+			{"area": &"garden", "action": &"water", "hint": "Water the garden flowers for Pops!", "audio": preload("res://assets/mission-narration/91a054c17293f9ff.mp3")},
+			{"area": &"garden", "action": &"pick", "hint": "Pick fresh vegetables to tell Pops about!", "audio": preload("res://assets/mission-narration/83053fb1be4d9977.mp3")},
+		]},
+		{"title": "Pops' Birdsong Morning", "steps": [
+			{"area": &"grove", "action": &"birdbath", "hint": "Give the garden birds fresh water for Pops!", "audio": preload("res://assets/mission-narration/708e42823c6111d8.mp3")},
+			{"area": &"grove", "action": &"dig", "hint": "Fill the yellow bucket with the shovel!", "audio": preload("res://assets/mission-narration/03ffa91b0c8a6049.mp3")},
+		]},
+		{"title": "Pops' Family Picnic", "steps": [
+			{"area": &"deck", "action": &"deckflowers", "hint": "Water the deck flowers for our family picnic!", "audio": preload("res://assets/mission-narration/4d7a21704ea813f6.mp3")},
+			{"area": &"deck", "action": &"settable", "hint": "Set the patio table for Pops' picnic!", "audio": preload("res://assets/mission-narration/dde194a0431f60b7.mp3")},
+		]},
+		{"title": "Pops' Bouncy Story", "steps": [
+			{"area": &"yard", "action": &"hippityhop", "hint": "Ride the hippity hop to make Pops smile!", "audio": preload("res://assets/mission-narration/bdf2180df6c3237a.mp3")},
+			{"area": &"yard", "action": &"bubbles", "hint": "Blow big bubbles for Pops' backyard story!", "audio": preload("res://assets/mission-narration/75bab6009bcf0362.mp3")},
+		]},
+		{"title": "Pops' Space Adventure", "steps": [
+			{"area": &"mars", "action": &"redrock", "hint": "Use the Space Crate and collect 10 Mars rocks for Pops!", "audio": preload("res://assets/mission-narration/fa106050842f212e.mp3")},
+			{"area": &"house", "action": &"twirl", "hint": "Come back inside and celebrate with Pops! Press {twirl}.", "audio": null},
+		]},
+	],
 	&"daddy": [
 		{"title": "Swing Mission", "steps": [
 			{"area": &"playset", "action": &"swing", "hint": "Go to the playset and swing high!", "audio": preload("res://assets/mission-narration/d007ab15c14b1717.mp3")},
@@ -211,6 +237,7 @@ const MISSIONS := {
 }
 
 const COMPLETE := {
+	&"pops": preload("res://assets/mission-narration/f79e2a969f4d3af6.mp3"),
 	&"daddy": preload("res://assets/mission-narration/869cf6a91d69024a.mp3"),
 	&"mommy": preload("res://assets/mission-narration/6a5c1de4227d2236.mp3"),
 	&"pappy": preload("res://assets/mission-narration/b72eb57da16eb7cf.mp3"),
