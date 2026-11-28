@@ -1,6 +1,6 @@
 # Genevieve's Backyard 3D
 
-A Godot 4 prototype with one backyard, a third-person orbit camera, replayable activities, and a steerable Hippity Hop ride. The cottage and playset are scenery in this build.
+A Godot 4 prototype with one backyard, a third-person orbit camera, replayable activities, and a steerable Hippity Hop ride. The playset has a working slide, swing, and clubhouse. The cottage exterior is scenery in this build.
 
 Open `project.godot` in Godot and press **F6** to play the open backyard scene or **F5** to run the project. To launch from a terminal in this directory, run `godot --editor --path .`.
 

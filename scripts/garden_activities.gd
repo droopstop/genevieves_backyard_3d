@@ -1,6 +1,5 @@
 extends "res://scripts/yard_props.gd"
 
-const Activity := preload("res://scripts/yard_activity.gd")
 const NARRATION := {
 	"water": preload("res://assets/outdoor-narration/water.mp3"),
 	"pick": preload("res://assets/outdoor-narration/pick.mp3"),
@@ -19,8 +18,6 @@ const GOLD := Color("eec461")
 
 @onready var player = $"../Genevieve"
 
-var stations: Array[Activity] = []
-
 
 func _ready() -> void:
 	_food_garden()
@@ -31,7 +28,7 @@ func _food_garden() -> void:
 	var food := group(self, "FoodGarden", Vector3(7.1, 0, -13.7))
 	signpost(food, "Food Garden", Vector3(0, 2.3, -0.7))
 
-	var flowers := _activity(food, "water", "Watering the flowers", "water a flower", "The flowers are watered!", 3, Vector3(-2.35, 0, -0.1))
+	var flowers := activity(food, "water", "Watering the flowers", "water a flower", "The flowers are watered!", NARRATION["water"], 3, Vector3(-2.35, 0, -0.1))
 	_bed(flowers, Vector3(2.5, 0.32, 1.25))
 	var blooms: Array[Node3D] = []
 	for index in range(3):
@@ -63,7 +60,7 @@ func _food_garden() -> void:
 		motion.tween_property(can, "position", can_home, 0.24)
 		return motion
 
-	var vegetables := _activity(food, "pick", "Picking vegetables", "pick a carrot", "You picked the vegetables!", 3, Vector3(0, 0, -1.15))
+	var vegetables := activity(food, "pick", "Picking vegetables", "pick a carrot", "You picked the vegetables!", NARRATION["pick"], 3, Vector3(0, 0, -1.15))
 	_bed(vegetables, Vector3(2.2, 0.29, 1.2))
 	var basket := Vector3(1.04, 0.32, 0.45)
 	cylinder(vegetables, basket, Vector3(0.55, 0.36, 0.55), Color("b48551"))
@@ -88,7 +85,7 @@ func _food_garden() -> void:
 		lift.parallel().tween_property(carrot, "rotation:z", (index - 1) * 0.38, 0.48)
 		return lift
 
-	var ladybug := _activity(food, "ladybug", "Looking for the ladybug", "look under the leaf", "You found the ladybug!", 1, Vector3(2.8, 0, 1.15))
+	var ladybug := activity(food, "ladybug", "Looking for the ladybug", "look under the leaf", "You found the ladybug!", NARRATION["ladybug"], 1, Vector3(2.8, 0, 1.15))
 	var rock := ball(ladybug, Vector3(0, 0.17, 0), Vector3(0.95, 0.34, 0.75), Color("aab293"))
 	var leaf := ball(ladybug, Vector3(0.08, 0.41, 0), Vector3(0.73, 0.096, 0.52), LEAF)
 	var bug := group(ladybug, "Ladybug", Vector3(0.10, 0.37, 0))
@@ -113,7 +110,7 @@ func _food_garden() -> void:
 func _birdsong_garden() -> void:
 	var grove := group(self, "BirdsongGarden", Vector3(-9.6, 0, 0.7))
 	signpost(grove, "Birdsong Garden", Vector3(0, 2.4, -1.0))
-	var bath := _activity(grove, "birdbath", "Filling the bird bath", "fill the bird bath", "The birds have fresh water!", 1, Vector3(-0.45, 0, 0.35))
+	var bath := activity(grove, "birdbath", "Filling the bird bath", "fill the bird bath", "The birds have fresh water!", NARRATION["birdbath"], 1, Vector3(-0.45, 0, 0.35))
 	var stone := Color("acb2ad")
 	cylinder(bath, Vector3(0, 0.39, 0), Vector3(0.27, 0.78, 0.27), stone)
 	cylinder(bath, Vector3(0, 0.09, 0), Vector3(0.55, 0.18, 0.55), stone)
@@ -139,7 +136,7 @@ func _birdsong_garden() -> void:
 
 
 func _dig_site(grove: Node3D) -> void:
-	var dig := _activity(grove, "dig", "Filling the yellow bucket", "scoop dirt", "The bucket is full and the shovel is put away!", 3, Vector3(0.67, 0, 3.7))
+	var dig := activity(grove, "dig", "Filling the yellow bucket", "scoop dirt", "The bucket is full and the shovel is put away!", NARRATION["dig"], 3, Vector3(0.67, 0, 3.7))
 	cylinder(dig, Vector3(-0.38, 0.035, 0), Vector3(1.55, 0.07, 1.2), SOIL)
 	cylinder(dig, Vector3(0.65, 0.24, 0), Vector3(0.55, 0.48, 0.55), GOLD, 0.57)
 	var fill := cylinder(dig, Vector3(0.65, 0.34, 0), Vector3(0.51, 0.027, 0.51), SOIL)
@@ -167,7 +164,7 @@ func _dig_site(grove: Node3D) -> void:
 
 
 func _weed_bed(grove: Node3D) -> void:
-	var weed := _activity(grove, "weed", "Weeding the garden", "pull a weed", "The garden is free of weeds!", 3, Vector3(1.8, 0, -1.99))
+	var weed := activity(grove, "weed", "Weeding the garden", "pull a weed", "The garden is free of weeds!", NARRATION["weed"], 3, Vector3(1.8, 0, -1.99))
 	_bed(weed, Vector3(1.78, 0.21, 0.86))
 	var plants: Array[Node3D] = []
 	for index in range(3):
@@ -190,7 +187,7 @@ func _weed_bed(grove: Node3D) -> void:
 
 
 func _secret_bushes(grove: Node3D) -> void:
-	var station := _activity(grove, "bushes", "Looking between the bushes", "explore the secret bushes", "You explored the secret bushes!", 1, Vector3(-0.47, 0, -5.80))
+	var station := activity(grove, "bushes", "Looking between the bushes", "explore the secret bushes", "You explored the secret bushes!", NARRATION["bushes"], 1, Vector3(-0.47, 0, -5.80))
 	var left := ball(station, Vector3(-0.47, 0.50, 0), Vector3(1.36, 1.10, 0.92), Color("68945b"))
 	var right := ball(station, Vector3(0.47, 0.44, 0), Vector3(1.31, 0.98, 0.99), Color("7da355"))
 	var glow := group(station, "HiddenFlowers", Vector3(0, 0.3, -0.22))
@@ -213,28 +210,13 @@ func _secret_bushes(grove: Node3D) -> void:
 
 
 func _tree_branch(grove: Node3D) -> void:
-	var station := _activity(grove, "treehang", "Hanging from the big tree", "hang from the branch", "You hung from the big tree!", 1, Vector3(-0.73, 0, -3.70))
+	var station := activity(grove, "treehang", "Hanging from the big tree", "hang from the branch", "You hung from the big tree!", NARRATION["treehang"], 1, Vector3(-0.73, 0, -3.70))
 	cylinder(station, Vector3(-0.53, 2.27, 0), Vector3(0.23, 1.15, 0.23), WOOD).rotation.z = PI * 0.5
 	var perch := Marker3D.new()
 	station.add_child(perch)
 	perch.position = Vector3(0, 0, 0.07)
 	station.perform_step = func(_index: int) -> Tween:
 		return player.hang_from_branch(perch.global_position)
-
-
-func _activity(parent: Node3D, key: String, title: String, action: String, success: String, count: int, at: Vector3) -> Activity:
-	var node := Activity.new()
-	node.name = key.capitalize()
-	node.title = title
-	node.action = action
-	node.success = success
-	node.step_count = count
-	node.audio = NARRATION[key]
-	parent.add_child(node)
-	node.position = at
-	node.sign = signpost(node, action.capitalize(), Vector3(0, 1.25, 0))
-	stations.append(node)
-	return node
 
 
 func _bed(parent: Node3D, dimensions: Vector3) -> void:

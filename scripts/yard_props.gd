@@ -1,7 +1,25 @@
 extends Node3D
 ## Small solid-color primitives shared by the outdoor activities.
 
+const Activity := preload("res://scripts/yard_activity.gd")
+
+var stations: Array[Activity] = []
 var materials: Dictionary[Color, StandardMaterial3D] = {}
+
+
+func activity(parent: Node3D, key: String, title: String, action: String, success: String, audio: AudioStream, count: int, at: Vector3) -> Activity:
+	var node := Activity.new()
+	node.name = key.capitalize()
+	node.title = title
+	node.action = action
+	node.success = success
+	node.audio = audio
+	node.step_count = count
+	parent.add_child(node)
+	node.position = at
+	node.sign = signpost(node, action.capitalize(), Vector3(0, 1.25, 0))
+	stations.append(node)
+	return node
 
 
 func group(parent: Node3D, label: String, at: Vector3) -> Node3D:
