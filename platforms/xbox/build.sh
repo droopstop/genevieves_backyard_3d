@@ -43,25 +43,24 @@ godot=${GODOT_BIN:-godot}
 fetch_nuget() {
     local package=$1 version=$2 expected=$3 path download
     path="$build_dir/cache/$package.$version.nupkg"
-    if [[ ! -f $path ]]; then
+    if [[ ! -f $path ]] || ! printf '%s  %s\n' "$expected" "$path" | sha256sum --check --status; then
         download=$(mktemp "$stage/package.XXXXXX")
         curl --fail --location --silent --show-error --retry 2 \
             "https://api.nuget.org/v3-flatcontainer/$package/$version/$package.$version.nupkg" \
             -o "$download"
-        printf '%s  %s\n' "$expected" "$download" | sha256sum --check --status
+        if ! printf '%s  %s\n' "$expected" "$download" | sha256sum --check --status; then
+            printf 'Checksum mismatch for %s %s.\n' "$package" "$version" >&2
+            return 1
+        fi
         mv -- "$download" "$path"
     fi
-    printf '%s  %s\n' "$expected" "$path" | sha256sum --check --status
     printf '%s\n' "$path"
 }
 
 winui=$(fetch_nuget microsoft.ui.xaml 2.8.7 79207b10fe243eb1a8dcdc29beceba2f472f145ed31f147f7ae3f43b0659c9f7)
 webview=$(fetch_nuget microsoft.web.webview2 1.0.3719.77 2f6be3a10a1a8d6d1fde986af4131dab344f8181fffe75590824e0f4b037ed73)
 
-cp -r -- "$launcher_source"/{App.cpp,AppxManifest.xml,Assets,CMakeLists.txt,app.idl,flake.nix} "$launcher/"
-if [[ -f "$launcher_source/flake.lock" ]]; then
-    cp -- "$launcher_source/flake.lock" "$launcher/"
-fi
+cp -r -- "$launcher_source"/{App.cpp,App.h,AppxManifest.xml,Assets,CMakeLists.txt,app.idl,flake.lock,flake.nix,pch.h} "$launcher/"
 unzip -p "$winui" lib/uap10.0/Microsoft.UI.Xaml.winmd > "$launcher/metadata/Microsoft.UI.Xaml.winmd"
 unzip -p "$webview" lib/Microsoft.Web.WebView2.Core.winmd > "$launcher/metadata/Microsoft.Web.WebView2.Core.winmd"
 cp -- "$launcher/metadata/Microsoft.Web.WebView2.Core.winmd" "$launcher/Runtime/"
