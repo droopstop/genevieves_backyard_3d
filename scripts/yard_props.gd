@@ -10,6 +10,7 @@ var materials: Dictionary[Color, StandardMaterial3D] = {}
 func activity(parent: Node3D, key: String, title: String, action: String, success: String, audio: AudioStream, count: int, at: Vector3) -> Activity:
 	var node := Activity.new()
 	node.name = key.capitalize()
+	node.activity_id = StringName(key)
 	node.title = title
 	node.action = action
 	node.success = success
@@ -18,6 +19,7 @@ func activity(parent: Node3D, key: String, title: String, action: String, succes
 	parent.add_child(node)
 	node.position = at
 	node.sign = signpost(node, action.capitalize(), Vector3(0, 1.25, 0))
+	node.sign.visibility_range_end = 10.5
 	stations.append(node)
 	return node
 

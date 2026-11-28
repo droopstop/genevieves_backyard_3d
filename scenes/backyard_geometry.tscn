@@ -524,6 +524,9 @@ height = 1.0
 radial_segments = 16
 rings = 8
 
+[sub_resource type="SphereShape3D" id="CanopyCameraShape"]
+radius = 1.03
+
 [node name="BackyardGeometry" type="Node3D"]
 
 [node name="Lawn" type="StaticBody3D" parent="."]
@@ -1589,8 +1592,8 @@ mesh = SubResource("Mesh_33")
 position = Vector3(-9, 0, -11)
 
 [node name="Trunk" type="MeshInstance3D" parent="Plantings/Tree0"]
-position = Vector3(0, 1.299, 0)
-scale = Vector3(0.38, 2.599, 0.38)
+position = Vector3(0, 1.639, 0)
+scale = Vector3(0.38, 3.279, 0.38)
 mesh = SubResource("Mesh_34")
 
 [node name="TrunkCollision" type="StaticBody3D" parent="Plantings/Tree0"]
@@ -1600,31 +1603,63 @@ position = Vector3(0, 1.299, 0)
 shape = SubResource("TreeShape_0")
 
 [node name="Crown0" type="MeshInstance3D" parent="Plantings/Tree0"]
-position = Vector3(-0.57, 2.399, 0.13)
+position = Vector3(-0.57, 3.079, 0.13)
 scale = Vector3(2.15, 2.05, 2.15)
 mesh = SubResource("Mesh_35")
 
+[node name="CanopyCamera0" type="StaticBody3D" parent="Plantings/Tree0"]
+position = Vector3(-0.57, 3.079, 0.13)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree0/CanopyCamera0"]
+shape = SubResource("CanopyCameraShape")
+
 [node name="Crown1" type="MeshInstance3D" parent="Plantings/Tree0"]
-position = Vector3(0.62, 2.499, 0.22)
+position = Vector3(0.62, 3.179, 0.22)
 scale = Vector3(2.05, 2.05, 2.05)
 mesh = SubResource("Mesh_36")
 
+[node name="CanopyCamera1" type="StaticBody3D" parent="Plantings/Tree0"]
+position = Vector3(0.62, 3.179, 0.22)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree0/CanopyCamera1"]
+shape = SubResource("CanopyCameraShape")
+
 [node name="Crown2" type="MeshInstance3D" parent="Plantings/Tree0"]
-position = Vector3(0.1, 3.279, -0.19)
+position = Vector3(0.1, 3.959, -0.19)
 scale = Vector3(2.3, 2.05, 2.3)
 mesh = SubResource("Mesh_37")
 
+[node name="CanopyCamera2" type="StaticBody3D" parent="Plantings/Tree0"]
+position = Vector3(0.1, 3.959, -0.19)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree0/CanopyCamera2"]
+shape = SubResource("CanopyCameraShape")
+
 [node name="Crown3" type="MeshInstance3D" parent="Plantings/Tree0"]
-position = Vector3(-0.1, 2.629, -0.65)
+position = Vector3(-0.1, 3.309, -0.65)
 scale = Vector3(1.92, 2.05, 1.92)
 mesh = SubResource("Mesh_38")
+
+[node name="CanopyCamera3" type="StaticBody3D" parent="Plantings/Tree0"]
+position = Vector3(-0.1, 3.309, -0.65)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree0/CanopyCamera3"]
+shape = SubResource("CanopyCameraShape")
 
 [node name="Tree1" type="Node3D" parent="Plantings"]
 position = Vector3(-11.3, 0, -3)
 
 [node name="Trunk" type="MeshInstance3D" parent="Plantings/Tree1"]
-position = Vector3(0, 1.344, 0)
-scale = Vector3(0.38, 2.688, 0.38)
+position = Vector3(0, 1.684, 0)
+scale = Vector3(0.38, 3.368, 0.38)
 mesh = SubResource("Mesh_34")
 
 [node name="TrunkCollision" type="StaticBody3D" parent="Plantings/Tree1"]
@@ -1634,31 +1669,63 @@ position = Vector3(0, 1.344, 0)
 shape = SubResource("TreeShape_1")
 
 [node name="Crown0" type="MeshInstance3D" parent="Plantings/Tree1"]
-position = Vector3(-0.57, 2.488, 0.13)
+position = Vector3(-0.57, 3.168, 0.13)
 scale = Vector3(2.15, 2.05, 2.15)
 mesh = SubResource("Mesh_35")
 
+[node name="CanopyCamera0" type="StaticBody3D" parent="Plantings/Tree1"]
+position = Vector3(-0.57, 3.168, 0.13)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree1/CanopyCamera0"]
+shape = SubResource("CanopyCameraShape")
+
 [node name="Crown1" type="MeshInstance3D" parent="Plantings/Tree1"]
-position = Vector3(0.62, 2.588, 0.22)
+position = Vector3(0.62, 3.268, 0.22)
 scale = Vector3(2.05, 2.05, 2.05)
 mesh = SubResource("Mesh_36")
 
+[node name="CanopyCamera1" type="StaticBody3D" parent="Plantings/Tree1"]
+position = Vector3(0.62, 3.268, 0.22)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree1/CanopyCamera1"]
+shape = SubResource("CanopyCameraShape")
+
 [node name="Crown2" type="MeshInstance3D" parent="Plantings/Tree1"]
-position = Vector3(0.1, 3.368, -0.19)
+position = Vector3(0.1, 4.048, -0.19)
 scale = Vector3(2.3, 2.05, 2.3)
 mesh = SubResource("Mesh_37")
 
+[node name="CanopyCamera2" type="StaticBody3D" parent="Plantings/Tree1"]
+position = Vector3(0.1, 4.048, -0.19)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree1/CanopyCamera2"]
+shape = SubResource("CanopyCameraShape")
+
 [node name="Crown3" type="MeshInstance3D" parent="Plantings/Tree1"]
-position = Vector3(-0.1, 2.718, -0.65)
+position = Vector3(-0.1, 3.398, -0.65)
 scale = Vector3(1.92, 2.05, 1.92)
 mesh = SubResource("Mesh_38")
 
+[node name="CanopyCamera3" type="StaticBody3D" parent="Plantings/Tree1"]
+position = Vector3(-0.1, 3.398, -0.65)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree1/CanopyCamera3"]
+shape = SubResource("CanopyCameraShape")
+
 [node name="Tree2" type="Node3D" parent="Plantings"]
-position = Vector3(-10, 0, 7.5)
+position = Vector3(-11.75, 0, 4.75)
 
 [node name="Trunk" type="MeshInstance3D" parent="Plantings/Tree2"]
-position = Vector3(0, 1.114, 0)
-scale = Vector3(0.38, 2.228, 0.38)
+position = Vector3(0, 1.454, 0)
+scale = Vector3(0.38, 2.908, 0.38)
 mesh = SubResource("Mesh_34")
 
 [node name="TrunkCollision" type="StaticBody3D" parent="Plantings/Tree2"]
@@ -1668,31 +1735,63 @@ position = Vector3(0, 1.114, 0)
 shape = SubResource("TreeShape_2")
 
 [node name="Crown0" type="MeshInstance3D" parent="Plantings/Tree2"]
-position = Vector3(-0.57, 2.028, 0.13)
+position = Vector3(-0.57, 2.708, 0.13)
 scale = Vector3(2.15, 2.05, 2.15)
 mesh = SubResource("Mesh_35")
 
+[node name="CanopyCamera0" type="StaticBody3D" parent="Plantings/Tree2"]
+position = Vector3(-0.57, 2.708, 0.13)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree2/CanopyCamera0"]
+shape = SubResource("CanopyCameraShape")
+
 [node name="Crown1" type="MeshInstance3D" parent="Plantings/Tree2"]
-position = Vector3(0.62, 2.128, 0.22)
+position = Vector3(0.62, 2.808, 0.22)
 scale = Vector3(2.05, 2.05, 2.05)
 mesh = SubResource("Mesh_36")
 
+[node name="CanopyCamera1" type="StaticBody3D" parent="Plantings/Tree2"]
+position = Vector3(0.62, 2.808, 0.22)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree2/CanopyCamera1"]
+shape = SubResource("CanopyCameraShape")
+
 [node name="Crown2" type="MeshInstance3D" parent="Plantings/Tree2"]
-position = Vector3(0.1, 2.908, -0.19)
+position = Vector3(0.1, 3.588, -0.19)
 scale = Vector3(2.3, 2.05, 2.3)
 mesh = SubResource("Mesh_37")
 
+[node name="CanopyCamera2" type="StaticBody3D" parent="Plantings/Tree2"]
+position = Vector3(0.1, 3.588, -0.19)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree2/CanopyCamera2"]
+shape = SubResource("CanopyCameraShape")
+
 [node name="Crown3" type="MeshInstance3D" parent="Plantings/Tree2"]
-position = Vector3(-0.1, 2.258, -0.65)
+position = Vector3(-0.1, 2.938, -0.65)
 scale = Vector3(1.92, 2.05, 1.92)
 mesh = SubResource("Mesh_38")
+
+[node name="CanopyCamera3" type="StaticBody3D" parent="Plantings/Tree2"]
+position = Vector3(-0.1, 2.938, -0.65)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree2/CanopyCamera3"]
+shape = SubResource("CanopyCameraShape")
 
 [node name="Tree3" type="Node3D" parent="Plantings"]
 position = Vector3(9, 0, -14)
 
 [node name="Trunk" type="MeshInstance3D" parent="Plantings/Tree3"]
-position = Vector3(0, 1.399, 0)
-scale = Vector3(0.38, 2.799, 0.38)
+position = Vector3(0, 1.739, 0)
+scale = Vector3(0.38, 3.479, 0.38)
 mesh = SubResource("Mesh_34")
 
 [node name="TrunkCollision" type="StaticBody3D" parent="Plantings/Tree3"]
@@ -1702,31 +1801,63 @@ position = Vector3(0, 1.399, 0)
 shape = SubResource("TreeShape_3")
 
 [node name="Crown0" type="MeshInstance3D" parent="Plantings/Tree3"]
-position = Vector3(-0.57, 2.599, 0.13)
+position = Vector3(-0.57, 3.279, 0.13)
 scale = Vector3(2.15, 2.05, 2.15)
 mesh = SubResource("Mesh_35")
 
+[node name="CanopyCamera0" type="StaticBody3D" parent="Plantings/Tree3"]
+position = Vector3(-0.57, 3.279, 0.13)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree3/CanopyCamera0"]
+shape = SubResource("CanopyCameraShape")
+
 [node name="Crown1" type="MeshInstance3D" parent="Plantings/Tree3"]
-position = Vector3(0.62, 2.699, 0.22)
+position = Vector3(0.62, 3.379, 0.22)
 scale = Vector3(2.05, 2.05, 2.05)
 mesh = SubResource("Mesh_36")
 
+[node name="CanopyCamera1" type="StaticBody3D" parent="Plantings/Tree3"]
+position = Vector3(0.62, 3.379, 0.22)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree3/CanopyCamera1"]
+shape = SubResource("CanopyCameraShape")
+
 [node name="Crown2" type="MeshInstance3D" parent="Plantings/Tree3"]
-position = Vector3(0.1, 3.479, -0.19)
+position = Vector3(0.1, 4.159, -0.19)
 scale = Vector3(2.3, 2.05, 2.3)
 mesh = SubResource("Mesh_37")
 
+[node name="CanopyCamera2" type="StaticBody3D" parent="Plantings/Tree3"]
+position = Vector3(0.1, 4.159, -0.19)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree3/CanopyCamera2"]
+shape = SubResource("CanopyCameraShape")
+
 [node name="Crown3" type="MeshInstance3D" parent="Plantings/Tree3"]
-position = Vector3(-0.1, 2.829, -0.65)
+position = Vector3(-0.1, 3.509, -0.65)
 scale = Vector3(1.92, 2.05, 1.92)
 mesh = SubResource("Mesh_38")
+
+[node name="CanopyCamera3" type="StaticBody3D" parent="Plantings/Tree3"]
+position = Vector3(-0.1, 3.509, -0.65)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree3/CanopyCamera3"]
+shape = SubResource("CanopyCameraShape")
 
 [node name="Tree4" type="Node3D" parent="Plantings"]
 position = Vector3(11.5, 0, -1)
 
 [node name="Trunk" type="MeshInstance3D" parent="Plantings/Tree4"]
-position = Vector3(0, 1.118, 0)
-scale = Vector3(0.38, 2.236, 0.38)
+position = Vector3(0, 1.458, 0)
+scale = Vector3(0.38, 2.916, 0.38)
 mesh = SubResource("Mesh_34")
 
 [node name="TrunkCollision" type="StaticBody3D" parent="Plantings/Tree4"]
@@ -1736,31 +1867,63 @@ position = Vector3(0, 1.118, 0)
 shape = SubResource("TreeShape_4")
 
 [node name="Crown0" type="MeshInstance3D" parent="Plantings/Tree4"]
-position = Vector3(-0.57, 2.036, 0.13)
+position = Vector3(-0.57, 2.716, 0.13)
 scale = Vector3(2.15, 2.05, 2.15)
 mesh = SubResource("Mesh_35")
 
+[node name="CanopyCamera0" type="StaticBody3D" parent="Plantings/Tree4"]
+position = Vector3(-0.57, 2.716, 0.13)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree4/CanopyCamera0"]
+shape = SubResource("CanopyCameraShape")
+
 [node name="Crown1" type="MeshInstance3D" parent="Plantings/Tree4"]
-position = Vector3(0.62, 2.136, 0.22)
+position = Vector3(0.62, 2.816, 0.22)
 scale = Vector3(2.05, 2.05, 2.05)
 mesh = SubResource("Mesh_36")
 
+[node name="CanopyCamera1" type="StaticBody3D" parent="Plantings/Tree4"]
+position = Vector3(0.62, 2.816, 0.22)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree4/CanopyCamera1"]
+shape = SubResource("CanopyCameraShape")
+
 [node name="Crown2" type="MeshInstance3D" parent="Plantings/Tree4"]
-position = Vector3(0.1, 2.916, -0.19)
+position = Vector3(0.1, 3.596, -0.19)
 scale = Vector3(2.3, 2.05, 2.3)
 mesh = SubResource("Mesh_37")
 
+[node name="CanopyCamera2" type="StaticBody3D" parent="Plantings/Tree4"]
+position = Vector3(0.1, 3.596, -0.19)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree4/CanopyCamera2"]
+shape = SubResource("CanopyCameraShape")
+
 [node name="Crown3" type="MeshInstance3D" parent="Plantings/Tree4"]
-position = Vector3(-0.1, 2.266, -0.65)
+position = Vector3(-0.1, 2.946, -0.65)
 scale = Vector3(1.92, 2.05, 1.92)
 mesh = SubResource("Mesh_38")
+
+[node name="CanopyCamera3" type="StaticBody3D" parent="Plantings/Tree4"]
+position = Vector3(-0.1, 2.946, -0.65)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree4/CanopyCamera3"]
+shape = SubResource("CanopyCameraShape")
 
 [node name="Tree5" type="Node3D" parent="Plantings"]
 position = Vector3(10, 0, 7)
 
 [node name="Trunk" type="MeshInstance3D" parent="Plantings/Tree5"]
-position = Vector3(0, 1.285, 0)
-scale = Vector3(0.38, 2.57, 0.38)
+position = Vector3(0, 1.625, 0)
+scale = Vector3(0.38, 3.250, 0.38)
 mesh = SubResource("Mesh_34")
 
 [node name="TrunkCollision" type="StaticBody3D" parent="Plantings/Tree5"]
@@ -1770,31 +1933,63 @@ position = Vector3(0, 1.285, 0)
 shape = SubResource("TreeShape_5")
 
 [node name="Crown0" type="MeshInstance3D" parent="Plantings/Tree5"]
-position = Vector3(-0.57, 2.37, 0.13)
+position = Vector3(-0.57, 3.050, 0.13)
 scale = Vector3(2.15, 2.05, 2.15)
 mesh = SubResource("Mesh_35")
 
+[node name="CanopyCamera0" type="StaticBody3D" parent="Plantings/Tree5"]
+position = Vector3(-0.57, 3.050, 0.13)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree5/CanopyCamera0"]
+shape = SubResource("CanopyCameraShape")
+
 [node name="Crown1" type="MeshInstance3D" parent="Plantings/Tree5"]
-position = Vector3(0.62, 2.47, 0.22)
+position = Vector3(0.62, 3.150, 0.22)
 scale = Vector3(2.05, 2.05, 2.05)
 mesh = SubResource("Mesh_36")
 
+[node name="CanopyCamera1" type="StaticBody3D" parent="Plantings/Tree5"]
+position = Vector3(0.62, 3.150, 0.22)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree5/CanopyCamera1"]
+shape = SubResource("CanopyCameraShape")
+
 [node name="Crown2" type="MeshInstance3D" parent="Plantings/Tree5"]
-position = Vector3(0.1, 3.25, -0.19)
+position = Vector3(0.1, 3.930, -0.19)
 scale = Vector3(2.3, 2.05, 2.3)
 mesh = SubResource("Mesh_37")
 
+[node name="CanopyCamera2" type="StaticBody3D" parent="Plantings/Tree5"]
+position = Vector3(0.1, 3.930, -0.19)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree5/CanopyCamera2"]
+shape = SubResource("CanopyCameraShape")
+
 [node name="Crown3" type="MeshInstance3D" parent="Plantings/Tree5"]
-position = Vector3(-0.1, 2.6, -0.65)
+position = Vector3(-0.1, 3.280, -0.65)
 scale = Vector3(1.92, 2.05, 1.92)
 mesh = SubResource("Mesh_38")
+
+[node name="CanopyCamera3" type="StaticBody3D" parent="Plantings/Tree5"]
+position = Vector3(-0.1, 3.280, -0.65)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree5/CanopyCamera3"]
+shape = SubResource("CanopyCameraShape")
 
 [node name="Tree6" type="Node3D" parent="Plantings"]
 position = Vector3(-2, 0, -15)
 
 [node name="Trunk" type="MeshInstance3D" parent="Plantings/Tree6"]
-position = Vector3(0, 1.082, 0)
-scale = Vector3(0.38, 2.164, 0.38)
+position = Vector3(0, 1.422, 0)
+scale = Vector3(0.38, 2.844, 0.38)
 mesh = SubResource("Mesh_34")
 
 [node name="TrunkCollision" type="StaticBody3D" parent="Plantings/Tree6"]
@@ -1804,31 +1999,63 @@ position = Vector3(0, 1.082, 0)
 shape = SubResource("TreeShape_6")
 
 [node name="Crown0" type="MeshInstance3D" parent="Plantings/Tree6"]
-position = Vector3(-0.57, 1.964, 0.13)
+position = Vector3(-0.57, 2.644, 0.13)
 scale = Vector3(2.15, 2.05, 2.15)
 mesh = SubResource("Mesh_35")
 
+[node name="CanopyCamera0" type="StaticBody3D" parent="Plantings/Tree6"]
+position = Vector3(-0.57, 2.644, 0.13)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree6/CanopyCamera0"]
+shape = SubResource("CanopyCameraShape")
+
 [node name="Crown1" type="MeshInstance3D" parent="Plantings/Tree6"]
-position = Vector3(0.62, 2.064, 0.22)
+position = Vector3(0.62, 2.744, 0.22)
 scale = Vector3(2.05, 2.05, 2.05)
 mesh = SubResource("Mesh_36")
 
+[node name="CanopyCamera1" type="StaticBody3D" parent="Plantings/Tree6"]
+position = Vector3(0.62, 2.744, 0.22)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree6/CanopyCamera1"]
+shape = SubResource("CanopyCameraShape")
+
 [node name="Crown2" type="MeshInstance3D" parent="Plantings/Tree6"]
-position = Vector3(0.1, 2.844, -0.19)
+position = Vector3(0.1, 3.524, -0.19)
 scale = Vector3(2.3, 2.05, 2.3)
 mesh = SubResource("Mesh_37")
 
+[node name="CanopyCamera2" type="StaticBody3D" parent="Plantings/Tree6"]
+position = Vector3(0.1, 3.524, -0.19)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree6/CanopyCamera2"]
+shape = SubResource("CanopyCameraShape")
+
 [node name="Crown3" type="MeshInstance3D" parent="Plantings/Tree6"]
-position = Vector3(-0.1, 2.194, -0.65)
+position = Vector3(-0.1, 2.874, -0.65)
 scale = Vector3(1.92, 2.05, 1.92)
 mesh = SubResource("Mesh_38")
+
+[node name="CanopyCamera3" type="StaticBody3D" parent="Plantings/Tree6"]
+position = Vector3(-0.1, 2.874, -0.65)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree6/CanopyCamera3"]
+shape = SubResource("CanopyCameraShape")
 
 [node name="Tree7" type="Node3D" parent="Plantings"]
 position = Vector3(3, 0, -15.4)
 
 [node name="Trunk" type="MeshInstance3D" parent="Plantings/Tree7"]
-position = Vector3(0, 1.315, 0)
-scale = Vector3(0.38, 2.63, 0.38)
+position = Vector3(0, 1.655, 0)
+scale = Vector3(0.38, 3.310, 0.38)
 mesh = SubResource("Mesh_34")
 
 [node name="TrunkCollision" type="StaticBody3D" parent="Plantings/Tree7"]
@@ -1838,24 +2065,56 @@ position = Vector3(0, 1.315, 0)
 shape = SubResource("TreeShape_7")
 
 [node name="Crown0" type="MeshInstance3D" parent="Plantings/Tree7"]
-position = Vector3(-0.57, 2.43, 0.13)
+position = Vector3(-0.57, 3.110, 0.13)
 scale = Vector3(2.15, 2.05, 2.15)
 mesh = SubResource("Mesh_35")
 
+[node name="CanopyCamera0" type="StaticBody3D" parent="Plantings/Tree7"]
+position = Vector3(-0.57, 3.110, 0.13)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree7/CanopyCamera0"]
+shape = SubResource("CanopyCameraShape")
+
 [node name="Crown1" type="MeshInstance3D" parent="Plantings/Tree7"]
-position = Vector3(0.62, 2.53, 0.22)
+position = Vector3(0.62, 3.210, 0.22)
 scale = Vector3(2.05, 2.05, 2.05)
 mesh = SubResource("Mesh_36")
 
+[node name="CanopyCamera1" type="StaticBody3D" parent="Plantings/Tree7"]
+position = Vector3(0.62, 3.210, 0.22)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree7/CanopyCamera1"]
+shape = SubResource("CanopyCameraShape")
+
 [node name="Crown2" type="MeshInstance3D" parent="Plantings/Tree7"]
-position = Vector3(0.1, 3.31, -0.19)
+position = Vector3(0.1, 3.990, -0.19)
 scale = Vector3(2.3, 2.05, 2.3)
 mesh = SubResource("Mesh_37")
 
+[node name="CanopyCamera2" type="StaticBody3D" parent="Plantings/Tree7"]
+position = Vector3(0.1, 3.990, -0.19)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree7/CanopyCamera2"]
+shape = SubResource("CanopyCameraShape")
+
 [node name="Crown3" type="MeshInstance3D" parent="Plantings/Tree7"]
-position = Vector3(-0.1, 2.66, -0.65)
+position = Vector3(-0.1, 3.340, -0.65)
 scale = Vector3(1.92, 2.05, 1.92)
 mesh = SubResource("Mesh_38")
+
+[node name="CanopyCamera3" type="StaticBody3D" parent="Plantings/Tree7"]
+position = Vector3(-0.1, 3.340, -0.65)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Plantings/Tree7/CanopyCamera3"]
+shape = SubResource("CanopyCameraShape")
 
 [node name="Shrub0" type="MeshInstance3D" parent="Plantings"]
 position = Vector3(9.105, 0.26, 2.224)
@@ -2528,7 +2787,7 @@ scale = Vector3(0.18, 0.11, 0.18)
 mesh = SubResource("Mesh_44")
 
 [node name="Flowers5" type="Node3D" parent="Plantings"]
-position = Vector3(2.2, 0, -10.5)
+position = Vector3(0.35, 0, -5.85)
 
 [node name="Soil" type="MeshInstance3D" parent="Plantings/Flowers5"]
 position = Vector3(0, 0.012, 0)

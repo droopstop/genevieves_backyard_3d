@@ -93,6 +93,11 @@ cancel_ride={
 "events": [Object(InputEventKey,"physical_keycode":4194305), Object(InputEventJoypadButton,"button_index":1)]
 }
 
+twirl={
+"deadzone": 0.22,
+"events": [Object(InputEventKey,"physical_keycode":84), Object(InputEventJoypadButton,"button_index":2)]
+}
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"

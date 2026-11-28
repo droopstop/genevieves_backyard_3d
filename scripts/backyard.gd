@@ -1,6 +1,9 @@
 extends Node3D
 
+signal action_completed(action_id: StringName)
+
 const YardActivity := preload("res://scripts/yard_activity.gd")
+const TWIRL_NARRATION := preload("res://assets/outdoor-narration/twirl.mp3")
 const BUBBLE_SHADER := preload("res://assets/bubble.gdshader")
 const INTERACTION_DISTANCE := 2.05
 const BLOW_DURATION := 1.7
@@ -24,6 +27,9 @@ class Bubble:
 @onready var hop_narration: AudioStreamPlayer = $HopNarration
 @onready var gardens = $GardenActivities
 @onready var playset = $PlaysetActivities
+@onready var deck = $DeckActivities
+@onready var firepit = $FirepitActivities
+@onready var animals = $YardAnimals
 @onready var outdoor_narration: AudioStreamPlayer = $OutdoorNarration
 @onready var objective: Label = $HUD/ObjectivePanel/Inset/Objective
 @onready var controls: Label = $HUD/Controls
@@ -42,6 +48,7 @@ var working_activity: YardActivity
 var completed_activities: Dictionary[StringName, bool] = {}
 var outdoor_message := ""
 var outdoor_message_time := 0.0
+var twirling := false
 var ride_completed := false
 var activity_completed := false
 var showing_controller_hints := false
@@ -58,6 +65,9 @@ func _ready() -> void:
 	hippity_hop.finished.connect(_on_ride_finished)
 	outdoor_stations.append_array(gardens.stations)
 	outdoor_stations.append_array(playset.stations)
+	outdoor_stations.append_array(deck.stations)
+	outdoor_stations.append_array(firepit.stations)
+	outdoor_stations.append_array(animals.stations)
 	for outdoor_activity in outdoor_stations:
 		outdoor_activity.changed.connect(_on_outdoor_activity_changed)
 	Input.joy_connection_changed.connect(_update_controller_hints)
@@ -90,7 +100,9 @@ func _physics_process(delta: float) -> void:
 		interaction_ring.visible = near_station
 		_refresh_objective()
 
-	if working_activity == null and blow_time <= 0.0 and Input.is_action_just_pressed("interact"):
+	if working_activity == null and blow_time <= 0.0 and not twirling and Input.is_action_just_pressed("twirl"):
+		_twirl()
+	elif working_activity == null and blow_time <= 0.0 and not twirling and Input.is_action_just_pressed("interact"):
 		if near_station:
 			_begin_bubbles()
 		elif near_hop:
@@ -112,6 +124,8 @@ func _physics_process(delta: float) -> void:
 func _closest_activity(player_position: Vector3, reach: float) -> YardActivity:
 	var nearest: YardActivity
 	for outdoor_activity in outdoor_stations:
+		if not outdoor_activity.available:
+			continue
 		var distance := _ground_distance_squared(player_position, outdoor_activity.global_position)
 		if distance < reach:
 			reach = distance
@@ -124,6 +138,7 @@ func _on_outdoor_activity_changed(outdoor_activity: YardActivity, completed: boo
 		working_activity = null
 	if completed:
 		completed_activities[outdoor_activity.name] = true
+		action_completed.emit(outdoor_activity.activity_id)
 		outdoor_message = outdoor_activity.success
 		outdoor_message_time = 2.25
 		outdoor_narration.stream = outdoor_activity.audio
@@ -176,6 +191,7 @@ func _update_activity(delta: float) -> void:
 	if blow_time == 0.0:
 		player.animate_blowing = false
 		activity_completed = true
+		action_completed.emit(&"bubbles")
 		narration.play()
 		_refresh_objective()
 
@@ -198,7 +214,25 @@ func _spawn_bubble() -> void:
 func _on_ride_finished(completed: bool) -> void:
 	if completed:
 		ride_completed = true
+		action_completed.emit(&"hippityhop")
 		hop_narration.play()
+	_refresh_objective()
+
+
+func _twirl() -> void:
+	twirling = true
+	narration.stop()
+	hop_narration.stop()
+	outdoor_narration.stop()
+	_refresh_objective()
+	var spin: Tween = player.twirl()
+	await spin.finished
+	twirling = false
+	action_completed.emit(&"twirl")
+	outdoor_message = "What a lovely twirl!"
+	outdoor_message_time = 2.25
+	outdoor_narration.stream = TWIRL_NARRATION
+	outdoor_narration.play()
 	_refresh_objective()
 
 
@@ -210,14 +244,16 @@ func _update_controller_hints(_device: int, _connected: bool) -> void:
 func _refresh_objective() -> void:
 	var mounted: bool = hippity_hop.is_riding()
 	if showing_controller_hints:
-		controls.text = "Left stick / D-pad  Steer       Right stick  Look" if mounted else "Left stick  Move       Right stick  Look       A  Interact"
+		controls.text = "Left stick / D-pad  Steer       Right stick  Look" if mounted else "Left stick  Move       Right stick  Look       A  Interact       X  Twirl"
 	else:
-		controls.text = "WASD / arrows  Steer       Mouse  Look" if mounted else "WASD / arrows  Move       Mouse  Look       E  Interact       Esc  Free cursor"
+		controls.text = "WASD / arrows  Steer       Mouse  Look" if mounted else "WASD / arrows  Move       Mouse  Look       E  Interact       T  Twirl       Esc  Free cursor"
 
 	var interact_hint := "A" if showing_controller_hints else "E"
 	if mounted:
 		var cancel_hint := "B" if showing_controller_hints else "Esc"
 		objective.text = "Ride around the yard.  %s to get off." % cancel_hint
+	elif twirling:
+		objective.text = "Twirl, Genevieve!"
 	elif blow_time > 0.0:
 		objective.text = "Watch the bubbles float!"
 	elif working_activity != null:
@@ -231,7 +267,7 @@ func _refresh_objective() -> void:
 	elif near_hop:
 		objective.text = "Press %s to ride the Hippity Hop%s." % [interact_hint, " again" if ride_completed else ""]
 	elif activity_completed and ride_completed:
-		objective.text = "Explore the Food Garden and Birdsong Garden."
+		objective.text = "Explore the gardens, deck, playset, and firepit."
 	elif activity_completed:
 		objective.text = "Find the Hippity Hop."
 	elif ride_completed:

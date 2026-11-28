@@ -3,6 +3,8 @@ extends Marker3D
 
 signal changed(activity: Marker3D, completed: bool)
 
+var activity_id: StringName
+var available := true
 var title: String
 var action: String
 var success: String

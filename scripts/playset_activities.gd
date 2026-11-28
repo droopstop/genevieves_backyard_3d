@@ -41,7 +41,7 @@ func _swing() -> void:
 	for side in [-1, 1]:
 		for foot in [-1, 1]:
 			var pole := cylinder(frame, Vector3(side * 1.04, 1.27, foot * 0.51), Vector3(0.18, 2.75, 0.18), WOOD)
-			pole.rotation.x = foot * 0.35
+			pole.rotation.x = -foot * 0.35
 			solid_box(frame, Vector3(side * 1.04, 0.38, foot * 0.82), Vector3(0.25, 0.76, 0.25))
 	box(frame, Vector3(0, 2.59, 0), Vector3(2.55, 0.20, 0.23), PAINT)
 	var pivot := group(frame, "SeatPivot", Vector3(0, 2.48, 0))

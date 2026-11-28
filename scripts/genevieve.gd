@@ -128,6 +128,42 @@ func hang_from_branch(perch: Vector3) -> Tween:
 	return reach
 
 
+func twirl() -> Tween:
+	begin_activity()
+	var initial_yaw := model.rotation.y
+	var spin := create_tween()
+	spin.tween_property(left_arm, "rotation:z", -1.22, 0.14)
+	spin.parallel().tween_property(right_arm, "rotation:z", 1.22, 0.14)
+	spin.tween_property(model, "rotation:y", initial_yaw + TAU, 0.67).set_trans(Tween.TRANS_SINE)
+	spin.tween_property(left_arm, "rotation:z", 0.0, 0.15)
+	spin.parallel().tween_property(right_arm, "rotation:z", 0.0, 0.15)
+	spin.tween_callback(end_activity)
+	return spin
+
+
+func pet_animal(center: Vector3, stand_off: float) -> Tween:
+	begin_activity()
+	var direction := center - global_position
+	direction.y = 0.0
+	if direction.length_squared() > 0.01:
+		model.rotation.y = atan2(-direction.x, -direction.z)
+	var touch := create_tween().set_trans(Tween.TRANS_SINE)
+	var approach := direction.normalized() * (direction.length() - stand_off)
+	if direction.length() > stand_off and not test_move(global_transform, approach):
+		touch.tween_property(self, "global_position", global_position + approach, 0.26)
+	touch.tween_property(model, "position:y", -0.26, 0.27)
+	touch.parallel().tween_property(model, "rotation:x", 0.18, 0.27)
+	touch.parallel().tween_property(right_arm, "rotation:x", 1.05, 0.27)
+	touch.tween_property(right_arm, "rotation:x", 0.76, 0.22)
+	touch.tween_property(right_arm, "rotation:x", 1.12, 0.24)
+	touch.tween_property(right_arm, "rotation:x", 0.78, 0.24)
+	touch.tween_property(model, "position:y", 0.0, 0.37)
+	touch.parallel().tween_property(model, "rotation:x", 0.0, 0.37)
+	touch.parallel().tween_property(right_arm, "rotation:x", 0.0, 0.37)
+	touch.tween_callback(end_activity)
+	return touch
+
+
 func mouth_position() -> Vector3:
 	return model.to_global(Vector3(0.0, 1.32, -0.31))
 
