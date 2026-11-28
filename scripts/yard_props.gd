@@ -1,5 +1,5 @@
 extends Node3D
-## Small solid-color primitives shared by the outdoor activities.
+## Small solid-color primitives shared by the game's activities.
 
 const Activity := preload("res://scripts/yard_activity.gd")
 

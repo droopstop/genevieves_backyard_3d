@@ -28,7 +28,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if player.in_space:
+	if player.in_space or player.in_cottage:
 		return
 	var distance: float = player.global_position.distance_to(PAPPY_VISIT)
 	if not pappy.available and (pappy_clock >= 0.0 or distance < 6.0):

@@ -12,6 +12,7 @@ const MAX_PITCH := -0.07
 @onready var model: Node3D = $Model
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var spring_arm: SpringArm3D = $CameraPivot/SpringArm
+@onready var camera: Camera3D = $CameraPivot/SpringArm/Camera3D
 @onready var left_leg: Node3D = $Model/LeftLeg
 @onready var right_leg: Node3D = $Model/RightLeg
 @onready var left_arm: Node3D = $Model/LeftArm
@@ -22,6 +23,7 @@ var animate_blowing := false
 var riding := false
 var performing_activity := false
 var in_space := false
+var in_cottage := false
 var ride_can_move := false
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
@@ -110,6 +112,17 @@ func end_activity() -> void:
 	right_leg.rotation = Vector3.ZERO
 	left_arm.rotation = Vector3.ZERO
 	right_arm.rotation = Vector3.ZERO
+
+
+func move_through_door(destination: Vector3, yaw: float) -> void:
+	global_position = destination
+	velocity = Vector3.ZERO
+	camera_pivot.rotation.y = yaw
+	model.rotation.y = yaw
+	spring_arm.spring_length = 2.85 if in_cottage else 4.35
+	spring_arm.rotation.x = -0.25 if in_cottage else -0.19
+	camera.h_offset = 0.26 if in_cottage else 0.56
+	reset_physics_interpolation()
 
 
 func hang_from_branch(perch: Vector3) -> Tween:

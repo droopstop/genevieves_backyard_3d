@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cottage.gd" id="1"]
+
+[node name="Cottage" type="Node3D"]
+position = Vector3(176, 0, -144)
+script = ExtResource("1")

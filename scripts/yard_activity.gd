@@ -1,5 +1,5 @@
 extends Marker3D
-## Tracks an outdoor prop's progress and announces completion.
+## Tracks an activity's progress and announces completion.
 
 signal changed(activity: Marker3D, completed: bool)
 

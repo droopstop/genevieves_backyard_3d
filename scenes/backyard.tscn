@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://scripts/space_crate.gd" id="13"]
 [ext_resource type="Script" path="res://scripts/yard_missions.gd" id="14"]
 [ext_resource type="AudioStream" path="res://assets/backyard-music.mp3" id="15"]
+[ext_resource type="PackedScene" path="res://scenes/cottage.tscn" id="16"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial"]
 sky_top_color = Color(0.27, 0.61, 0.79, 1)
@@ -202,6 +203,22 @@ script = ExtResource("13")
 
 [node name="YardMissions" type="Node" parent="."]
 script = ExtResource("14")
+
+[node name="Cottage" parent="." instance=ExtResource("16")]
+
+[node name="CottageDoor" type="Marker3D" parent="."]
+position = Vector3(-5.1, 0, -7.05)
+
+[node name="Sign" type="Label3D" parent="CottageDoor"]
+position = Vector3(0, 2.75, 0)
+billboard = 1
+modulate = Color(1, 0.97, 0.86, 1)
+outline_modulate = Color(0.17, 0.29, 0.23, 1)
+text = "Cottage"
+font_size = 36
+outline_size = 9
+pixel_size = 0.0048
+visibility_range_end = 18.0
 
 [node name="MissionMarker" type="Label3D" parent="."]
 visible = false

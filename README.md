@@ -1,6 +1,6 @@
 # Genevieve's Backyard 3D
 
-A Godot 4 game with a playable backyard, a third-person orbit camera, replayable activities, and a steerable Hippity Hop ride. The playset has a working slide, swing, and clubhouse. The cottage exterior is a landmark.
+A Godot 4 game with a playable backyard and cottage, a third-person orbit camera, replayable activities, and a steerable Hippity Hop ride. The playset has a working slide, swing, and clubhouse.
 
 Open `project.godot` in Godot and press **F6** to play the open backyard scene or **F5** to run the project. To launch from a terminal in this directory, run `godot --editor --path .`.
 For the Linux build and sideload steps, see [Xbox Developer Mode](platforms/xbox/README.md).
@@ -24,6 +24,8 @@ Stitch wanders the lawn, and cows visit from the barn. Walk up to one and intera
 Talk to **Mommy, Daddy, Pappy, or Gigi** for 54 original outdoor missions. The mission card shows the current giver and step, and a gold star marks the next destination or person. Talking to a different relative switches to their mission. Each relative keeps your progress until you return. Mommy visits from the cottage, and Pappy comes to the firepit when Genevieve is nearby.
 
 The **Space Crate** is beside the firepit. It flies to the planet needed by the current mission, or cycles through Mars, Saturn, and Neptune during free play. Walk over all ten treasures to complete a hunt, then approach the return crate and interact. **Esc** or **Xbox B** also returns you to the yard.
+
+Approach the teal **Cottage** door and press **E** or **Xbox A** to go inside. Put away the books in the living room, make a tea tray in the kitchen, tidy the toys in the bedroom, and assemble a picture in the craft room. Earn all four ribbons to hang Genevieve’s picture in the hall. Use the front door to return to the yard. The trail and family missions keep their progress as you go back and forth.
 
 Edit the yard layout in `scenes/backyard_geometry.tscn`, the character art in `scenes/genevieve_model.tscn`, and the player and camera in `scenes/genevieve.tscn`. The scene and scripts use the Compatibility renderer.
 

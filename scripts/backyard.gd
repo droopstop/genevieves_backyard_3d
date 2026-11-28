@@ -3,6 +3,7 @@ extends Node3D
 signal action_completed(action_id: StringName)
 
 const YardActivity := preload("res://scripts/yard_activity.gd")
+const Cottage := preload("res://scripts/cottage.gd")
 const TWIRL_NARRATION := preload("res://assets/outdoor-narration/twirl.mp3")
 const BUBBLE_SHADER := preload("res://assets/bubble.gdshader")
 const INTERACTION_DISTANCE := 2.05
@@ -32,6 +33,10 @@ class Bubble:
 @onready var animals = $YardAnimals
 @onready var family = $YardFamily
 @onready var space_crate = $SpaceCrate
+@onready var cottage: Cottage = $Cottage
+@onready var cottage_door: Marker3D = $CottageDoor
+@onready var world_environment: WorldEnvironment = $WorldEnvironment
+@onready var sun: DirectionalLight3D = $Sun
 @onready var missions = $YardMissions
 @onready var mission_text: Label = $HUD/MissionPanel/Inset/MissionText
 @onready var mission_narration: AudioStreamPlayer = $MissionNarration
@@ -61,6 +66,11 @@ var twirling := false
 var ride_completed := false
 var activity_completed := false
 var showing_controller_hints := false
+var near_cottage := false
+var yard_environment: Environment
+var yard_sun_energy: float
+var yard_sun_color: Color
+var yard_sun_shadows: bool
 
 
 func _ready() -> void:
@@ -85,6 +95,11 @@ func _ready() -> void:
 		outdoor_activity.changed.connect(_on_outdoor_activity_changed)
 	space_crate.changed.connect(_refresh_objective)
 	space_crate.treasures_found.connect(_on_treasures_found)
+	cottage.changed.connect(_refresh_objective)
+	yard_environment = world_environment.environment
+	yard_sun_energy = sun.light_energy
+	yard_sun_color = sun.light_color
+	yard_sun_shadows = sun.shadow_enabled
 	missions.changed.connect(_refresh_objective)
 	if DisplayServer.get_name() != "headless":
 		music.play()
@@ -100,6 +115,9 @@ func _register_area(stations: Array[YardActivity], area: StringName) -> void:
 
 func _physics_process(delta: float) -> void:
 	_update_mission_marker()
+	if cottage.inside:
+		_update_cottage(delta)
+		return
 	if space_crate.on_trip():
 		_update_planet(delta)
 		return
@@ -117,13 +135,18 @@ func _physics_process(delta: float) -> void:
 	var player_position: Vector3 = player.global_position
 	var bubble_distance := _ground_distance_squared(player_position, station.global_position)
 	var hop_distance := _ground_distance_squared(player_position, hippity_hop.global_position)
+	var door_distance := _ground_distance_squared(player_position, cottage_door.global_position)
 	var reach := INTERACTION_DISTANCE * INTERACTION_DISTANCE
-	var nearest_activity := _closest_activity(player_position, minf(reach, minf(bubble_distance, hop_distance)))
-	var now_near_station := nearest_activity == null and bubble_distance <= hop_distance and bubble_distance <= reach
-	var now_near_hop := nearest_activity == null and hop_distance < bubble_distance and hop_distance <= reach
-	if now_near_station != near_station or now_near_hop != near_hop or nearest_activity != nearby_activity:
+	var closest_prop := minf(bubble_distance, minf(hop_distance, door_distance))
+	var nearest_activity := _closest_activity(player_position, minf(reach, closest_prop))
+	var at_prop := nearest_activity == null and closest_prop <= reach
+	var now_near_station := at_prop and closest_prop == bubble_distance
+	var now_near_hop := at_prop and not now_near_station and closest_prop == hop_distance
+	var now_near_cottage := at_prop and not now_near_station and not now_near_hop
+	if now_near_station != near_station or now_near_hop != near_hop or now_near_cottage != near_cottage or nearest_activity != nearby_activity:
 		near_station = now_near_station
 		near_hop = now_near_hop
+		near_cottage = now_near_cottage
 		nearby_activity = nearest_activity
 		outdoor_message_time = 0.0
 		interaction_ring.visible = near_station
@@ -138,6 +161,8 @@ func _physics_process(delta: float) -> void:
 			_stop_voice()
 			hippity_hop.start(player)
 			_refresh_objective()
+		elif near_cottage:
+			_enter_cottage()
 		elif nearby_activity != null:
 			_interact_nearby()
 	_update_activity(delta)
@@ -159,6 +184,12 @@ func _interact_nearby() -> void:
 
 func _update_mission_marker() -> void:
 	mission_marker.hide()
+	if cottage.inside:
+		var award := cottage.hint_target()
+		if award != null:
+			mission_marker.global_position = award.global_position + Vector3.UP * 0.32
+			mission_marker.show()
+		return
 	if space_crate.on_trip():
 		return
 
@@ -194,6 +225,42 @@ func _update_mission_marker() -> void:
 	if target != null:
 		mission_marker.global_position = target.global_position + Vector3.UP * 0.32
 		mission_marker.show()
+
+
+func _enter_cottage() -> void:
+	_stop_voice()
+	cottage.enter()
+	var interior := Environment.new()
+	interior.background_mode = Environment.BG_COLOR
+	interior.background_color = Color("876f71")
+	interior.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	interior.ambient_light_color = Color("fff0da")
+	interior.ambient_light_energy = 0.57
+	world_environment.environment = interior
+	sun.light_energy = 0.30
+	sun.light_color = Color("fff0dc")
+	sun.shadow_enabled = false
+	player.in_cottage = true
+	player.move_through_door(cottage.to_global(Cottage.ENTRY), 0.0)
+	mission_marker.hide()
+	_refresh_objective()
+
+
+func _update_cottage(delta: float) -> void:
+	cottage.update_visit(player.global_position, delta)
+	if cottage.working != null or not Input.is_action_just_pressed("interact"):
+		return
+	if cottage.near_exit():
+		cottage.leave()
+		world_environment.environment = yard_environment
+		sun.light_energy = yard_sun_energy
+		sun.light_color = yard_sun_color
+		sun.shadow_enabled = yard_sun_shadows
+		player.in_cottage = false
+		player.move_through_door(cottage_door.global_position + Vector3(0, 0.04, 0.83), PI)
+		_refresh_objective()
+	else:
+		cottage.interact()
 
 
 func _update_planet(delta: float) -> void:
@@ -363,8 +430,13 @@ func _update_controller_hints(_device: int, _connected: bool) -> void:
 
 
 func _refresh_objective() -> void:
-	mission_text.text = missions.describe(showing_controller_hints)
 	var interact_hint := "A" if showing_controller_hints else "E"
+	if cottage.inside:
+		mission_text.text = cottage.checklist()
+		objective.text = cottage.describe(interact_hint)
+		controls.text = "Left stick / D-pad  Move       Right stick  Look       A  Interact" if showing_controller_hints else "WASD / arrows  Move       Mouse  Look       E  Interact       Esc  Free cursor"
+		return
+	mission_text.text = missions.describe(showing_controller_hints)
 	if space_crate.on_trip():
 		objective.text = space_crate.describe(interact_hint)
 		controls.text = "Left stick  Move       Right stick  Look       B  Return to yard" if showing_controller_hints else "WASD / arrows  Move       Mouse  Look       Esc  Return to yard"
@@ -390,6 +462,8 @@ func _refresh_objective() -> void:
 	elif nearby_activity == space_crate.station:
 		var destination: StringName = space_crate.offered_destination(missions.space_destination())
 		objective.text = "Press %s to fly to %s." % [interact_hint, String(destination).capitalize()]
+	elif near_cottage:
+		objective.text = "Press %s to go inside the cottage." % interact_hint
 	elif nearby_activity != null:
 		objective.text = nearby_activity.prompt(interact_hint)
 	elif near_station:
@@ -397,7 +471,7 @@ func _refresh_objective() -> void:
 	elif near_hop:
 		objective.text = "Press %s to ride the Hippity Hop%s." % [interact_hint, " again" if ride_completed else ""]
 	elif activity_completed and ride_completed:
-		objective.text = "Explore the gardens, deck, playset, and firepit."
+		objective.text = "Explore the yard or go inside the cottage."
 	elif activity_completed:
 		objective.text = "Find the Hippity Hop."
 	elif ride_completed:
