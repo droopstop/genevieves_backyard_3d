@@ -2,28 +2,31 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://fi2ko8ia6ie2"
-path="res://.godot/imported/playroom-floor.webp-eb2f2f24f8977d82af916f98fe97621a.ctex"
+uid="uid://3enx4gpobhd1"
+path="res://.godot/imported/playroom-baked_PlayroomShell.jpg-f2eedc48678e51eeced9a2a80559bca8.ctex"
 metadata={
 "vram_texture": false
+}
+generator_parameters={
+"md5": "a0bb58484deec0bee4d04636bc7b2de2"
 }
 
 [deps]
 
-source_file="res://assets/playroom-floor.webp"
-dest_files=["res://.godot/imported/playroom-floor.webp-eb2f2f24f8977d82af916f98fe97621a.ctex"]
+source_file="res://assets/playroom-baked_PlayroomShell.jpg"
+dest_files=["res://.godot/imported/playroom-baked_PlayroomShell.jpg-f2eedc48678e51eeced9a2a80559bca8.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.86
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

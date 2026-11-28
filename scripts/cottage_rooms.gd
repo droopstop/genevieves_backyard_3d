@@ -2,7 +2,7 @@ extends "res://scripts/yard_props.gd"
 ## Walkable 3D rooms based on the Roku house's layouts and furnishings.
 
 const PLAYROOM_WINDOW := preload("res://assets/playroom-window.png")
-const PLAYROOM_FLOOR := preload("res://assets/playroom-floor.webp")
+const PLAYROOM_ART := preload("res://assets/playroom-baked.glb")
 
 const CREAM := Color("fff1d4")
 const TRIM := Color("efcd9c")
@@ -51,6 +51,12 @@ func build_shell(parent: Node3D, area: StringName) -> void:
 		solid_box(parent, Vector3(6.84, -0.16, 4.42), Vector3(0.92, 0.32, 1.56))
 	else:
 		solid_box(parent, Vector3(0, -0.16, 0), Vector3(width, 0.32, depth))
+	if area == &"playroom":
+		solid_box(parent, Vector3(0, 3.79, 0), Vector3(width, 0.26, depth))
+		for side in [-1.0, 1.0]:
+			solid_box(parent, Vector3(side * 7.21, 1.835, 0), Vector3(0.18, 3.67, depth))
+			solid_box(parent, Vector3(0, 1.835, side * 5.10), Vector3(width, 3.67, 0.20))
+		return
 	if area in [&"house", &"upstairs"]:
 		for index in range(20):
 			var color := Color("bd885a").lightened(0.07 * (index % 3))
@@ -60,8 +66,6 @@ func build_shell(parent: Node3D, area: StringName) -> void:
 				box(parent, Vector3(6.84, -0.085, z), Vector3(0.92, 0.17, 0.514), color)
 			else:
 				box(parent, Vector3(0, -0.085, z), Vector3(width, 0.17, 0.514), color)
-	elif area == &"playroom":
-		_build_playroom_floor(parent, Vector2(width, depth))
 	else:
 		box(parent, Vector3(0, -0.10, 0), Vector3(width, 0.20, depth), Color("c5a47e"))
 	_fixed_box(parent, Vector3(0, 3.79, 0), Vector3(width, 0.26, depth), Color("f3dfc2"))
@@ -121,24 +125,32 @@ func build_bedroom(parent: Node3D) -> void:
 
 
 func build_playroom(parent: Node3D) -> void:
-	_window(parent, Vector3(-0.25, 2.14, -4.92), 2.75, CREAM, PLAYROOM_WINDOW)
-	_table(parent, Vector3(0.2, 0, -1.92), Vector2(2.30, 1.07), 0.72)
-	_chair(parent, Vector3(-0.46, 0, -0.89), 0.53, TRIM)
-	_chair(parent, Vector3(0.86, 0, -0.89), 0.53, TRIM)
+	var art := PLAYROOM_ART.instantiate() as Node3D
+	parent.add_child(art)
+	_playroom_window_view(parent)
+	var bounce := OmniLight3D.new()
+	bounce.light_color = Color("fff2dc")
+	bounce.light_energy = 0.55
+	bounce.omni_range = 6.7
+	parent.add_child(bounce)
+	bounce.position = Vector3(-1.55, 2.83, 2.87)
+	solid_box(parent, Vector3(0.20, 0.36, -1.92), Vector3(2.30, 0.78, 1.07))
+	for x in [-0.46, 0.86]:
+		solid_box(parent, Vector3(x, 0.265, -0.89), Vector3(0.55, 0.53, 0.55))
 	_room_exit(parent, GOLD)
 
 
-func _build_playroom_floor(parent: Node3D, dimensions: Vector2) -> void:
-	# Oak, rug and window light share a single baked texture and draw call.
+func _playroom_window_view(parent: Node3D) -> void:
 	var material := StandardMaterial3D.new()
 	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.albedo_texture = PLAYROOM_FLOOR
-	var plane := PlaneMesh.new()
-	plane.size = dimensions
-	plane.material = material
-	var floor_mesh := MeshInstance3D.new()
-	floor_mesh.mesh = plane
-	parent.add_child(floor_mesh)
+	material.albedo_texture = PLAYROOM_WINDOW
+	var pane := QuadMesh.new()
+	pane.size = Vector2(2.74, 1.39)
+	pane.material = material
+	var view := MeshInstance3D.new()
+	view.mesh = pane
+	parent.add_child(view)
+	view.position = Vector3(-0.27, 2.15, -5.13)
 
 
 func build_bonusroom(parent: Node3D) -> void:
@@ -202,26 +214,13 @@ func _wall(parent: Node3D, center: Vector3, footprint: Vector3, color: Color) ->
 	box(parent, center + Vector3.UP * 3.47, footprint + Vector3(0.055, 0.085, 0.055), TRIM)
 
 
-func _window(parent: Node3D, center: Vector3, width: float, curtain: Color, view: Texture2D = null) -> void:
+func _window(parent: Node3D, center: Vector3, width: float, curtain: Color) -> void:
 	box(parent, center, Vector3(width, 1.51, 0.13), SAGE)
-	if view != null:
-		var glass := MeshInstance3D.new()
-		var pane := QuadMesh.new()
-		pane.size = Vector2(width - 0.21, 1.30)
-		var image_material := StandardMaterial3D.new()
-		image_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		image_material.albedo_texture = view
-		image_material.albedo_color = Color("f7edda")
-		glass.mesh = pane
-		glass.material_override = image_material
-		parent.add_child(glass)
-		glass.position = center + Vector3.BACK * 0.105
-	else:
-		box(parent, center + Vector3.BACK * 0.076, Vector3(width - 0.21, 1.30, 0.05), Color("a4d3da"))
-		box(parent, center + Vector3(0, -0.45, 0.112), Vector3(width - 0.22, 0.40, 0.018), Color("9bc191"))
-		for index in range(8):
-			var x := -width * 0.36 + index * width * 0.102
-			ball(parent, center + Vector3(x, -0.35 + cos(index * 2.9) * 0.12, 0.139), Vector3(0.36, 0.38, 0.034), SAGE.lightened((index % 3) * 0.125))
+	box(parent, center + Vector3.BACK * 0.076, Vector3(width - 0.21, 1.30, 0.05), Color("a4d3da"))
+	box(parent, center + Vector3(0, -0.45, 0.112), Vector3(width - 0.22, 0.40, 0.018), Color("9bc191"))
+	for index in range(8):
+		var x := -width * 0.36 + index * width * 0.102
+		ball(parent, center + Vector3(x, -0.35 + cos(index * 2.9) * 0.12, 0.139), Vector3(0.36, 0.38, 0.034), SAGE.lightened((index % 3) * 0.125))
 	for column: int in [-1, 0, 1]:
 		box(parent, center + Vector3(column * width * 0.24, 0, 0.17), Vector3(0.062, 1.35, 0.073), CREAM)
 	box(parent, center + Vector3(0, -0.04, 0.17), Vector3(width - 0.17, 0.063, 0.075), CREAM)
@@ -250,17 +249,6 @@ func _table(parent: Node3D, at: Vector3, dimensions: Vector2, height: float) -> 
 			var foot := Vector3(side * dimensions.x * 0.38, height * 0.5, end * dimensions.y * 0.36)
 			box(parent, at + foot, Vector3(0.12, height, 0.12), WALNUT)
 	solid_box(parent, at + Vector3.UP * height * 0.5, Vector3(dimensions.x, height + 0.06, dimensions.y))
-
-
-func _chair(parent: Node3D, at: Vector3, seat_height: float, color: Color) -> void:
-	solid_box(parent, at + Vector3.UP * (seat_height * 0.5), Vector3(0.55, seat_height, 0.55))
-	box(parent, at + Vector3(0, seat_height + 0.035, 0), Vector3(0.63, 0.095, 0.64), color)
-	for side: float in [-1.0, 1.0]:
-		var x := 0.237 * side
-		box(parent, at + Vector3(x, seat_height * 0.5, 0.235), Vector3(0.088, seat_height, 0.088), OAK)
-		box(parent, at + Vector3(x, (seat_height + 0.56) * 0.5, -0.237), Vector3(0.088, seat_height + 0.56, 0.088), OAK)
-	for height in [0.27, 0.49]:
-		box(parent, at + Vector3(0, seat_height + height, -0.237), Vector3(0.50, 0.11, 0.072), color)
 
 
 func _frame(parent: Node3D, at: Vector3, size: Vector2) -> void:

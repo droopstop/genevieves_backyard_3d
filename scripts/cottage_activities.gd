@@ -39,14 +39,9 @@ func bedroom_activities() -> void:
 func playroom_activities() -> void:
 	var dollhouse := _station(&"dollhouse", "Dollhouse", "play with the dollhouse", "The dolls loved your happy little house!", Vector3(-5.64, 0, -3.13))
 	var doll_home := Vector3(0, 0, -1.01)
-	_fixed_box(dollhouse, doll_home + Vector3(0, 0.97, -0.31), Vector3(1.74, 1.94, 0.12), ROSE)
-	for side: int in [-1, 1]:
-		box(dollhouse, doll_home + Vector3(side * 0.81, 1.00, 0), Vector3(0.12, 1.99, 0.75), ROSE)
-		box(dollhouse, doll_home + Vector3(side * 0.47, 2.16, -0.02), Vector3(1.07, 0.13, 0.87), BLUE).rotation.z = side * -0.37
+	solid_box(dollhouse, doll_home + Vector3(0, 0.97, -0.31), Vector3(1.74, 1.94, 0.12))
 	var dolls: Array[Node3D] = []
 	for floor_index in range(3):
-		box(dollhouse, doll_home + Vector3(0, 0.12 + floor_index * 0.65, 0), Vector3(1.70, 0.076, 0.72), TRIM)
-		box(dollhouse, doll_home + Vector3(0.47, 0.22 + floor_index * 0.65, -0.04), Vector3(0.31, 0.11, 0.36), MINT)
 		var doll := group(dollhouse, "Doll", doll_home + Vector3(-0.38 + floor_index % 2 * 0.57, 0.16 + floor_index * 0.65, 0.18))
 		ball(doll, Vector3(0, 0.25, 0), Vector3(0.16, 0.17, 0.15), Color("e6ac84"))
 		cylinder(doll, Vector3(0, 0.10, 0), Vector3(0.20, 0.19, 0.16), RAINBOW[floor_index], 0.26)
@@ -54,12 +49,7 @@ func playroom_activities() -> void:
 	_reveal(dollhouse, dolls)
 
 	var lunch := _station(&"playkitchen", "Play kitchen", "cook a pretend lunch", "Your pretend lunch looks delicious!", Vector3(-2.99, 0, -3.57))
-	_fixed_box(lunch, Vector3(0, 0.49, -0.91), Vector3(1.53, 0.98, 0.71), CREAM)
-	box(lunch, Vector3(0, 1.00, -0.91), Vector3(1.62, 0.11, 0.75), WALNUT)
-	box(lunch, Vector3(0.32, 0.51, -0.532), Vector3(0.60, 0.60, 0.084), BLUE.darkened(0.35))
-	box(lunch, Vector3(0.32, 0.72, -0.478), Vector3(0.37, 0.056, 0.068), CREAM)
-	for burner: int in [-1, 1]:
-		cylinder(lunch, Vector3(-0.38 + burner * 0.18, 1.064, -0.98), Vector3(0.23, 0.026, 0.23), INK)
+	solid_box(lunch, Vector3(0, 0.49, -0.91), Vector3(1.53, 0.98, 0.71))
 	var food := group(lunch, "PretendLunch", Vector3(0.42, 1.074, -0.81))
 	cylinder(food, Vector3.ZERO, Vector3(0.55, 0.037, 0.42), CREAM)
 	box(food, Vector3(-0.10, 0.075, 0), Vector3(0.25, 0.09, 0.21), GOLD)
@@ -69,12 +59,9 @@ func playroom_activities() -> void:
 	_reveal(lunch, [food])
 
 	var board := _station(&"drawboard", "Whiteboard", "draw a rainbow", "You drew a beautiful rainbow!", Vector3(3.10, 0, -3.76))
-	box(board, Vector3(0, 1.95, -1.12), Vector3(2.66, 1.50, 0.13), WALNUT)
-	box(board, Vector3(0, 1.95, -1.03), Vector3(2.49, 1.34, 0.07), Color("faf8ef"))
-	box(board, Vector3(0, 1.25, -0.98), Vector3(2.51, 0.10, 0.20), TRIM)
 	for index in range(6):
 		box(board, Vector3(-0.43 + index * 0.15, 1.32, -0.96), Vector3(0.095, 0.043, 0.074), RAINBOW[index])
-	_fixed_box(board, Vector3(0.66, 0.17, -0.72), Vector3(0.54, 0.34, 0.48), OAK)
+	solid_box(board, Vector3(0.66, 0.17, -0.72), Vector3(0.54, 0.34, 0.48))
 	_reveal(board, _arches(board, Vector3(0, 1.68, -0.975), false))
 
 

@@ -185,6 +185,8 @@ func _open(next: StringName, spawn: Vector3) -> void:
 		station.changed.connect(_activity_changed)
 	player.set_playroom_prototype(area == &"playroom")
 	player.move_through_door(to_global(spawn), 0.0)
+	if next == &"playroom":
+		player.spring_arm.rotation.x = -0.34
 	_say(INTRO[next])
 	changed.emit()
 

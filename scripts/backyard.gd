@@ -109,6 +109,7 @@ func _ready() -> void:
 	Input.joy_connection_changed.connect(_update_controller_hints)
 	_update_controller_hints(0, false)
 	if OS.has_feature("playroom_preview"):
+		add_child(preload("res://scripts/playroom_benchmark.gd").new())
 		_enter_cottage.call_deferred(&"playroom")
 
 

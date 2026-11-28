@@ -165,11 +165,11 @@ func _check_playroom_motion() -> void:
 	await _settle()
 	Input.action_press(&"twirl")
 	await create_timer(0.37).timeout
-	_expect(yard.twirling and prototype.skirt.scale.x > 1.09, "The playroom twirl did not flare the skirt.")
+	_expect(yard.twirling and prototype.skirt_rig.get_bone_pose_scale(1).x > 1.10, "The playroom twirl did not flare the skirt.")
 	Input.action_release(&"twirl")
 	await create_timer(0.70).timeout
 	_expect(not yard.twirling and not player.performing_activity, "The playroom twirl did not release movement.")
-	_expect(prototype.skirt.scale.is_equal_approx(Vector3.ONE), "The twirl left the skirt flared.")
+	_expect(prototype.skirt_rig.get_bone_pose_scale(1).is_equal_approx(Vector3.ONE), "The twirl left the skirt flared.")
 
 
 func _approach(key: StringName, by_walking := false) -> void:
