@@ -1,6 +1,9 @@
 extends "res://scripts/yard_props.gd"
 ## Walkable 3D rooms based on the Roku house's layouts and furnishings.
 
+const PLAYROOM_WINDOW := preload("res://assets/playroom-window.png")
+const PLAYROOM_SURFACES := preload("res://assets/playroom_surfaces.gdshader")
+
 const CREAM := Color("fff1d4")
 const TRIM := Color("efcd9c")
 const OAK := Color("a67245")
@@ -28,7 +31,7 @@ const ROOM_PAINT := {
 	&"house": Color("e9ca98"),
 	&"upstairs": Color("e9ca98"),
 	&"bedroom": Color("bf9fbe"),
-	&"playroom": Color("eed08d"),
+	&"playroom": Color("d5ab69"),
 	&"bonusroom": Color("dfbf9b"),
 	&"parentsroom": Color("c3a086"),
 }
@@ -36,6 +39,8 @@ const EXIT := Vector3(0, 0, 4.53)
 const ROOM_EXIT := Vector3(6.53, 0, 3.37)
 const STAIRS_UP := Vector3(-5.67, 0, 0.78)
 const STAIRS_DOWN := Vector3(5.64, 0, 2.65)
+
+var playroom_surfaces: Array[ShaderMaterial] = []
 
 
 func build_shell(parent: Node3D, area: StringName) -> void:
@@ -58,7 +63,9 @@ func build_shell(parent: Node3D, area: StringName) -> void:
 			else:
 				box(parent, Vector3(0, -0.085, z), Vector3(width, 0.17, 0.514), color)
 	else:
-		box(parent, Vector3(0, -0.10, 0), Vector3(width, 0.20, depth), Color("c5a47e"))
+		var floor_mesh := box(parent, Vector3(0, -0.10, 0), Vector3(width, 0.20, depth), Color("c5a47e"))
+		if area == &"playroom":
+			floor_mesh.material_override = _playroom_surface(parent, Color("ac7c50"), false)
 	_fixed_box(parent, Vector3(0, 3.79, 0), Vector3(width, 0.26, depth), Color("f3dfc2"))
 	_wall(parent, Vector3(0, 0, -5.10), Vector3(width, 0, 0.20), paint)
 	_wall(parent, Vector3(0, 0, 5.10), Vector3(width, 0, 0.20), paint)
@@ -116,12 +123,30 @@ func build_bedroom(parent: Node3D) -> void:
 
 
 func build_playroom(parent: Node3D) -> void:
-	_window(parent, Vector3(-0.25, 2.14, -4.92), 2.75, CREAM)
+	_window(parent, Vector3(-0.25, 2.14, -4.92), 2.75, CREAM, PLAYROOM_WINDOW)
 	_table(parent, Vector3(0.2, 0, -1.92), Vector2(2.30, 1.07), 0.72)
 	_chair(parent, Vector3(-0.46, 0, -0.89), 0.53, TRIM)
 	_chair(parent, Vector3(0.86, 0, -0.89), 0.53, TRIM)
-	_round_rug(parent, Vector3(-1.2, 0, 0.0), Vector2(5.0, 2.35), GOLD)
+	var rug := cylinder(parent, Vector3(-1.2, 0.018, 0.0), Vector3(5.0, 0.036, 2.35), GOLD)
+	rug.material_override = _playroom_surface(parent, Color("be9857"), true)
+	var daylight := OmniLight3D.new()
+	parent.add_child(daylight)
+	daylight.position = Vector3(-0.25, 2.33, -4.29)
+	daylight.light_color = Color("fff2db")
+	daylight.light_energy = 0.78
+	daylight.omni_range = 8.4
+	daylight.omni_attenuation = 1.5
 	_room_exit(parent, GOLD)
+
+
+func _playroom_surface(parent: Node3D, color: Color, woven: bool) -> ShaderMaterial:
+	var surface := ShaderMaterial.new()
+	surface.shader = PLAYROOM_SURFACES
+	surface.set_shader_parameter("room_origin", parent.global_position)
+	surface.set_shader_parameter("base_color", color)
+	surface.set_shader_parameter("woven", woven)
+	playroom_surfaces.append(surface)
+	return surface
 
 
 func build_bonusroom(parent: Node3D) -> void:
@@ -185,13 +210,26 @@ func _wall(parent: Node3D, center: Vector3, footprint: Vector3, color: Color) ->
 	box(parent, center + Vector3.UP * 3.47, footprint + Vector3(0.055, 0.085, 0.055), TRIM)
 
 
-func _window(parent: Node3D, center: Vector3, width: float, curtain: Color) -> void:
+func _window(parent: Node3D, center: Vector3, width: float, curtain: Color, view: Texture2D = null) -> void:
 	box(parent, center, Vector3(width, 1.51, 0.13), SAGE)
-	box(parent, center + Vector3.FORWARD * -0.076, Vector3(width - 0.21, 1.30, 0.05), Color("a4d3da"))
-	box(parent, center + Vector3(0, -0.45, 0.112), Vector3(width - 0.22, 0.40, 0.018), Color("9bc191"))
-	for index in range(8):
-		var x := -width * 0.36 + index * width * 0.102
-		ball(parent, center + Vector3(x, -0.35 + cos(index * 2.9) * 0.12, 0.139), Vector3(0.36, 0.38, 0.034), SAGE.lightened((index % 3) * 0.125))
+	if view != null:
+		var glass := MeshInstance3D.new()
+		var pane := QuadMesh.new()
+		pane.size = Vector2(width - 0.21, 1.30)
+		var image_material := StandardMaterial3D.new()
+		image_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		image_material.albedo_texture = view
+		image_material.albedo_color = Color("f7edda")
+		glass.mesh = pane
+		glass.material_override = image_material
+		parent.add_child(glass)
+		glass.position = center + Vector3.BACK * 0.105
+	else:
+		box(parent, center + Vector3.BACK * 0.076, Vector3(width - 0.21, 1.30, 0.05), Color("a4d3da"))
+		box(parent, center + Vector3(0, -0.45, 0.112), Vector3(width - 0.22, 0.40, 0.018), Color("9bc191"))
+		for index in range(8):
+			var x := -width * 0.36 + index * width * 0.102
+			ball(parent, center + Vector3(x, -0.35 + cos(index * 2.9) * 0.12, 0.139), Vector3(0.36, 0.38, 0.034), SAGE.lightened((index % 3) * 0.125))
 	for column: int in [-1, 0, 1]:
 		box(parent, center + Vector3(column * width * 0.24, 0, 0.17), Vector3(0.062, 1.35, 0.073), CREAM)
 	box(parent, center + Vector3(0, -0.04, 0.17), Vector3(width - 0.17, 0.063, 0.075), CREAM)
@@ -223,9 +261,14 @@ func _table(parent: Node3D, at: Vector3, dimensions: Vector2, height: float) -> 
 
 
 func _chair(parent: Node3D, at: Vector3, seat_height: float, color: Color) -> void:
-	_fixed_box(parent, at + Vector3.UP * (seat_height * 0.5), Vector3(0.55, seat_height, 0.55), OAK)
-	box(parent, at + Vector3(0, seat_height + 0.035, 0), Vector3(0.63, 0.13, 0.64), color)
-	box(parent, at + Vector3(0, seat_height + 0.39, -0.28), Vector3(0.62, 0.72, 0.13), color)
+	solid_box(parent, at + Vector3.UP * (seat_height * 0.5), Vector3(0.55, seat_height, 0.55))
+	box(parent, at + Vector3(0, seat_height + 0.035, 0), Vector3(0.63, 0.095, 0.64), color)
+	for side: float in [-1.0, 1.0]:
+		var x := 0.237 * side
+		box(parent, at + Vector3(x, seat_height * 0.5, 0.235), Vector3(0.088, seat_height, 0.088), OAK)
+		box(parent, at + Vector3(x, (seat_height + 0.56) * 0.5, -0.237), Vector3(0.088, seat_height + 0.56, 0.088), OAK)
+	for height in [0.27, 0.49]:
+		box(parent, at + Vector3(0, seat_height + height, -0.237), Vector3(0.50, 0.11, 0.072), color)
 
 
 func _frame(parent: Node3D, at: Vector3, size: Vector2) -> void:

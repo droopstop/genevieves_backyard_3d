@@ -82,6 +82,7 @@ func _check() -> void:
 			return
 
 	await _approach(&"bedroom")
+	_expect(not yard.player.playroom_character.visible, "The playroom prototype stayed active in the bedroom.")
 	_expect(cottage.area == &"bedroom", "The bedroom could not be revisited.")
 	_expect(not _station(&"makebed").get_node("Bedding").visible, "The bed should reset when Genevieve leaves the room.")
 	_expect(yard.player.wardrobe.index == 1, "The chosen outfit was lost across room changes.")
@@ -105,6 +106,8 @@ func _visit_and_play(key: StringName) -> void:
 	await _approach(key, true)
 	if not _expect(cottage.area == key, "Could not walk into %s." % key):
 		return
+	if key == &"playroom":
+		await _check_playroom_motion()
 	for action: StringName in ACTIVITIES[key]:
 		if not _expect(_station(action) != null, "Missing original activity %s." % action):
 			return
@@ -143,6 +146,30 @@ func _station(key: StringName) -> Activity:
 		if station.activity_id == key:
 			return station
 	return null
+
+
+func _check_playroom_motion() -> void:
+	var player = yard.player
+	var prototype = player.playroom_character
+	_expect(prototype != null and prototype.visible, "The playroom character was not activated.")
+	if prototype == null:
+		return
+	var fabric: Color = prototype.skirt_material.get_shader_parameter("fabric_color")
+	_expect(fabric == Color(Wardrobe.COLORS[1][0]), "The playroom skirt dropped the selected outfit color.")
+	var start: Vector3 = player.global_position
+	Input.action_press(&"move_left")
+	await create_timer(0.20).timeout
+	_expect(player.global_position.distance_to(start) > 0.24, "Genevieve could not walk in the playroom.")
+	_expect(absf(prototype.knees[0].rotation.x) + absf(prototype.knees[1].rotation.x) > 0.1, "The walk did not bend a knee.")
+	Input.action_release(&"move_left")
+	await _settle()
+	Input.action_press(&"twirl")
+	await create_timer(0.37).timeout
+	_expect(yard.twirling and prototype.skirt_material.get_shader_parameter("flare") > 0.35, "The playroom twirl did not flare the skirt.")
+	Input.action_release(&"twirl")
+	await create_timer(0.70).timeout
+	_expect(not yard.twirling and not player.performing_activity, "The playroom twirl did not release movement.")
+	_expect(is_zero_approx(prototype.skirt_material.get_shader_parameter("flare")), "The twirl left the skirt flared.")
 
 
 func _approach(key: StringName, by_walking := false) -> void:

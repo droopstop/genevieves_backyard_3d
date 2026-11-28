@@ -47,6 +47,7 @@ func enter() -> void:
 
 func leave() -> void:
 	inside = false
+	player.set_playroom_prototype(false)
 	stop_voice()
 	_clear_room()
 
@@ -109,7 +110,11 @@ func _movement_started() -> bool:
 
 
 func can_twirl() -> bool:
-	return area == &"house" and not traveling and not sitting and not riding_pony and working == null
+	return (
+		area in [&"house", &"playroom"]
+		and not traveling and not sitting and not riding_pony and working == null
+		and not player.performing_activity
+	)
 
 
 func describe(button: String, cancel: String) -> String:
@@ -177,12 +182,14 @@ func _open(next: StringName, spawn: Vector3) -> void:
 	for station in stations:
 		station.area_id = area
 		station.changed.connect(_activity_changed)
+	player.set_playroom_prototype(area == &"playroom")
 	player.move_through_door(to_global(spawn), 0.0)
 	_say(INTRO[next])
 	changed.emit()
 
 
 func _clear_room() -> void:
+	playroom_surfaces.clear()
 	if room != null:
 		remove_child(room)
 		room.queue_free()
@@ -412,6 +419,10 @@ func _say(id: int) -> void:
 
 
 func _process(delta: float) -> void:
+	if not playroom_surfaces.is_empty():
+		var local_position := room.to_local(player.global_position)
+		for surface in playroom_surfaces:
+			surface.set_shader_parameter("player_floor", Vector2(local_position.x, local_position.z))
 	if not tree_lit:
 		return
 	twinkle_time += delta

@@ -8,6 +8,7 @@ const MOUSE_SENSITIVITY := 0.0027
 const STICK_LOOK_SPEED := 2.2
 const MIN_PITCH := -1.05
 const MAX_PITCH := -0.07
+const PlayroomCharacter := preload("res://scripts/playroom_character.gd")
 const Wardrobe := preload("res://scripts/genevieve_wardrobe.gd")
 
 @onready var model: Node3D = $Model
@@ -28,6 +29,7 @@ var in_cottage := false
 var ride_can_move := false
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var wardrobe: Wardrobe
+var playroom_character: PlayroomCharacter
 
 
 func _ready() -> void:
@@ -70,6 +72,18 @@ func _physics_process(delta: float) -> void:
 		_animate_walk(delta)
 
 
+func set_playroom_prototype(enabled: bool) -> void:
+	if playroom_character == null:
+		if not enabled:
+			return
+		playroom_character = PlayroomCharacter.new()
+		playroom_character.name = "PlayroomCharacter"
+		model.add_child(playroom_character)
+	var dress := model.get_node("Dress") as MeshInstance3D
+	var fabric := dress.get_active_material(0) as StandardMaterial3D
+	playroom_character.enable(enabled, fabric.albedo_color)
+
+
 func begin_ride() -> void:
 	riding = true
 	ride_can_move = false
@@ -106,10 +120,14 @@ func sit_for_activity(heading: float) -> void:
 	right_leg.rotation.x = 1.36
 	left_arm.rotation.x = 0.42
 	right_arm.rotation.x = 0.42
+	if playroom_character != null and playroom_character.visible:
+		playroom_character.pose(-1.26, -1.26, 0.0, 0.0)
 
 
 func end_activity() -> void:
 	performing_activity = false
+	if playroom_character != null and playroom_character.visible:
+		playroom_character.reset_pose()
 	model.rotation.x = 0.0
 	model.position = Vector3.ZERO
 	left_leg.rotation = Vector3.ZERO
@@ -153,10 +171,20 @@ func twirl() -> Tween:
 	spin.tween_property(left_arm, "rotation:z", -1.22, 0.14)
 	spin.parallel().tween_property(right_arm, "rotation:z", 1.22, 0.14)
 	spin.tween_property(model, "rotation:y", initial_yaw + TAU, 0.67).set_trans(Tween.TRANS_SINE)
+	if playroom_character != null and playroom_character.visible:
+		spin.parallel().tween_method(_pose_playroom_twirl, 0.0, 1.0, 0.67)
 	spin.tween_property(left_arm, "rotation:z", 0.0, 0.15)
 	spin.parallel().tween_property(right_arm, "rotation:z", 0.0, 0.15)
 	spin.tween_callback(end_activity)
 	return spin
+
+
+func _pose_playroom_twirl(progress: float) -> void:
+	var turn := sin(progress * PI)
+	model.position.y = 0.065 * turn
+	left_leg.rotation.x = 0.22 * turn
+	right_leg.rotation.x = -0.12 * turn
+	playroom_character.pose(-0.25 * turn, -0.13 * turn, sin(progress * TAU) * 0.6, turn)
 
 
 func pet_animal(center: Vector3, stand_off: float) -> Tween:
@@ -206,3 +234,7 @@ func _animate_walk(delta: float) -> void:
 	left_arm.rotation.x = lerpf(left_arm.rotation.x, -stride * 0.65, weight)
 	var right_arm_target := 2.05 if animate_blowing else stride * 0.65
 	right_arm.rotation.x = lerpf(right_arm.rotation.x, right_arm_target, weight)
+	if playroom_character != null and playroom_character.visible:
+		var left_knee := -0.77 * maxf(0.0, sin(walk_phase - 0.64)) * walk_amount
+		var right_knee := -0.77 * maxf(0.0, -sin(walk_phase - 0.64)) * walk_amount
+		playroom_character.pose(left_knee, right_knee, stride * 0.84, walk_amount * 0.08)
