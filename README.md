@@ -19,7 +19,7 @@ On **the deck**, water the potted flowers, set three places at the patio table, 
 
 Stitch wanders the lawn, and cows visit from the barn. Walk up to one and interact to pet it.
 
-Talk to **Mommy, Daddy, Pappy, or Gigi** for 54 original outdoor missions. The mission card tracks the current step, and a gold star marks the next destination or person. Mommy visits from the cottage, and Pappy comes to the firepit when Genevieve is nearby.
+Talk to **Mommy, Daddy, Pappy, or Gigi** for 54 original outdoor missions. The mission card shows the current giver and step, and a gold star marks the next destination or person. Talking to a different relative switches to their mission. Each relative keeps your progress until you return. Mommy visits from the cottage, and Pappy comes to the firepit when Genevieve is nearby.
 
 The **Space Crate** is beside the firepit. It flies to the planet needed by the current mission, or cycles through Mars, Saturn, and Neptune during free play. Walk over all ten treasures to complete a hunt, then approach the return crate and interact. **Esc** or **Xbox B** also returns you to the yard.
 
