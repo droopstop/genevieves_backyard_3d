@@ -1,11 +1,12 @@
 extends Node3D
 ## Playroom-only cloth and articulated legs for the existing character.
 
-const CLOTH := preload("res://assets/playroom_cloth.gdshader")
-const SKIRT_SEGMENTS := 48
-const SKIRT_ROWS := 10
+const SKIRT_SEGMENTS := 36
+const SKIRT_ROWS := 8
+const WAIST_HEIGHT := 0.845
 
-var skirt_material := ShaderMaterial.new()
+var skirt_material := StandardMaterial3D.new()
+var skirt := MeshInstance3D.new()
 var knees: Array[Node3D] = []
 var articulated_parts: Array[Node3D] = []
 var original_parts: Array[MeshInstance3D] = []
@@ -15,13 +16,13 @@ func _ready() -> void:
 	var model := get_parent()
 	var dress := model.get_node("Dress") as MeshInstance3D
 	var dress_material := dress.get_active_material(0) as StandardMaterial3D
-	skirt_material.shader = CLOTH
-	skirt_material.set_shader_parameter("fabric_color", dress_material.albedo_color)
-	var skirt := MeshInstance3D.new()
+	skirt_material.albedo_color = dress_material.albedo_color
+	skirt_material.roughness = 0.89
+	skirt_material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	skirt.mesh = _skirt_mesh()
 	skirt.material_override = skirt_material
-	skirt.extra_cull_margin = 0.15
 	add_child(skirt)
+	skirt.position.y = WAIST_HEIGHT
 	original_parts.append(dress)
 
 	for path in ["LeftLeg", "RightLeg"]:
@@ -57,15 +58,15 @@ func enable(value: bool, fabric: Color) -> void:
 	for part in articulated_parts:
 		part.visible = value
 	if value:
-		skirt_material.set_shader_parameter("fabric_color", fabric)
+		skirt_material.albedo_color = fabric
 	reset_pose()
 
 
 func pose(left_knee: float, right_knee: float, sway: float, flare: float) -> void:
 	knees[0].rotation.x = left_knee
 	knees[1].rotation.x = right_knee
-	skirt_material.set_shader_parameter("sway", sway)
-	skirt_material.set_shader_parameter("flare", flare)
+	skirt.rotation.z = sway * 0.15
+	skirt.scale = Vector3(1.0 + 0.26 * flare, 1.0 - 0.16 * flare, 1.0 + 0.26 * flare)
 
 
 func reset_pose() -> void:
@@ -82,8 +83,7 @@ func _skirt_mesh() -> ArrayMesh:
 			var angle := u * TAU
 			var pleats := 1.0 + (0.058 * cos(angle * 12.0) + 0.022 * sin(angle * 7.0)) * drop
 			var radius := lerpf(0.257, 0.414, pow(drop, 0.75)) * pleats
-			var height := 0.845 - drop * 0.421 + 0.009 * sin(angle * 6.0) * drop * drop
-			surface.set_uv(Vector2(u, drop))
+			var height := -drop * 0.421 + 0.009 * sin(angle * 6.0) * drop * drop
 			surface.add_vertex(Vector3(cos(angle) * radius, height, sin(angle) * radius * 0.83))
 	var row_size := SKIRT_SEGMENTS + 1
 	for row in range(SKIRT_ROWS):

@@ -154,7 +154,7 @@ func _check_playroom_motion() -> void:
 	_expect(prototype != null and prototype.visible, "The playroom character was not activated.")
 	if prototype == null:
 		return
-	var fabric: Color = prototype.skirt_material.get_shader_parameter("fabric_color")
+	var fabric: Color = prototype.skirt_material.albedo_color
 	_expect(fabric == Color(Wardrobe.COLORS[1][0]), "The playroom skirt dropped the selected outfit color.")
 	var start: Vector3 = player.global_position
 	Input.action_press(&"move_left")
@@ -165,11 +165,11 @@ func _check_playroom_motion() -> void:
 	await _settle()
 	Input.action_press(&"twirl")
 	await create_timer(0.37).timeout
-	_expect(yard.twirling and prototype.skirt_material.get_shader_parameter("flare") > 0.35, "The playroom twirl did not flare the skirt.")
+	_expect(yard.twirling and prototype.skirt.scale.x > 1.09, "The playroom twirl did not flare the skirt.")
 	Input.action_release(&"twirl")
 	await create_timer(0.70).timeout
 	_expect(not yard.twirling and not player.performing_activity, "The playroom twirl did not release movement.")
-	_expect(is_zero_approx(prototype.skirt_material.get_shader_parameter("flare")), "The twirl left the skirt flared.")
+	_expect(prototype.skirt.scale.is_equal_approx(Vector3.ONE), "The twirl left the skirt flared.")
 
 
 func _approach(key: StringName, by_walking := false) -> void:

@@ -2,7 +2,7 @@ extends "res://scripts/yard_props.gd"
 ## Walkable 3D rooms based on the Roku house's layouts and furnishings.
 
 const PLAYROOM_WINDOW := preload("res://assets/playroom-window.png")
-const PLAYROOM_SURFACES := preload("res://assets/playroom_surfaces.gdshader")
+const PLAYROOM_FLOOR := preload("res://assets/playroom-floor.webp")
 
 const CREAM := Color("fff1d4")
 const TRIM := Color("efcd9c")
@@ -40,8 +40,6 @@ const ROOM_EXIT := Vector3(6.53, 0, 3.37)
 const STAIRS_UP := Vector3(-5.67, 0, 0.78)
 const STAIRS_DOWN := Vector3(5.64, 0, 2.65)
 
-var playroom_surfaces: Array[ShaderMaterial] = []
-
 
 func build_shell(parent: Node3D, area: StringName) -> void:
 	var paint: Color = ROOM_PAINT[area]
@@ -62,10 +60,10 @@ func build_shell(parent: Node3D, area: StringName) -> void:
 				box(parent, Vector3(6.84, -0.085, z), Vector3(0.92, 0.17, 0.514), color)
 			else:
 				box(parent, Vector3(0, -0.085, z), Vector3(width, 0.17, 0.514), color)
+	elif area == &"playroom":
+		_build_playroom_floor(parent, Vector2(width, depth))
 	else:
-		var floor_mesh := box(parent, Vector3(0, -0.10, 0), Vector3(width, 0.20, depth), Color("c5a47e"))
-		if area == &"playroom":
-			floor_mesh.material_override = _playroom_surface(parent, Color("ac7c50"), false)
+		box(parent, Vector3(0, -0.10, 0), Vector3(width, 0.20, depth), Color("c5a47e"))
 	_fixed_box(parent, Vector3(0, 3.79, 0), Vector3(width, 0.26, depth), Color("f3dfc2"))
 	_wall(parent, Vector3(0, 0, -5.10), Vector3(width, 0, 0.20), paint)
 	_wall(parent, Vector3(0, 0, 5.10), Vector3(width, 0, 0.20), paint)
@@ -127,26 +125,20 @@ func build_playroom(parent: Node3D) -> void:
 	_table(parent, Vector3(0.2, 0, -1.92), Vector2(2.30, 1.07), 0.72)
 	_chair(parent, Vector3(-0.46, 0, -0.89), 0.53, TRIM)
 	_chair(parent, Vector3(0.86, 0, -0.89), 0.53, TRIM)
-	var rug := cylinder(parent, Vector3(-1.2, 0.018, 0.0), Vector3(5.0, 0.036, 2.35), GOLD)
-	rug.material_override = _playroom_surface(parent, Color("be9857"), true)
-	var daylight := OmniLight3D.new()
-	parent.add_child(daylight)
-	daylight.position = Vector3(-0.25, 2.33, -4.29)
-	daylight.light_color = Color("fff2db")
-	daylight.light_energy = 0.78
-	daylight.omni_range = 8.4
-	daylight.omni_attenuation = 1.5
 	_room_exit(parent, GOLD)
 
 
-func _playroom_surface(parent: Node3D, color: Color, woven: bool) -> ShaderMaterial:
-	var surface := ShaderMaterial.new()
-	surface.shader = PLAYROOM_SURFACES
-	surface.set_shader_parameter("room_origin", parent.global_position)
-	surface.set_shader_parameter("base_color", color)
-	surface.set_shader_parameter("woven", woven)
-	playroom_surfaces.append(surface)
-	return surface
+func _build_playroom_floor(parent: Node3D, dimensions: Vector2) -> void:
+	# Oak, rug and window light share a single baked texture and draw call.
+	var material := StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.albedo_texture = PLAYROOM_FLOOR
+	var plane := PlaneMesh.new()
+	plane.size = dimensions
+	plane.material = material
+	var floor_mesh := MeshInstance3D.new()
+	floor_mesh.mesh = plane
+	parent.add_child(floor_mesh)
 
 
 func build_bonusroom(parent: Node3D) -> void:

@@ -40,9 +40,10 @@ var feedback := ""
 var feedback_time := 0.0
 
 
-func enter() -> void:
+func enter(initial_room: StringName = &"house") -> void:
 	inside = true
-	_open(&"house", ENTRY)
+	var spawn := Vector3(1.6, 0.04, 2.60) if initial_room == &"playroom" else ENTRY
+	_open(initial_room, spawn)
 
 
 func leave() -> void:
@@ -189,7 +190,6 @@ func _open(next: StringName, spawn: Vector3) -> void:
 
 
 func _clear_room() -> void:
-	playroom_surfaces.clear()
 	if room != null:
 		remove_child(room)
 		room.queue_free()
@@ -419,10 +419,6 @@ func _say(id: int) -> void:
 
 
 func _process(delta: float) -> void:
-	if not playroom_surfaces.is_empty():
-		var local_position := room.to_local(player.global_position)
-		for surface in playroom_surfaces:
-			surface.set_shader_parameter("player_floor", Vector2(local_position.x, local_position.z))
 	if not tree_lit:
 		return
 	twinkle_time += delta

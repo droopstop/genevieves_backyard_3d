@@ -108,6 +108,8 @@ func _ready() -> void:
 		music.play()
 	Input.joy_connection_changed.connect(_update_controller_hints)
 	_update_controller_hints(0, false)
+	if OS.has_feature("playroom_preview"):
+		_enter_cottage.call_deferred(&"playroom")
 
 
 func _register_area(stations: Array[YardActivity], area: StringName) -> void:
@@ -234,7 +236,7 @@ func _update_mission_marker() -> void:
 		mission_marker.show()
 
 
-func _enter_cottage() -> void:
+func _enter_cottage(initial_room: StringName = &"house") -> void:
 	_stop_voice()
 	var interior := Environment.new()
 	interior.background_mode = Environment.BG_COLOR
@@ -249,7 +251,7 @@ func _enter_cottage() -> void:
 	player.in_cottage = true
 	mission_marker.text = "!"
 	mission_marker.hide()
-	cottage.enter()
+	cottage.enter(initial_room)
 	_refresh_objective()
 
 
